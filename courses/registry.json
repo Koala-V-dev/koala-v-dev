@@ -346,8 +346,8 @@
       "thumbnail": "/Resources/courses/blender.webp"
     },
     {
-      "slug": "wprowadzenie-do-javascript",
-      "title": "Wprowadzenie do JavaScript",
+      "slug": "javascript",
+      "title": "JavaScript",
       "description": "Praktyczny kurs programowania w języku JavaScript od podstaw: operacje na formularzach, kalkulacje, filtry CSS, manipulacja drzewem DOM, maszyny stanów w grach turowych oraz techniki Drag and Drop.",
       "category": "programowanie",
       "tags": [

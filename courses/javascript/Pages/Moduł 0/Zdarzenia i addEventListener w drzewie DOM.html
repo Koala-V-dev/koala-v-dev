@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <script>
+      (function () {
+        try {
+          var c = document.cookie.split('; ').find(row => row.startsWith('theme='));
+          var t = c ? c.split('=')[1] : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') {
+            document.write('<style>html, body { background-color: #0b0f19; color: #e1e1e1; }</style>');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zdarzenia i addEventListener w drzewie DOM - Koala-V</title>
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/course-style.css" />
+    <script type="module" src="/js/course-app.js"></script>
+</head>
+<body class="browser-firefox">
+    <a class="skip-link" href="#course-lesson-content">Przejdź do treści lekcji</a>
+    <div id="course-slug" style="display:none;">javascript</div>
+    <header>
+        <p class="site-logo medievalsharp-regular">
+            <a href="/" aria-label="Koala-V — strona główna">
+                <img src="/main-logo.svg" alt="" height="80" width="80" class="lazy-image lazy-image--loaded">
+                <span class="logo-text">Koala-V</span>
+            </a>
+        </p>
+        <div class="header-actions" id="header-actions">
+           <!-- Zdublowany theme-switcher z html zostal usuniety. js zajmie sie dodaniem jednego! -->
+        </div>
+
+        <div class="course-mobile-header">
+            <div class="header-left">
+                <button class="btn btn-icon btn-drawer btn-modules" aria-label="Moduły" title="Moduły" aria-expanded="false" aria-controls="course-lesson-content-nav-inner">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon btn-drawer btn-toc" aria-label="Spis Treści" title="Spis Treści" aria-expanded="false" aria-controls="course-lesson-content-nav">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="drawer-backdrop"></div>
+
+    <main class="course-page fade-in" id="course-page-shell">
+        <aside class="course-sidebar" id="course-lesson-content-nav-inner" aria-label="Nawigacja po modułach i lekcjach">
+            <nav class="module-menu drawer-left"><ul><li class="module">Moduł 0: Fundamenty DOM, funkcje strzałkowe, zdarzenia, warunki i pętle</li><li class="lesson-item lesson" data-path="Moduł 0/Drzewo DOM i document.querySelector"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Drzewo DOM i document.querySelector</a></li><li class="lesson-item lesson" data-path="Moduł 0/Funkcje jako wartości i funkcje strzałkowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Funkcje jako wartości i funkcje strzałkowe</a></li><li class="lesson-item lesson" data-path="Moduł 0/Zdarzenia i addEventListener w drzewie DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zdarzenia i addEventListener w drzewie DOM</a></li><li class="lesson-item lesson" data-path="Moduł 0/Instrukcje warunkowe - if, else i switch"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Instrukcje warunkowe - if, else i switch</a></li><li class="lesson-item lesson" data-path="Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kolekcje elementów - querySelectorAll i pętla forEach</a></li><li class="lesson-item lesson" data-path="Moduł 0/Synteza - querySelectorAll, forEach i addEventListener"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Synteza - querySelectorAll, forEach i addEventListener</a></li><li class="module">Moduł 1: Matematyka, typy i komponenty zegarowe</li><li class="lesson-item lesson" data-path="Moduł 1/Kalkulator kosztów i rzutowanie typów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kalkulator kosztów i rzutowanie typów</a></li><li class="lesson-item lesson" data-path="Moduł 1/Zużycie materiałów i zaokrąglanie liczb"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zużycie materiałów i zaokrąglanie liczb</a></li><li class="lesson-item lesson" data-path="Moduł 1/Reszta z dzielenia i zegar cyfrowy HH-MM-SS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Reszta%20z%20dzielenia%20i%20zegar%20cyfrowy%20HH-MM-SS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Reszta z dzielenia i zegar cyfrowy HH-MM-SS</a></li><li class="lesson-item lesson" data-path="Moduł 1/Kąty, radiany i zegar tarczowy ze wskazówkami"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/K%C4%85ty%2C%20radiany%20i%20zegar%20tarczowy%20ze%20wskaz%C3%B3wkami.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kąty, radiany i zegar tarczowy ze wskazówkami</a></li><li class="module">Moduł 2: Logika warunkowa, checkboxy i przyciski opcji</li><li class="lesson-item lesson" data-path="Moduł 2/Grupy opcji radio i cenniki wariantowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Grupy opcji radio i cenniki wariantowe</a></li><li class="lesson-item lesson" data-path="Moduł 2/Wielokrotny wybór i akumulatory sumujące"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Wielokrotny wybór i akumulatory sumujące</a></li><li class="module">Moduł 3: Dynamiczne style i walidacja danych</li><li class="lesson-item lesson" data-path="Moduł 3/Analiza tekstu i dynamiczne style CSS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Analiza tekstu i dynamiczne style CSS</a></li><li class="lesson-item lesson" data-path="Moduł 3/Paski postępu i zdarzenia formularzy"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Paski postępu i zdarzenia formularzy</a></li><li class="lesson-item lesson" data-path="Moduł 3/Dynamiczne filtry graficzne CSS i suwaki"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne filtry graficzne CSS i suwaki</a></li><li class="module">Moduł 4: Tablice i komponenty multimedialne</li><li class="lesson-item lesson" data-path="Moduł 4/Karuzela zdjęć i cykliczne indeksowanie"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Karuzela zdjęć i cykliczne indeksowanie</a></li><li class="module">Moduł 5: Interaktywne drzewo DOM i stan aplikacji</li><li class="lesson-item lesson" data-path="Moduł 5/Dynamiczne listy i manipulacja drzewem DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne listy i manipulacja drzewem DOM</a></li><li class="lesson-item lesson" data-path="Moduł 5/Pamięć podręczna localStorage i trwałość danych"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Pamięć podręczna localStorage i trwałość danych</a></li><li class="module">Moduł 6: Maszyny stanów i gry turowe</li><li class="lesson-item lesson" data-path="Moduł 6/Plansza do gry i maszyna stanów tury"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Plansza do gry i maszyna stanów tury</a></li><li class="module">Moduł 7: Zaawansowane interakcje i przeciąganie elementów</li><li class="lesson-item lesson" data-path="Moduł 7/Techniki Drag and Drop i przeciąganie elementów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Techniki Drag and Drop i przeciąganie elementów</a></li></ul></nav>
+        </aside>
+        
+        <article id="course-lesson-content">
+            <h1>Zdarzenia i addEventListener w drzewie DOM</h1>
+<p>W dwóch poprzednich lekcjach pobierałeś węzły przez <code>document.querySelector</code>, zmieniałeś ich treść i klasy oraz zamykałeś operacje w funkcjach strzałkowych. Każdy z tych skryptów wykonywał się jednak dokładnie raz: natychmiast po załadowaniu strony.</p>
+<p>Gdy użytkownik klika przycisk „Lubię to”, najeżdża kursorem na kartę albo wysyła formularz, przeglądarka musi zareagować dopiero w chwili tej akcji. Nie może też zatrzymać całego programu i czekać w miejscu, bo strona przestałaby się przewijać.</p>
+<p>Do reagowania na akcje użytkownika służy model zdarzeń i metoda <span class="color-green"><code>addEventListener</code></span>.</p>
+<hr>
+<section class="lesson-section" data-lesson-section="true"><h2>📡 Architektura sterowana zdarzeniami</h2>
+<p>Przeglądarka działa w <span class="color-gold">architekturze sterowanej zdarzeniami</span>. Zamiast blokować główny wątek oczekiwaniem na ruch użytkownika, Twój skrypt uruchamia się przy starcie strony, rejestruje nasłuchy na wybranych węzłach DOM i kończy pracę.</p>
+<p>Od tej chwili przeglądarka czuwa w tle. Gdy użytkownik kliknie element, najedzie myszką albo prześle formularz, silnik tworzy zdarzenie i wywołuje zarejestrowaną przez Ciebie <span class="color-green">funkcję zwrotną</span> (callback).</p>
+<p>Podstawowy zapis rejestracji nasłuchu wygląda tak:</p>
+<pre><code class="language-javascript">const przycisk = document.querySelector("#btn-start");
+const statusEl = document.querySelector("#status");
+
+przycisk.addEventListener("click", () =&gt; {
+  statusEl.textContent = "Uruchomiono!";
+});
+</code></pre>
+<p>To wywołanie ma trzy elementy:</p>
+<ol>
+<li><span class="color-blue"><code>przycisk</code></span>: węzeł DOM, na którym nasłuchujemy.</li>
+<li><span class="color-blue"><code>"click"</code></span>: nazwa zdarzenia zapisana jako tekst.</li>
+<li><code>() =&gt; { ... }</code>: funkcja strzałkowa przekazana jako drugi argument, uruchamiana dopiero po kliknięciu.</li>
+</ol>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>⚡ Najważniejsze zdarzenia w pracy z interfejsem</h2>
+<p>Dobór właściwego typu zdarzenia decyduje o tym, w którym momencie uruchomi się Twój kod:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Nazwa zdarzenia</th>
+<th align="left">Kiedy się uruchamia</th>
+<th align="left">Typowy element docelowy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>"click"</code></td>
+<td align="left">Po pełnym kliknięciu elementu myszą lub aktywacji klawiaturą</td>
+<td align="left"><code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, element karty</td>
+</tr>
+<tr>
+<td align="left"><code>"mouseenter"</code></td>
+<td align="left">Gdy kursor myszy wjeżdża na obszar elementu</td>
+<td align="left">karta produktu, podgląd, panel</td>
+</tr>
+<tr>
+<td align="left"><code>"mouseleave"</code></td>
+<td align="left">Gdy kursor myszy opuszcza obszar elementu</td>
+<td align="left">karta produktu, podgląd, panel</td>
+</tr>
+<tr>
+<td align="left"><code>"input"</code></td>
+<td align="left">Natychmiast po każdej zmianie znaku lub przesunięciu suwaka</td>
+<td align="left"><code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>"change"</code></td>
+<td align="left">Po zatwierdzeniu zmiany (wybór opcji lub kliknięcie checkboxa)</td>
+<td align="left"><code>&lt;select&gt;</code>, <code>&lt;input type="checkbox"&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>"submit"</code></td>
+<td align="left">W chwili wysłania formularza przyciskiem lub klawiszem <kbd>Enter</kbd></td>
+<td align="left"><code>&lt;form&gt;</code> (nie sam <code>&lt;button&gt;</code>)</td>
+</tr>
+</tbody></table>
+<div class="markdown-alert markdown-alert--important">
+<p class="markdown-alert-title">
+<span class="alert-icon">📌</span> Ważny punkt
+</p>
+<div class="markdown-alert-content">
+<p>W polach tekstowych zwróć uwagę na różnicę między <span class="color-blue"><code>"input"</code></span> a <span class="color-blue"><code>"change"</code></span>. Zdarzenie <code>"input"</code> odpala się przy każdym naciśnięciu klawisza, więc sprawdza się przy podglądzie na żywo i liczniku znaków. Zdarzenie <code>"change"</code> w polu tekstowym odpala się dopiero po opuszczeniu pola.</p>
+
+</div>
+</div><hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🚫 Błąd przedwczesnego wywołania: nawiasy w addEventListener</h2>
+<p>Wiesz już z poprzedniej lekcji, że zapis <span class="color-blue"><code>zwieksz</code></span> oznacza referencję do funkcji, a zapis <span class="color-blue"><code>zwieksz()</code></span> natychmiast ją uruchamia. W <code>addEventListener</code> dopisanie nawiasów to najczęstsza przyczyna „martwych przycisków”.</p>
+<p>Przejdź krok po kroku oba warianty poniżej i zobacz, co trafia do <code>addEventListener</code> przy starcie strony oraz po kliknięciu:</p>
+<p><data-execution-tracer lang="js" scenario="event-listener"></data-execution-tracer></p>
+<p>Poprawny zapis przekazuje samą referencję bez nawiasów albo opakowuje wywołanie w funkcję strzałkową:</p>
+<pre><code class="language-javascript">// Poprawnie: przekazujemy sam przepis bez nawiasów
+btn.addEventListener("click", zwieksz);
+
+// Również poprawnie: funkcja strzałkowa czeka na kliknięcie i dopiero wtedy wywołuje zwieksz()
+btn.addEventListener("click", () =&gt; {
+  zwieksz();
+});
+</code></pre>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🧠 Stan aplikacji: zmienna poza listenerem kontra zmienna w środku</h2>
+<p>Częstym błędem przy licznikach i przełącznikach jest zadeklarowanie zmiennej stanu wewnątrz funkcji listenera:</p>
+<pre><code class="language-javascript">// Błędnie: zmienna resetuje się przy każdym kliknięciu!
+btn.addEventListener("click", () =&gt; {
+  let klikniecia = 0;
+  klikniecia = klikniecia + 1;
+  licznikEl.textContent = klikniecia;
+});
+</code></pre>
+<p>Za każdym kliknięciem powstaje tu nowa zmienna <code>klikniecia</code> o wartości <code>0</code>, rośnie do <code>1</code> i po zakończeniu funkcji znika z pamięci. Wynik nigdy nie przekroczy <code>1</code>.</p>
+<p>Aby program pamiętał wartość między kolejnymi kliknięciami, <span class="color-green">zmienna stanu</span> musi być zadeklarowana przez <span class="color-blue"><code>let</code></span> poza funkcją listenera:</p>
+<pre><code class="language-javascript">// Poprawnie: stan przechowuje wartość między kliknięciami
+let klikniecia = 0;
+
+btn.addEventListener("click", () =&gt; {
+  klikniecia = klikniecia + 1;
+  licznikEl.textContent = klikniecia;
+});
+</code></pre>
+<p>Wszystko, co ma przetrwać między kolejnymi zdarzeniami użytkownika, deklaruj poza <code>addEventListener</code>. Wewnątrz listenera trzymaj tylko zmienne pomocnicze potrzebne na jedno bieżące uruchomienie.</p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 1: Karta wpisu z licznikiem, żarówką i reakcją na mysz</h2>
+<p>Zbuduj obsługę interaktywnej karty wpisu <code>#karta-postu</code>, łącząc trzy rodzaje interakcji:</p>
+<ol>
+<li>Zadeklaruj zmienną stanu <code>let polubienia = 0;</code> poza listenerami.</li>
+<li>Podłącz zdarzenie <code>"click"</code> do <code>#btn-like</code> (zwiększa <code>polubienia</code> o <code>1</code> i aktualizuje <code>#licznik-wartosc</code>) oraz do <code>#btn-reset</code> (zeruje <code>polubienia</code> do <code>0</code> i aktualizuje <code>#licznik-wartosc</code>).</li>
+<li>Podłącz zdarzenie <code>"click"</code> do <code>#btn-swiatlo</code>, które zapala i gasi żarówkę, przełączając klasę <code>"podswietlone"</code> na <code>#karta-postu</code> przez <span class="color-green"><code>classList.toggle("podswietlone")</code></span>.</li>
+<li>Podłącz zdarzenia <code>"mouseenter"</code> i <code>"mouseleave"</code> do <code>#karta-postu</code>: po najechaniu myszką dodaj klasę <code>"aktywny-podglad"</code>, a po zjechaniu ją usuń.</li>
+</ol>
+<data-gate>
+  <data-code-runner language="javascript" sandbox="dom" title="Interaktywna karta wpisu" data-code="Y29uc3Qga2FydGFFbCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNrYXJ0YS1wb3N0dSIpOwpjb25zdCBidG5MaWtlID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2J0bi1saWtlIik7CmNvbnN0IGJ0blN3aWF0bG8gPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjYnRuLXN3aWF0bG8iKTsKY29uc3QgYnRuUmVzZXQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjYnRuLXJlc2V0Iik7CmNvbnN0IGxpY3puaWtFbCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNsaWN6bmlrLXdhcnRvc2MiKTsKCmxldCBwb2x1YmllbmlhID0gMDsKCi8vIDEuIE9ic8WCdcW8ICJjbGljayIgbmEgYnRuTGlrZSAoendpxJlrc3ogcG9sdWJpZW5pYSBpIHpha3R1YWxpenVqIGxpY3puaWtFbCkKLy8gMi4gT2JzxYJ1xbwgImNsaWNrIiBuYSBidG5SZXNldCAod3l6ZXJ1aiBwb2x1YmllbmlhIGkgemFrdHVhbGl6dWogbGljem5pa0VsKQovLyAzLiBPYnPFgnXFvCAiY2xpY2siIG5hIGJ0blN3aWF0bG8gKHByemXFgsSFY3oga2xhc8SZICJwb2Rzd2lldGxvbmUiIG5hIGthcnRhRWwgcHJ6ZXogY2xhc3NMaXN0LnRvZ2dsZSkKLy8gNC4gT2JzxYJ1xbwgIm1vdXNlZW50ZXIiIGkgIm1vdXNlbGVhdmUiIG5hIGthcnRhRWwgKGRvZGFqIC8gdXN1xYQga2xhc8SZICJha3R5d255LXBvZGdsYWQiKQ==" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJsaWtlLWluY3JlbWVudHMtdHdpY2UiLAogICAgICAgICAgInRleHQiOiAiRHd1a3JvdG5lIGtsaWtuacSZY2llICNidG4tbGlrZSB6d2nEmWtzemEgI2xpY3puaWstd2FydG9zYyBkbyBcIjJcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjYnRuLWxpa2UiIH0sCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjYnRuLWxpa2UiIH0KICAgICAgICAgIF0sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2xpY3puaWstd2FydG9zYyIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiMiIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInJlc2V0LWNsZWFycy1jb3VudGVyIiwKICAgICAgICAgICJ0ZXh0IjogIktsaWtuacSZY2llICNidG4tcmVzZXQgcG8gcG9sdWJpZW5pYWNoIHplcnVqZSAjbGljem5pay13YXJ0b3NjIG5hIFwiMFwiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFsKICAgICAgICAgICAgeyAiYWN0aW9uIjogImNsaWNrIiwgInNlbGVjdG9yIjogIiNidG4tbGlrZSIgfSwKICAgICAgICAgICAgeyAiYWN0aW9uIjogImNsaWNrIiwgInNlbGVjdG9yIjogIiNidG4tcmVzZXQiIH0KICAgICAgICAgIF0sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2xpY3puaWstd2FydG9zYyIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiMCIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogImJ1bGItdG9nZ2xlcy1vbiIsCiAgICAgICAgICAidGV4dCI6ICJLbGlrbmnEmWNpZSAjYnRuLXN3aWF0bG8gemFwYWxhIMW8YXLDs3drxJkgKGRvZGFqZSBrbGFzxJkgXCJwb2Rzd2lldGxvbmVcIiBkbyAja2FydGEtcG9zdHUpIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFsKICAgICAgICAgICAgeyAiYWN0aW9uIjogImNsaWNrIiwgInNlbGVjdG9yIjogIiNidG4tc3dpYXRsbyIgfQogICAgICAgICAgXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIja2FydGEtcG9zdHUiLCAibW9kZSI6ICJjbGFzc0NvbnRhaW5zIiwgImV4cGVjdGVkIjogInBvZHN3aWV0bG9uZSIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogImJ1bGItdG9nZ2xlcy1vZmYiLAogICAgICAgICAgInRleHQiOiAiUG9ub3duZSBrbGlrbmnEmWNpZSAjYnRuLXN3aWF0bG8gZ2FzaSDFvGFyw7N3a8SZICh6ZGVqbXVqZSBrbGFzxJkgXCJwb2Rzd2lldGxvbmVcIiB6ICNrYXJ0YS1wb3N0dSkiLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogWwogICAgICAgICAgICB7ICJhY3Rpb24iOiAiY2xpY2siLCAic2VsZWN0b3IiOiAiI2J0bi1zd2lhdGxvIiB9LAogICAgICAgICAgICB7ICJhY3Rpb24iOiAiY2xpY2siLCAic2VsZWN0b3IiOiAiI2J0bi1zd2lhdGxvIiB9CiAgICAgICAgICBdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNrYXJ0YS1wb3N0dSIsICJtb2RlIjogImNsYXNzTm90Q29udGFpbnMiLCAiZXhwZWN0ZWQiOiAicG9kc3dpZXRsb25lIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAiaG92ZXItYWRkcy1jbGFzcyIsCiAgICAgICAgICAidGV4dCI6ICJaZGFyemVuaWUgbW91c2VlbnRlciBuYSAja2FydGEtcG9zdHUgZG9kYWplIGtsYXPEmSBcImFrdHl3bnktcG9kZ2xhZFwiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFsKICAgICAgICAgICAgeyAiYWN0aW9uIjogImRpc3BhdGNoRXZlbnQiLCAic2VsZWN0b3IiOiAiI2thcnRhLXBvc3R1IiwgImV2ZW50IjogIm1vdXNlZW50ZXIiIH0KICAgICAgICAgIF0sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2thcnRhLXBvc3R1IiwgIm1vZGUiOiAiY2xhc3NDb250YWlucyIsICJleHBlY3RlZCI6ICJha3R5d255LXBvZGdsYWQiIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJsZWF2ZS1yZW1vdmVzLWNsYXNzIiwKICAgICAgICAgICJ0ZXh0IjogIlpkYXJ6ZW5pZSBtb3VzZWxlYXZlIG5hICNrYXJ0YS1wb3N0dSB1c3V3YSBrbGFzxJkgXCJha3R5d255LXBvZGdsYWRcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJkaXNwYXRjaEV2ZW50IiwgInNlbGVjdG9yIjogIiNrYXJ0YS1wb3N0dSIsICJldmVudCI6ICJtb3VzZWVudGVyIiB9LAogICAgICAgICAgICB7ICJhY3Rpb24iOiAiZGlzcGF0Y2hFdmVudCIsICJzZWxlY3RvciI6ICIja2FydGEtcG9zdHUiLCAiZXZlbnQiOiAibW91c2VsZWF2ZSIgfQogICAgICAgICAgXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIja2FydGEtcG9zdHUiLCAibW9kZSI6ICJjbGFzc05vdENvbnRhaW5zIiwgImV4cGVjdGVkIjogImFrdHl3bnktcG9kZ2xhZCIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogIm5vLWlubmVyaHRtbC13czEiLAogICAgICAgICAgInRleHQiOiAiQmV6cGllY3plxYRzdHdvOiByb3p3acSFemFuaWUgbmllIHXFvHl3YSBpbm5lckhUTUwiLAogICAgICAgICAgInR5cGUiOiAibm90LWNvbnRhaW5zIiwKICAgICAgICAgICJwYXR0ZXJuIjogImlubmVySFRNTCIKICAgICAgICB9CiAgICAgIF0=" data-html="PHN0eWxlPgogIC5saWtlLWthcnRhIHsKICAgIHBhZGRpbmc6IDE4cHg7CiAgICBib3JkZXItcmFkaXVzOiAxMnB4OwogICAgYm9yZGVyOiAycHggc29saWQgI2NiZDVlMTsKICAgIGZvbnQtZmFtaWx5OiBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWY7CiAgICBtYXgtd2lkdGg6IDM4MHB4OwogICAgYmFja2dyb3VuZDogI2Y4ZmFmYzsKICAgIGNvbG9yOiAjMGYxNzJhOwogICAgdHJhbnNpdGlvbjogYm9yZGVyLWNvbG9yIDAuMjVzIGVhc2UsIGJveC1zaGFkb3cgMC4yNXMgZWFzZSwgYmFja2dyb3VuZC1jb2xvciAwLjI1cyBlYXNlOwogIH0KCiAgLmxpa2Uta2FydGEuYWt0eXdueS1wb2RnbGFkIHsKICAgIGJvcmRlci1jb2xvcjogIzI1NjNlYjsKICAgIGJveC1zaGFkb3c6IDAgNnB4IDE2cHggcmdiYSgzNywgOTksIDIzNSwgMC4xNik7CiAgfQoKICAubGlrZS1rYXJ0YS5wb2Rzd2lldGxvbmUgewogICAgYmFja2dyb3VuZDogI2ZlZmNlODsKICAgIGJvcmRlci1jb2xvcjogI2VhYjMwODsKICAgIGJveC1zaGFkb3c6IDAgMCAyMnB4IHJnYmEoMjUwLCAyMDQsIDIxLCAwLjM1KTsKICB9CgogIC5saWtlLW5hZ2xvd2VrIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOwogICAgZ2FwOiAxMnB4OwogIH0KCiAgLmxpa2UtdHl0dWwgewogICAgbWFyZ2luOiAwOwogICAgZm9udC1zaXplOiAxLjA1cmVtOwogIH0KCiAgLyogSWtvbmEgxbxhcsOzd2tpIHpidWRvd2FuYSB3ecWCxIVjem5pZSB3IENTUyAqLwogIC5jc3MtemFyb3drYSB7CiAgICBwb3NpdGlvbjogcmVsYXRpdmU7CiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7CiAgICB3aWR0aDogMjJweDsKICAgIGhlaWdodDogMzBweDsKICAgIGZsZXgtc2hyaW5rOiAwOwogIH0KCiAgLmNzcy16YXJvd2thOjpiZWZvcmUgewogICAgY29udGVudDogIiI7CiAgICBwb3NpdGlvbjogYWJzb2x1dGU7CiAgICB0b3A6IDA7CiAgICBsZWZ0OiAxcHg7CiAgICB3aWR0aDogMjBweDsKICAgIGhlaWdodDogMjBweDsKICAgIGJvcmRlci1yYWRpdXM6IDUwJSA1MCUgNDIlIDQyJTsKICAgIGJhY2tncm91bmQ6ICNjYmQ1ZTE7CiAgICBib3JkZXI6IDJweCBzb2xpZCAjNjQ3NDhiOwogICAgdHJhbnNpdGlvbjogYmFja2dyb3VuZC1jb2xvciAwLjI1cyBlYXNlLCBib3gtc2hhZG93IDAuMjVzIGVhc2UsIGJvcmRlci1jb2xvciAwLjI1cyBlYXNlOwogIH0KCiAgLmNzcy16YXJvd2thOjphZnRlciB7CiAgICBjb250ZW50OiAiIjsKICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTsKICAgIGJvdHRvbTogMnB4OwogICAgbGVmdDogNnB4OwogICAgd2lkdGg6IDEwcHg7CiAgICBoZWlnaHQ6IDdweDsKICAgIGJvcmRlci1yYWRpdXM6IDJweCAycHggNHB4IDRweDsKICAgIGJhY2tncm91bmQ6ICM2NDc0OGI7CiAgfQoKICAubGlrZS1rYXJ0YS5wb2Rzd2lldGxvbmUgLmNzcy16YXJvd2thOjpiZWZvcmUgewogICAgYmFja2dyb3VuZDogI2ZhY2MxNTsKICAgIGJvcmRlci1jb2xvcjogI2NhOGEwNDsKICAgIGJveC1zaGFkb3c6IDAgMCAxNHB4IHJnYmEoMjUwLCAyMDQsIDIxLCAwLjk1KTsKICB9CgogIC5saWtlLWxpY3puaWsgewogICAgZm9udC1zaXplOiAxLjU1cmVtOwogICAgZm9udC13ZWlnaHQ6IDcwMDsKICAgIG1hcmdpbjogMTBweCAwIDE0cHg7CiAgfQoKICAubGlrZS1ha2NqZSB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgZmxleC13cmFwOiB3cmFwOwogICAgZ2FwOiA4cHg7CiAgfQoKICAubGlrZS1idG4gewogICAgZGlzcGxheTogaW5saW5lLWZsZXg7CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAgZ2FwOiA2cHg7CiAgICBwYWRkaW5nOiA4cHggMTNweDsKICAgIGJvcmRlci1yYWRpdXM6IDdweDsKICAgIGJvcmRlcjogbm9uZTsKICAgIGN1cnNvcjogcG9pbnRlcjsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBmb250LXNpemU6IDAuODZyZW07CiAgfQoKICAubGlrZS1idG4tLXByaW1hcnkgewogICAgYmFja2dyb3VuZDogIzI1NjNlYjsKICAgIGNvbG9yOiAjZmZmZmZmOwogIH0KCiAgLmxpa2UtYnRuLS1idWxiIHsKICAgIGJhY2tncm91bmQ6ICNmZWYwOGE7CiAgICBjb2xvcjogIzcxM2YxMjsKICB9CgogIC5saWtlLWJ0bi0tcmVzZXQgewogICAgYmFja2dyb3VuZDogI2UyZThmMDsKICAgIGNvbG9yOiAjMzM0MTU1OwogIH0KPC9zdHlsZT4KPHNlY3Rpb24gaWQ9ImthcnRhLXBvc3R1IiBjbGFzcz0ibGlrZS1rYXJ0YSI+CiAgPGRpdiBjbGFzcz0ibGlrZS1uYWdsb3dlayI+CiAgICA8aDMgY2xhc3M9Imxpa2UtdHl0dWwiPk5vdGF0a2EgbyB6ZGFyemVuaWFjaCBET008L2gzPgogICAgPHNwYW4gY2xhc3M9ImNzcy16YXJvd2thIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PC9zcGFuPgogIDwvZGl2PgogIDxwIGNsYXNzPSJsaWtlLWxpY3puaWsiPlBvbHViaWVuaWE6IDxzcGFuIGlkPSJsaWN6bmlrLXdhcnRvc2MiPjA8L3NwYW4+PC9wPgogIDxkaXYgY2xhc3M9Imxpa2UtYWtjamUiPgogICAgPGJ1dHRvbiBpZD0iYnRuLWxpa2UiIGNsYXNzPSJsaWtlLWJ0biBsaWtlLWJ0bi0tcHJpbWFyeSIgdHlwZT0iYnV0dG9uIj4rMSBieWN6a3U8L2J1dHRvbj4KICAgIDxidXR0b24gaWQ9ImJ0bi1zd2lhdGxvIiBjbGFzcz0ibGlrZS1idG4gbGlrZS1idG4tLWJ1bGIiIHR5cGU9ImJ1dHRvbiI+xbthcsOzd2thPC9idXR0b24+CiAgICA8YnV0dG9uIGlkPSJidG4tcmVzZXQiIGNsYXNzPSJsaWtlLWJ0biBsaWtlLWJ0bi0tcmVzZXQiIHR5cGU9ImJ1dHRvbiI+UmVzZXR1ajwvYnV0dG9uPgogIDwvZGl2Pgo8L3NlY3Rpb24+"></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🧭 Obiekt zdarzenia: <code>preventDefault</code> i <code>target</code></h2>
+<p>Gdy przeglądarka wywołuje Twoją funkcję zwrotną, przekazuje do niej obiekt z opisem zdarzenia. Zwyczajowo nazywamy ten parametr <span class="color-blue"><code>e</code></span> (zamiast <code>event</code>), aby edytor kodu lub IDE nie pomyliło go z przestarzałym obiektem globalnym <code>window.event</code> i nie przekreślało nazwy jako <span class="color-blue">deprecated</span>.</p>
+<pre><code class="language-javascript">formularz.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  console.log("Wysłano formularz bez przeładowania strony.");
+});
+</code></pre>
+<p>Dwie właściwości obiektu zdarzenia <span class="color-green"><code>e</code></span> wykorzystasz niemal w każdym projekcie:</p>
+<ol>
+<li><span class="color-green"><code>e.preventDefault()</code></span>: zatrzymuje domyślną akcję przeglądarki. Formularz <code>&lt;form&gt;</code> domyślnie próbuje wysłać dane na serwer i <span class="color-red">przeładować całą stronę</span>, co kasuje stan zmiennych w JavaScript. Wywołanie <code>e.preventDefault()</code> na początku listenera <code>"submit"</code> blokuje to przeładowanie.</li>
+<li><span class="color-green"><code>e.target</code></span>: wskazuje konkretny węzeł DOM, który wywołał zdarzenie. W zdarzeniu <code>"input"</code> na polu tekstowym <code>e.target.value</code> daje aktualny tekst wpisany przez użytkownika.</li>
+</ol>
+<pre><code class="language-javascript">poleTekstu.addEventListener("input", (e) =&gt; {
+  podgladEl.textContent = e.target.value;
+});
+</code></pre>
+<div class="markdown-alert markdown-alert--tip">
+<p class="markdown-alert-title">
+<span class="alert-icon">✨</span> Wskazówka
+</p>
+<div class="markdown-alert-content">
+<p>Pola formularza (<code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>) przechowują wpisaną treść we właściwości <span class="color-green"><code>value</code></span>, a zwykłe znaczniki tekstowe (<code>&lt;p&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;h2&gt;</code>) korzystają z właściwości <span class="color-green"><code>textContent</code></span>.</p>
+
+</div>
+</div><data-gate>
+<data-connection-matcher title="Połącz zdarzenie lub metodę z jej rolą w aplikacji">
+  <item left="Zdarzenie `input`" right="Uruchamia się przy każdej wpisanej lub usuniętej literze w polu"></item>
+  <item left="Zdarzenie `mouseenter`" right="Uruchamia się, gdy kursor myszy wjeżdża na obszar elementu"></item>
+  <item left="Zdarzenie `submit`" right="Rejestruje się na znaczniku form, aby obsłużyć wysłanie formularza"></item>
+  <item left="`e.preventDefault()`" right="Blokuje domyślne przeładowanie strony przy wysłaniu formularza"></item>
+  <item left="`e.target.value`" right="Zwraca bieżący tekst z pola wejściowego, które wywołało zdarzenie"></item>
+</data-connection-matcher>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🚀 Warsztat 2: Podgląd wiadomości na żywo i obsługa formularza</h2>
+<p>Połącz zdarzenia <code>"input"</code> i <code>"submit"</code> oraz <code>e.preventDefault()</code> w jednym formularzu.</p>
+<p>W HTML masz formularz <code>#form-wiadomosc</code>, pole tekstowe <code>#pole-wiadomosc</code>, podgląd <code>#podglad-tekstu</code> oraz status <code>#status-wyslania</code>.</p>
+<p>Wymagania:</p>
+<ol>
+<li>Pobierz wszystkie cztery elementy przez <code>document.querySelector</code> i zapisz w zmiennych <code>const</code>.</li>
+<li>Na polu <code>#pole-wiadomosc</code> zarejestruj <code>"input"</code> z parametrem <code>e</code> i wpisuj <code>e.target.value</code> do <code>#podglad-tekstu</code>.</li>
+<li>Na formularzu <code>#form-wiadomosc</code> zarejestruj <code>"submit"</code> z parametrem <code>e</code>, wywołaj <code>e.preventDefault()</code> i ustaw <code>#status-wyslania</code> na <code>"Wiadomość wysłana!"</code>.</li>
+</ol>
+<data-gate>
+  <data-code-runner language="javascript" sandbox="dom" title="Podgląd wiadomości i formularz" data-code="Ly8gTmFwaXN6IG9ic8WCdWfEmSBwb2RnbMSFZHUgbmEgxbx5d28gKCJpbnB1dCIpIG9yYXogd3lzecWCYW5pYSBmb3JtdWxhcnphICgic3VibWl0Iik6" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJsaXZlLXByZXZpZXctdXBkYXRlcyIsCiAgICAgICAgICAidGV4dCI6ICJXcGlzYW5pZSBcIkN6ZcWbxIchXCIgdyAjcG9sZS13aWFkb21vc2Mgb2QgcmF6dSB3ecWbd2lldGxhIFwiQ3plxZvEhyFcIiB3ICNwb2RnbGFkLXRla3N0dSIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJzZXRWYWx1ZSIsICJzZWxlY3RvciI6ICIjcG9sZS13aWFkb21vc2MiLCAidmFsdWUiOiAiQ3plxZvEhyEiIH0KICAgICAgICAgIF0sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI3BvZGdsYWQtdGVrc3R1IiwgIm1vZGUiOiAidGV4dEVxdWFscyIsICJleHBlY3RlZCI6ICJDemXFm8SHISIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInN1Ym1pdC11cGRhdGVzLXN0YXR1cyIsCiAgICAgICAgICAidGV4dCI6ICJXeXPFgmFuaWUgI2Zvcm0td2lhZG9tb3NjIHVzdGF3aWEgI3N0YXR1cy13eXNsYW5pYSBuYSBcIldpYWRvbW/Fm8SHIHd5c8WCYW5hIVwiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFsKICAgICAgICAgICAgeyAiYWN0aW9uIjogImRpc3BhdGNoRXZlbnQiLCAic2VsZWN0b3IiOiAiI2Zvcm0td2lhZG9tb3NjIiwgImV2ZW50IjogInN1Ym1pdCIsICJldmVudEluaXQiOiB7ICJjYW5jZWxhYmxlIjogdHJ1ZSB9IH0KICAgICAgICAgIF0sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI3N0YXR1cy13eXNsYW5pYSIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiV2lhZG9tb8WbxIcgd3lzxYJhbmEhIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAidXNlcy1wcmV2ZW50LWRlZmF1bHQiLAogICAgICAgICAgInRleHQiOiAiS29kIGJsb2t1amUgcHJ6ZcWCYWRvd2FuaWUgc3Ryb255IHByemV6IHByZXZlbnREZWZhdWx0KCkiLAogICAgICAgICAgInR5cGUiOiAiY29udGFpbnMiLAogICAgICAgICAgInBhdHRlcm4iOiAicHJldmVudERlZmF1bHQoKSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJuby1pbm5lcmh0bWwtd3MyIiwKICAgICAgICAgICJ0ZXh0IjogIkJlenBpZWN6ZcWEc3R3bzogcm96d2nEhXphbmllIG5pZSB1xbx5d2EgaW5uZXJIVE1MIiwKICAgICAgICAgICJ0eXBlIjogIm5vdC1jb250YWlucyIsCiAgICAgICAgICAicGF0dGVybiI6ICJpbm5lckhUTUwiCiAgICAgICAgfQogICAgICBd" data-html="PHN0eWxlPgogIC5tc2ctYm94IHsKICAgIHBhZGRpbmc6IDE2cHg7CiAgICBib3JkZXItcmFkaXVzOiAxMHB4OwogICAgYm9yZGVyOiAycHggc29saWQgI2NiZDVlMTsKICAgIGZvbnQtZmFtaWx5OiBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWY7CiAgICBtYXgtd2lkdGg6IDM4MHB4OwogICAgYmFja2dyb3VuZDogI2ZmZmZmZjsKICAgIGNvbG9yOiAjMGYxNzJhOwogIH0KCiAgLm1zZy1sYWJlbCB7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIGZvbnQtc2l6ZTogMC44NnJlbTsKICAgIGZvbnQtd2VpZ2h0OiA2MDA7CiAgICBtYXJnaW4tYm90dG9tOiA2cHg7CiAgfQoKICAubXNnLWlucHV0IHsKICAgIHdpZHRoOiAxMDAlOwogICAgYm94LXNpemluZzogYm9yZGVyLWJveDsKICAgIHBhZGRpbmc6IDhweCAxMHB4OwogICAgYm9yZGVyOiAxcHggc29saWQgIzk0YTNiODsKICAgIGJvcmRlci1yYWRpdXM6IDZweDsKICAgIG1hcmdpbi1ib3R0b206IDEwcHg7CiAgICBmb250LXNpemU6IDAuOXJlbTsKICB9CgogIC5tc2ctc3VibWl0IHsKICAgIHBhZGRpbmc6IDhweCAxNHB4OwogICAgYm9yZGVyLXJhZGl1czogNnB4OwogICAgYm9yZGVyOiBub25lOwogICAgYmFja2dyb3VuZDogIzE2YTM0YTsKICAgIGNvbG9yOiAjZmZmZmZmOwogICAgY3Vyc29yOiBwb2ludGVyOwogICAgZm9udC13ZWlnaHQ6IDYwMDsKICB9CgogIC5tc2ctcG9kZ2xhZCB7CiAgICBtYXJnaW46IDEycHggMCAwOwogICAgcGFkZGluZzogMTBweDsKICAgIGJhY2tncm91bmQ6ICNmMWY1Zjk7CiAgICBib3JkZXItcmFkaXVzOiA2cHg7CiAgICBtaW4taGVpZ2h0OiAyMHB4OwogICAgZm9udC1zaXplOiAwLjlyZW07CiAgfQoKICAubXNnLXN0YXR1cyB7CiAgICBtYXJnaW46IDhweCAwIDA7CiAgICBmb250LXdlaWdodDogNjAwOwogICAgY29sb3I6ICMxNTgwM2Q7CiAgICBtaW4taGVpZ2h0OiAyMHB4OwogIH0KPC9zdHlsZT4KPHNlY3Rpb24gY2xhc3M9Im1zZy1ib3giPgogIDxmb3JtIGlkPSJmb3JtLXdpYWRvbW9zYyI+CiAgICA8bGFiZWwgY2xhc3M9Im1zZy1sYWJlbCIgZm9yPSJwb2xlLXdpYWRvbW9zYyI+VHJlxZvEhyBrb211bmlrYXR1OjwvbGFiZWw+CiAgICA8aW5wdXQgaWQ9InBvbGUtd2lhZG9tb3NjIiBjbGFzcz0ibXNnLWlucHV0IiB0eXBlPSJ0ZXh0IiBwbGFjZWhvbGRlcj0iV3Bpc3ogd2lhZG9tb8WbxIcuLi4iIC8+CiAgICA8YnV0dG9uIGNsYXNzPSJtc2ctc3VibWl0IiB0eXBlPSJzdWJtaXQiPld5xZtsaWo8L2J1dHRvbj4KICA8L2Zvcm0+CiAgPHAgY2xhc3M9Im1zZy1wb2RnbGFkIj5Qb2RnbMSFZDogPHNwYW4gaWQ9InBvZGdsYWQtdGVrc3R1Ij48L3NwYW4+PC9wPgogIDxwIGlkPSJzdGF0dXMtd3lzbGFuaWEiIGNsYXNzPSJtc2ctc3RhdHVzIj48L3A+Cjwvc2VjdGlvbj4="></data-code-runner>
+</data-gate>
+
+<hr>
+<details class="deep-dive">
+<summary>
+<span class="deep-dive-title">🔬 Pod maską: dwa wątki przeglądarki, <code>{ passive: true }</code> i fazy propagacji zdarzeń</span>
+<span class="deep-dive-badge">SILNIK ZDARZEŃ</span>
+</summary>
+<div class="deep-dive-content">
+
+<h3>Od kliknięcia do Twojej funkcji: pętla zdarzeń (Event Loop)</h3>
+<p>Karta przeglądarki wykonuje cały JavaScript na jednym wątku głównym (<span class="color-green">Main Thread</span>). Ten sam wątek przelicza style CSS, układa layout strony i przygotowuje kolejne klatki obrazu (przy monitorze 60 Hz ma na każdą klatkę <code>16,67 ms</code>, a przy 120 Hz zaledwie <code>8,33 ms</code>).</p>
+<p>Gdy klikasz przycisk, system operacyjny przekazuje sygnał z myszy do przeglądarki, a ta wrzuca zdarzenie do kolejki zadań (<span class="color-green">Task Queue</span>). JavaScript działa w modelu <span class="color-blue">run‑to-completion</span>: żadne zdarzenie nie przerywa w połowie funkcji aktualnie działającej na stosie wywołań (<span class="color-green">Call Stack</span>). Dopiero gdy stos całkowicie opustoszeje, <span class="color-green">Event Loop</span> zdejmuje najstarsze zdarzenie z kolejki i wywołuje Twój callback z <code>addEventListener</code>. To dlatego ciężka pętla <code>while (true)</code> zamraża całą kartę: kolejka kliknięć rośnie, ale pętla zdarzeń nigdy nie dostaje szansy, by ją opróżnić.</p>
+<h3>Dlaczego <code>{ passive: true }</code> istnieje (i czemu bez niego scroll potrafi szarpać)</h3>
+<p>Nowoczesne przeglądarki (np. Chromium w C++) nie rysują przewijania strony na tym samym wątku co JavaScript. Do płynnego przesuwania obrazu mają osobny <span class="color-green">wątek kompozytora (Compositor Thread)</span>, który współpracuje bezpośrednio z GPU. Kompozytor trzyma gotowe warstwy strony jako tekstury i potrafi przesuwać je w 60 lub 120 klatkach na sekundę nawet wtedy, gdy wątek główny jest chwilowo zajęty liczeniem JS.</p>
+<p>Problem pojawia się, gdy podepniesz zwykły nasłuch na zdarzenie przewijania (<code>wheel</code>, <code>touchstart</code> lub <code>touchmove</code>):</p>
+<pre><code class="language-js">// Zwykły listener: przeglądarka NIE WIE, czy w środku padnie e.preventDefault()
+window.addEventListener("wheel", (e) =&gt; {
+  zapiszPozycjeDoAnalityki(e.deltaY);
+});
+</code></pre>
+<p>Gdy kręcisz kółkiem myszy albo przesuwasz palcem po ekranie, sygnał trafia najpierw do wątku kompozytora. Kompozytor chciałby natychmiast przesunąć teksturę strony o kilkadziesiąt pikseli, ale <span class="color-green">musi się zatrzymać</span>. Nie ma bowiem pojęcia, czy Twój callback w JS nie wywoła za chwilę <code>e.preventDefault()</code>, żeby zablokować przewijanie (tak robi np. interaktywna mapa, gdzie kółko ma przybliżać widok zamiast przewijać całą stronę).</p>
+<p>Zamiast płynnie przesunąć obraz, kompozytor wysyła zdarzenie do wątku głównego i <span class="color-green">czeka na odpowiedź</span>:</p>
+<ol>
+<li>Wątek główny kończy bieżące obliczenia JS (co może zająć np. <code>60 ms</code>).</li>
+<li>Silnik uruchamia Twój callback z <code>addEventListener</code>.</li>
+<li>Callback kończy się bez wywołania <code>e.preventDefault()</code>.</li>
+<li>Dopiero teraz kompozytor dostaje zielone światło: „nikt nie zablokował, możesz przesunąć ekran”.</li>
+</ol>
+<p>Efekt? Strona zacięła się na kilka klatek, mimo że Twój kod wcale nie chciał blokować przewijania. Rozwiązaniem tego wąskiego gardła jest trzeci argument <code>addEventListener</code> z flagą <code>{ passive: true }</code>:</p>
+<pre><code class="language-js">// Kontrakt dla silnika przeglądarki: „obiecuję, że NIE wywołam preventDefault()”
+window.addEventListener("wheel", (e) =&gt; {
+  zapiszPozycjeDoAnalityki(e.deltaY);
+}, { passive: true });
+</code></pre>
+<p>Flaga <code>{ passive: true }</code> to jawna obietnica złożona silnikowi C++ przeglądarki. Kompozytor odnotowuje ją w tablicy obszarów przewijania i przy kolejnym ruchu kółka <span class="color-green">nie czeka już na wątek główny</span>: natychmiast przesuwa klatkę na GPU z zerowym opóźnieniem, a Twój callback JS uruchamia się asynchronicznie, gdy wątek główny będzie wolny.</p>
+<p>Jeśli złamiesz obietnicę i wewnątrz pasywnego listenera jednak wywołasz <code>e.preventDefault()</code>, przeglądarka <span class="color-green">zignoruje</span> to polecenie (klatka mogła już zostać przesunięta) i wypisze ostrzeżenie w konsoli. Co ciekawe, w nowoczesnych przeglądarkach (Chrome, Firefox, Safari) zdarzenia <code>touchstart</code>, <code>touchmove</code> oraz <code>wheel</code> podpięte na <code>window</code>, <code>document</code> lub <code>document.body</code> mają <code>{ passive: true }</code> włączone domyślnie. Jeśli więc na elemencie <code>&lt;canvas&gt;</code> albo mapie naprawdę chcesz zablokować scroll, musisz jawnie przekazać <code>{ passive: false }</code>.</p>
+<h3>Trzy fazy propagacji: <code>e.target</code> kontra <code>e.currentTarget</code></h3>
+<p>Zgodnie ze specyfikacją WHATWG DOM każde kliknięcie elementu zagnieżdżonego (np. ikony <code>&lt;span&gt;</code> wewnątrz <code>&lt;button&gt;</code>, który siedzi w <code>&lt;article&gt;</code>) uruchamia trzyetapową podróż zdarzenia przez drzewo:</p>
+<ol>
+<li><span class="color-green">Przechwytywanie (capturing):</span> zdarzenie schodzi z góry w dół od <code>window</code> i <code>document</code> aż do klikniętego elementu.</li>
+<li><span class="color-green">Cel (target):</span> zdarzenie dociera do najgłębszego klikniętego węzła.</li>
+<li><span class="color-green">Bąbelkowanie (bubbling):</span> zdarzenie wraca w górę przez wszystkich przodków aż do <code>window</code> (dotyczy m.in. <code>click</code>, <code>input</code>, <code>submit</code>; nie bąbelkują m.in. <code>mouseenter</code>, <code>mouseleave</code>, <code>focus</code> i <code>blur</code>).</li>
+</ol>
+<p>Domyślnie <code>addEventListener</code> reaguje w fazie bąbelkowania (chyba że podasz <code>{ capture: true }</code>). Z tej podróży wynika jedna z najczęstszych pułapek w pracy z DOM, czyli różnica między <code>e.target</code> a <code>e.currentTarget</code>:</p>
+<pre><code class="language-html">&lt;button id="btn-usun"&gt;
+  &lt;span class="ikona"&gt;🗑&lt;/span&gt;
+  &lt;span class="etykieta"&gt;Usuń&lt;/span&gt;
+&lt;/button&gt;
+</code></pre>
+<pre><code class="language-js">document.querySelector("#btn-usun").addEventListener("click", (e) =&gt; {
+  console.log(e.target);        // kliknięty &lt;span&gt; (np. .ikona), jeśli trafiłeś w ikonę!
+  console.log(e.currentTarget); // ZAWSZE &lt;button id="btn-usun"&gt; (element z listenerem)
+});
+</code></pre>
+<p>Jeśli w takim przycisku odczytasz <code>e.target.id</code>, to przy kliknięciu w napis „Usuń” dostaniesz pusty tekst <code>""</code>, bo <code>id</code> ma przycisk, a nie wewnętrzny <code>&lt;span&gt;</code>. Natomiast <code>e.currentTarget</code> zawsze wskazuje dokładnie ten element, na którym wywołałeś <code>addEventListener</code>.</p>
+<h3><code>e.preventDefault()</code> kontra <code>e.stopPropagation()</code> oraz opcje cyklu życia</h3>
+<p>Te dwie metody często się myli, bo obie „coś zatrzymują”, ale sterują dwoma zupełnie niezależnymi mechanizmami:</p>
+<ul>
+<li><span class="color-green"><code>e.preventDefault()</code></span> ustawia w obiekcie zdarzenia flagę <code>defaultPrevented = true</code>. Blokuje wbudowane zachowanie przeglądarki (np. wysłanie formularza, przejście po linku <code>&lt;a&gt;</code>, zaznaczenie tekstu), ale <span class="color-green">nie zatrzymuje</span> bąbelkowania zdarzenia w górę drzewa DOM.</li>
+<li><span class="color-green"><code>e.stopPropagation()</code></span> przerywa dalszą wędrówkę zdarzenia przez przodków w drzewie DOM (rodzice nie dostaną powiadomienia), ale <span class="color-green">nie blokuje</span> domyślnej akcji przeglądarki.</li>
+<li><span class="color-green"><code>{ once: true }</code></span> w trzecim argumencie (<code>el.addEventListener("click", fn, { once: true })</code>) automatycznie odpina listener po pierwszym wywołaniu, bez konieczności ręcznego wywoływania <code>removeEventListener</code>.</li>
+<li><span class="color-green"><code>{ signal: controller.signal }</code></span> (z obiektem <code>new AbortController()</code>) pozwala jednym wywołaniem <code>controller.abort()</code> odpiąć naraz całą grupę powiązanych listenerów, co chroni większe aplikacje przed wyciekami pamięci.</li>
+</ul>
+</div>
+</details>
+
+<hr>
+<h3><span class="header-koala"><span>🦾</span><span>🐨</span><span>🦾</span></span> Co masz wynieść z tej lekcji:</h3>
+<ul>
+<li><span class="color-green">Model zdarzeń</span>: skrypt rejestruje nasłuchy przez <code>addEventListener</code> i uruchamia kod dopiero w reakcji na akcję użytkownika.</li>
+<li><span class="color-green">Callback bez nawiasów</span>: przekazuj referencję <code>fn</code> albo funkcję strzałkową <code>() =&gt; { ... }</code>, bo dopisanie <code>()</code> w <code>addEventListener("click", fn())</code> uruchamia funkcję przy starcie strony i rejestruje <code>undefined</code>.</li>
+<li><span class="color-green">Dobór typu zdarzenia</span>: <code>"click"</code> dla przycisków, <code>"mouseenter"</code> i <code>"mouseleave"</code> dla reakcji na kursor myszy, <code>"input"</code> dla podglądu na żywo, <code>"change"</code> dla wyborów z list, <code>"submit"</code> wyłącznie na znaczniku <code>&lt;form&gt;</code>.</li>
+<li><span class="color-green">Formularz i <code>e.preventDefault()</code></span>: w obsłudze <code>"submit"</code> blokuj domyślne przeładowanie strony, aby nie wyzerować stanu skryptu.</li>
+<li><span class="color-green">Zmienna stanu poza listenerem</span>: zmienne zadeklarowane wewnątrz funkcji zwrotnej tworzą się od zera przy każdym kolejnym zdarzeniu.</li>
+</ul>
+</section>
+        </article>
+
+        <!-- Puste miejsce na nawigację po nagłówkach -->
+        <section id="course-lesson-content-nav" class="drawer-right" aria-label="Spis treści lekcji"></section>
+    </main>
+
+    <footer>
+      <p>
+        <button class="important-font scroll-to-top-btn" aria-label="Wróć na górę" title="Wróć na górę">
+          <span style="font-size: 28px;position: absolute;top: 0;left: 16px;">⬆</span>
+        </button>
+        <span class="important-font">©</span> 2026 Koala-V
+      </p>
+      <p>kamil.zbrzezniak@teb.edu.pl</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <script>
+      (function () {
+        try {
+          var c = document.cookie.split('; ').find(row => row.startsWith('theme='));
+          var t = c ? c.split('=')[1] : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') {
+            document.write('<style>html, body { background-color: #0b0f19; color: #e1e1e1; }</style>');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrukcje warunkowe - if, else i switch - Koala-V</title>
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/course-style.css" />
+    <script type="module" src="/js/course-app.js"></script>
+</head>
+<body class="browser-firefox">
+    <a class="skip-link" href="#course-lesson-content">Przejdź do treści lekcji</a>
+    <div id="course-slug" style="display:none;">javascript</div>
+    <header>
+        <p class="site-logo medievalsharp-regular">
+            <a href="/" aria-label="Koala-V — strona główna">
+                <img src="/main-logo.svg" alt="" height="80" width="80" class="lazy-image lazy-image--loaded">
+                <span class="logo-text">Koala-V</span>
+            </a>
+        </p>
+        <div class="header-actions" id="header-actions">
+           <!-- Zdublowany theme-switcher z html zostal usuniety. js zajmie sie dodaniem jednego! -->
+        </div>
+
+        <div class="course-mobile-header">
+            <div class="header-left">
+                <button class="btn btn-icon btn-drawer btn-modules" aria-label="Moduły" title="Moduły" aria-expanded="false" aria-controls="course-lesson-content-nav-inner">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon btn-drawer btn-toc" aria-label="Spis Treści" title="Spis Treści" aria-expanded="false" aria-controls="course-lesson-content-nav">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="drawer-backdrop"></div>
+
+    <main class="course-page fade-in" id="course-page-shell">
+        <aside class="course-sidebar" id="course-lesson-content-nav-inner" aria-label="Nawigacja po modułach i lekcjach">
+            <nav class="module-menu drawer-left"><ul><li class="module">Moduł 0: Fundamenty DOM, funkcje strzałkowe, zdarzenia, warunki i pętle</li><li class="lesson-item lesson" data-path="Moduł 0/Drzewo DOM i document.querySelector"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Drzewo DOM i document.querySelector</a></li><li class="lesson-item lesson" data-path="Moduł 0/Funkcje jako wartości i funkcje strzałkowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Funkcje jako wartości i funkcje strzałkowe</a></li><li class="lesson-item lesson" data-path="Moduł 0/Zdarzenia i addEventListener w drzewie DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zdarzenia i addEventListener w drzewie DOM</a></li><li class="lesson-item lesson" data-path="Moduł 0/Instrukcje warunkowe - if, else i switch"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Instrukcje warunkowe - if, else i switch</a></li><li class="lesson-item lesson" data-path="Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kolekcje elementów - querySelectorAll i pętla forEach</a></li><li class="lesson-item lesson" data-path="Moduł 0/Synteza - querySelectorAll, forEach i addEventListener"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Synteza - querySelectorAll, forEach i addEventListener</a></li><li class="module">Moduł 1: Matematyka, typy i komponenty zegarowe</li><li class="lesson-item lesson" data-path="Moduł 1/Kalkulator kosztów i rzutowanie typów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kalkulator kosztów i rzutowanie typów</a></li><li class="lesson-item lesson" data-path="Moduł 1/Zużycie materiałów i zaokrąglanie liczb"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zużycie materiałów i zaokrąglanie liczb</a></li><li class="lesson-item lesson" data-path="Moduł 1/Reszta z dzielenia i zegar cyfrowy HH-MM-SS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Reszta%20z%20dzielenia%20i%20zegar%20cyfrowy%20HH-MM-SS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Reszta z dzielenia i zegar cyfrowy HH-MM-SS</a></li><li class="lesson-item lesson" data-path="Moduł 1/Kąty, radiany i zegar tarczowy ze wskazówkami"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/K%C4%85ty%2C%20radiany%20i%20zegar%20tarczowy%20ze%20wskaz%C3%B3wkami.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kąty, radiany i zegar tarczowy ze wskazówkami</a></li><li class="module">Moduł 2: Logika warunkowa, checkboxy i przyciski opcji</li><li class="lesson-item lesson" data-path="Moduł 2/Grupy opcji radio i cenniki wariantowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Grupy opcji radio i cenniki wariantowe</a></li><li class="lesson-item lesson" data-path="Moduł 2/Wielokrotny wybór i akumulatory sumujące"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Wielokrotny wybór i akumulatory sumujące</a></li><li class="module">Moduł 3: Dynamiczne style i walidacja danych</li><li class="lesson-item lesson" data-path="Moduł 3/Analiza tekstu i dynamiczne style CSS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Analiza tekstu i dynamiczne style CSS</a></li><li class="lesson-item lesson" data-path="Moduł 3/Paski postępu i zdarzenia formularzy"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Paski postępu i zdarzenia formularzy</a></li><li class="lesson-item lesson" data-path="Moduł 3/Dynamiczne filtry graficzne CSS i suwaki"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne filtry graficzne CSS i suwaki</a></li><li class="module">Moduł 4: Tablice i komponenty multimedialne</li><li class="lesson-item lesson" data-path="Moduł 4/Karuzela zdjęć i cykliczne indeksowanie"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Karuzela zdjęć i cykliczne indeksowanie</a></li><li class="module">Moduł 5: Interaktywne drzewo DOM i stan aplikacji</li><li class="lesson-item lesson" data-path="Moduł 5/Dynamiczne listy i manipulacja drzewem DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne listy i manipulacja drzewem DOM</a></li><li class="lesson-item lesson" data-path="Moduł 5/Pamięć podręczna localStorage i trwałość danych"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Pamięć podręczna localStorage i trwałość danych</a></li><li class="module">Moduł 6: Maszyny stanów i gry turowe</li><li class="lesson-item lesson" data-path="Moduł 6/Plansza do gry i maszyna stanów tury"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Plansza do gry i maszyna stanów tury</a></li><li class="module">Moduł 7: Zaawansowane interakcje i przeciąganie elementów</li><li class="lesson-item lesson" data-path="Moduł 7/Techniki Drag and Drop i przeciąganie elementów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Techniki Drag and Drop i przeciąganie elementów</a></li></ul></nav>
+        </aside>
+        
+        <article id="course-lesson-content">
+            <h1>Instrukcje warunkowe: if, else i switch</h1>
+<p>W poprzedniej lekcji podpiąłeś formularz pod zdarzenie <code>"submit"</code> i zablokowałeś przeładowanie strony przez <code>e.preventDefault()</code>. Tamten skrypt miał jednak jedną wadę: wyświetlał komunikat „Wiadomość wysłana!” nawet wtedy, gdy użytkownik kliknął przycisk z całkowicie pustym polem.</p>
+<p>Prawdziwa aplikacja musi podejmować decyzje na podstawie danych. Jeśli pole jest puste, pokaż błąd; jeśli numer telefonu nie ma kierunkowego <code>+48</code>, dopisz go automatycznie; jeśli klient wybierze paczkomat, nalicz <code>12 zł</code>, a przy odbiorze osobistym <code>0 zł</code>. Do sterowania takimi rozgałęzieniami służą instrukcje warunkowe <span class="color-green"><code>if</code></span>, <span class="color-green"><code>else</code></span> oraz <span class="color-green"><code>switch</code></span>.</p>
+<hr>
+<section class="lesson-section" data-lesson-section="true"><h2>🔀 Instrukcja <code>if</code>, <code>else if</code> oraz <code>else</code></h2>
+<p>Instrukcja <span class="color-green"><code>if</code></span> sprawdza warunek w nawiasach okrągłych. Jeśli wynik to <span class="color-green"><code>true</code></span>, wykonuje blok kodu w klamrach <code>{ ... }</code>. Jeśli <span class="color-green"><code>false</code></span>, przechodzi do kolejnej gałęzi <span class="color-green"><code>else if</code></span> albo do gałęzi awaryjnej <span class="color-green"><code>else</code></span>.</p>
+<p>Silnik JavaScript sprawdza gałęzie <span class="color-green">od góry do dołu</span> i wykonuje wyłącznie <span class="color-green">pierwszą</span>, której warunek okaże się prawdziwy. Resztę pomija.</p>
+<h3>Dwa sposoby myślenia o zakresach (przykład BMI)</h3>
+<p>Załóżmy, że masz zamienić liczbową wartość wskaźnika <span class="color-green">BMI</span> na słowny komunikat według tabeli:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Zakres BMI</th>
+<th align="left">Kategoria</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">poniżej <code>18.5</code></td>
+<td align="left">Niedowaga</td>
+</tr>
+<tr>
+<td align="left"><code>18.5</code> do <code>24.9</code></td>
+<td align="left">Norma</td>
+</tr>
+<tr>
+<td align="left"><code>25.0</code> do <code>29.9</code></td>
+<td align="left">Nadwaga</td>
+</tr>
+<tr>
+<td align="left"><code>30.0</code> i więcej</td>
+<td align="left">Otyłość</td>
+</tr>
+</tbody></table>
+<p>Możesz to zapisać na dwa poprawne sposoby:</p>
+<ol>
+<li><span class="color-green">Zapis wprost z tabeli (przedziały z <code>&amp;&amp;</code>):</span> przepisujesz oba końce każdego zakresu (<code>bmi &gt;= 18.5 &amp;&amp; bmi &lt; 25</code>). Kod jest poprawny, ale powtarzasz te same granice dwa razy.</li>
+<li><span class="color-green">Zapis od najwyższego progu w dół (bez <code>&amp;&amp;</code>):</span> zaczynasz od <code>if (bmi &gt;= 30)</code>. Jeśli ten warunek jest fałszywy, to w kolejnej gałęzi <code>else if (bmi &gt;= 25)</code> masz już <span class="color-green">pewność</span>, że <code>bmi</code> jest mniejsze od <code>30</code>. Nie musisz więc pisać <code>&amp;&amp; bmi &lt; 30</code>: sama kolejność gałęzi załatwia górną granicę!</li>
+</ol>
+<p>Przełączaj strategie w poniższej wizualizacji i przesuwaj suwak BMI. Sprawdź też trzecią zakładkę (<span class="color-green">Pułapka: zła kolejność</span>), żeby zobaczyć, jak jeden zbyt szeroki warunek na górze zamienia resztę drabinki w martwy kod:</p>
+<p><data-branch-range mode="optimized" initial="27.5"></data-branch-range></p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>⚖️ Operatory porównania i operatory logiczne</h2>
+<p>Wewnątrz <code>if (...)</code> budujesz warunki za pomocą operatorów porównania oraz operatorów logicznych:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Operator</th>
+<th align="left">Znaczenie</th>
+<th align="left">Przykład</th>
+<th align="left">Wynik</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>===</code></td>
+<td align="left">Równe (wartość <span class="color-green">i typ</span>)</td>
+<td align="left"><code>5 === 5</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>!==</code></td>
+<td align="left">Różne (wartość lub typ)</td>
+<td align="left"><code>"5" !== 5</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>&lt;</code> / <code>&lt;=</code></td>
+<td align="left">Mniejsze / mniejsze lub równe</td>
+<td align="left"><code>8 &lt;= 8</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>&gt;</code> / <code>&gt;=</code></td>
+<td align="left">Większe / większe lub równe</td>
+<td align="left"><code>3 &gt; 10</code></td>
+<td align="left"><code>false</code></td>
+</tr>
+<tr>
+<td align="left"><code>&amp;&amp;</code></td>
+<td align="left">Logiczne <span class="color-green">I</span> (oba muszą być prawdziwe)</td>
+<td align="left"><code>wiek &gt;= 18 &amp;&amp; zgoda</code></td>
+<td align="left"><code>true</code>, gdy oba są <code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>||</code></td>
+<td align="left">Logiczne <span class="color-green">LUB</span> (wystarczy jeden prawdziwy)</td>
+<td align="left"><code>kod === "VIP" || kwota &gt;= 300</code></td>
+<td align="left"><code>true</code>, gdy choć jeden jest <code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>!</code></td>
+<td align="left">Negacja (<span class="color-green">NIE</span>: odwraca wynik)</td>
+<td align="left"><code>!jestZalogowany</code></td>
+<td align="left"><code>true</code>, gdy zmienna jest <code>false</code></td>
+</tr>
+</tbody></table>
+<h3>Dlaczego zawsze piszemy <code>===</code> zamiast <code>==</code></h3>
+<p>Podwójny znak równości <code>==</code> wykonuje przed porównaniem <span class="color-green">niejawną konwersję typów</span>, co prowadzi do podchwytliwych błędów:</p>
+<pre><code class="language-javascript">"0" == 0      // true  (tekst "0" został po cichu zamieniony na liczbę 0)
+"" == false   // true  (pusty napis zamieniony na false)
+"5" == 5      // true
+
+"0" === 0     // false (string i number to różne typy)
+"" === false  // false
+"5" === 5     // false
+</code></pre>
+<p>Potrójny znak <code>===</code> nigdy nie zgaduje typów. Jeśli porównujesz wartość z pola <code>&lt;input&gt;</code> (która zawsze jest napisem <code>string</code>) z liczbą <code>number</code>, użyj jawnej konwersji <code>Number(pole.value) === 5</code>.</p>
+<h3>Wartości fałszywe (falsy)</h3>
+<p>Gdy wpiszesz do <code>if (wartosc)</code> coś, co nie jest bezpośrednio <code>true</code> ani <code>false</code>, JavaScript ocenia, czy ta wartość jest „prawdziwa” (<span class="color-blue">truthy</span>), czy „fałszywa” (<span class="color-blue">falsy</span>). Fałszywych wartości jest dokładnie sześć: <code>false</code>, <code>0</code>, <code>""</code> (pusty napis), <code>null</code>, <code>undefined</code> oraz <code>NaN</code>. Cała reszta (w tym <code>"0"</code>, <code>"false"</code> czy same spacje <code>"   "</code>) daje <code>true</code>.</p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🔤 Praca z tekstem z formularza: <code>.trim()</code>, <code>.startsWith()</code> i łączenie napisów</h2>
+<p>Dane wpisane przez użytkownika w <code>&lt;input&gt;</code> prawie nigdy nie są idealne: ktoś wklei numer telefonu ze spacjami na końcu, ktoś inny pominie kierunkowy <code>+48</code>. Zanim sięgniesz po wyrażenia regularne, w 90% prostych walidacji wystarczą trzy narzędzia wbudowane w każdy napis (<code>string</code>):</p>
+<ol>
+<li><span class="color-green"><code>.trim()</code>:</span> usuwa białe znaki (spacje, tabulatory) z początku i końca napisu, nie zmieniając oryginału:<pre><code class="language-javascript">const surowy = "   601202303  ";
+const czysty = surowy.trim(); // "601202303"
+</code></pre>
+</li>
+<li><span class="color-green"><code>.startsWith(tekst)</code>:</span> sprawdza, czy napis zaczyna się od podanego fragmentu, i zwraca <code>true</code> albo <code>false</code> (idealne do <code>if</code>):<pre><code class="language-javascript">const numer = "+48601202303";
+numer.startsWith("+48"); // true
+</code></pre>
+</li>
+<li><span class="color-green">Konkatenacja (łączenie napisów):</span> sklejasz tekst operatorem <code>+</code> albo wygodnym <span class="color-green">szablonem tekstowym</span> w grawisach (<code>`...`</code> z <code>${zmienna}</code> w środku):<pre><code class="language-javascript">const numer = "601202303";
+
+// Sposób 1: operator +
+const pelny1 = "+48" + numer;       // "+48601202303"
+
+// Sposób 2: szablon tekstowy (template literal)
+const pelny2 = `Zapisano: +48${numer}`; // "Zapisano: +48601202303"
+</code></pre>
+</li>
+</ol>
+<data-gate>
+<data-connection-matcher title="Sprawdź się: jaki wynik da każde wyrażenie w JavaScript?">
+  <div class="cmw-item" data-left="&quot;5&quot; === 5" data-right="false (różne typy: string i number)"></div>
+  <div class="cmw-item" data-left="&quot;  abc  &quot;.trim()" data-right="&quot;abc&quot; (usunięte spacje z obu końców)"></div>
+  <div class="cmw-item" data-left="&quot;+48601202303&quot;.startsWith(&quot;+48&quot;)" data-right="true (napis zaczyna się od prefiksu +48)"></div>
+  <div class="cmw-item" data-left="&quot;+48&quot; + &quot;601202303&quot;" data-right="&quot;+48601202303&quot; (konkatenacja napisów)"></div>
+  <div class="cmw-item" data-left="!(5 > 10)" data-right="true (negacja wartości false)"></div>
+</data-connection-matcher>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 1: Walidacja i standaryzacja numeru telefonu</h2>
+<p>Użytkownicy wpisują w formularzu kontaktowym numer telefonu na dwa sposoby: albo samo 9 cyfr (<code>601202303</code>), albo od razu z polskim kierunkowym (<code>+48601202303</code>). Zdarza się też, że wkleją przypadkowe spacje na początku lub końcu.</p>
+<p>Napisz obsługę zdarzenia <code>"submit"</code> na <code>#form-tel</code>, która:</p>
+<ol>
+<li>zatrzymuje przeładowanie strony przez <code>e.preventDefault()</code>,</li>
+<li>pobiera wpis z <code>#pole-tel</code> i czyści go metodą <code>.trim()</code>,</li>
+<li>sprawdza w <code>if / else if / else</code>:<ul>
+<li>jeśli wpis jest pusty (<code>=== ""</code>) -&gt; tekst <code>"Podaj numer telefonu!"</code>, klasa <code>"blad"</code> (usuń <code>"sukces"</code>),</li>
+<li>jeśli wpis zaczyna się od <code>"+48"</code> (<code>startsWith("+48")</code>):<ul>
+<li>gdy <code>numer.length !== 12</code> -&gt; tekst <code>"Numer z +48 musi mieć 12 znaków."</code>, klasa <code>"blad"</code> (usuń <code>"sukces"</code>),</li>
+<li>w przeciwnym razie -&gt; tekst <code>"Zapisano: " + numer</code>, klasa <code>"sukces"</code> (usuń <code>"blad"</code>),</li>
+</ul>
+</li>
+<li>w przeciwnym razie (użytkownik nie podał kierunkowego):<ul>
+<li>gdy <code>numer.length !== 9</code> -&gt; tekst <code>"Numer bez kierunkowego musi mieć 9 cyfr."</code>, klasa <code>"blad"</code> (usuń <code>"sukces"</code>),</li>
+<li>w przeciwnym razie -&gt; <span class="color-green">dopisuje kierunkowy przez konkatenację</span> (<code>"+48" + numer</code>), ustawia tekst <code>"Zapisano: +48" + numer</code>, klasa <code>"sukces"</code> (usuń <code>"blad"</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<data-gate>
+<data-code-runner language="javascript" sandbox="dom" title="Walidacja i standaryzacja numeru telefonu" data-code="Y29uc3QgZm9ybVRlbCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNmb3JtLXRlbCIpOwpjb25zdCBwb2xlVGVsID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI3BvbGUtdGVsIik7CmNvbnN0IGtvbXVuaWthdCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNrb211bmlrYXQtdGVsIik7Cgpmb3JtVGVsLmFkZEV2ZW50TGlzdGVuZXIoInN1Ym1pdCIsIChlKSA9PiB7CiAgZS5wcmV2ZW50RGVmYXVsdCgpOwogIGNvbnN0IG51bWVyID0gcG9sZVRlbC52YWx1ZS50cmltKCk7CgogIC8vIFp3YWxpZHVqIGkgdXN0YW5kYXJ5enVqIG51bWVyIHRlbGVmb251IChpZiAvIGVsc2UgaWYgLyBlbHNlKToKCn0pOw==" data-requirements="WwogIHsKICAgICJpZCI6ICJkb20tZW1wdHktcGhvbmUiLAogICAgInRleHQiOiAiUHVzdGUgcG9sZSAobHViIHNhbWUgc3BhY2plKSB1c3Rhd2lhIGtsYXPEmSBibGFkIGkga29tdW5pa2F0IG8gYnJha3UgbnVtZXJ1IiwKICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICJhY3Rpb25zIjogWwogICAgICB7ICJ0eXBlIjogInNldFZhbHVlIiwgInNlbGVjdG9yIjogIiNwb2xlLXRlbCIsICJ2YWx1ZSI6ICIgICAiIH0sCiAgICAgIHsgInR5cGUiOiAiZGlzcGF0Y2hFdmVudCIsICJzZWxlY3RvciI6ICIjZm9ybS10ZWwiLCAiZXZlbnQiOiAic3VibWl0IiB9CiAgICBdLAogICAgImFzc2VydGlvbnMiOiBbCiAgICAgIHsgInNlbGVjdG9yIjogIiNrb211bmlrYXQtdGVsIiwgImNsYXNzQ29udGFpbnMiOiAiYmxhZCIgfSwKICAgICAgeyAic2VsZWN0b3IiOiAiI2tvbXVuaWthdC10ZWwiLCAiY2xhc3NOb3RDb250YWlucyI6ICJzdWtjZXMiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNrb211bmlrYXQtdGVsIiwgInRleHRJbmNsdWRlcyI6ICJQb2RhaiBudW1lciIgfQogICAgXQogIH0sCiAgewogICAgImlkIjogImRvbS1zaG9ydC1waG9uZSIsCiAgICAidGV4dCI6ICJaYSBrcsOzdGtpIG51bWVyIGJleiBraWVydW5rb3dlZ28gdXN0YXdpYSBrbGFzxJkgYmxhZCBpIGluZm9ybWFjasSZIG8gOSBjeWZyYWNoIiwKICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICJhY3Rpb25zIjogWwogICAgICB7ICJ0eXBlIjogInNldFZhbHVlIiwgInNlbGVjdG9yIjogIiNwb2xlLXRlbCIsICJ2YWx1ZSI6ICIxMjM0NSIgfSwKICAgICAgeyAidHlwZSI6ICJkaXNwYXRjaEV2ZW50IiwgInNlbGVjdG9yIjogIiNmb3JtLXRlbCIsICJldmVudCI6ICJzdWJtaXQiIH0KICAgIF0sCiAgICAiYXNzZXJ0aW9ucyI6IFsKICAgICAgeyAic2VsZWN0b3IiOiAiI2tvbXVuaWthdC10ZWwiLCAiY2xhc3NDb250YWlucyI6ICJibGFkIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIja29tdW5pa2F0LXRlbCIsICJjbGFzc05vdENvbnRhaW5zIjogInN1a2NlcyIgfSwKICAgICAgeyAic2VsZWN0b3IiOiAiI2tvbXVuaWthdC10ZWwiLCAidGV4dEluY2x1ZGVzIjogIjkiIH0KICAgIF0KICB9LAogIHsKICAgICJpZCI6ICJkb20tc3RhbmRhcmRpemUtOS1kaWdpdHMiLAogICAgInRleHQiOiAiUG9wcmF3bnkgOS1jeWZyb3d5IG51bWVyIHplIHNwYWNqYW1pIHpvc3RhamUgb2N6eXN6Y3pvbnkgaSB1enVwZcWCbmlvbnkgbyArNDgiLAogICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgImFjdGlvbnMiOiBbCiAgICAgIHsgInR5cGUiOiAic2V0VmFsdWUiLCAic2VsZWN0b3IiOiAiI3BvbGUtdGVsIiwgInZhbHVlIjogIiAgNjAxMjAyMzAzICAiIH0sCiAgICAgIHsgInR5cGUiOiAiZGlzcGF0Y2hFdmVudCIsICJzZWxlY3RvciI6ICIjZm9ybS10ZWwiLCAiZXZlbnQiOiAic3VibWl0IiB9CiAgICBdLAogICAgImFzc2VydGlvbnMiOiBbCiAgICAgIHsgInNlbGVjdG9yIjogIiNrb211bmlrYXQtdGVsIiwgImNsYXNzQ29udGFpbnMiOiAic3VrY2VzIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIja29tdW5pa2F0LXRlbCIsICJjbGFzc05vdENvbnRhaW5zIjogImJsYWQiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNrb211bmlrYXQtdGVsIiwgInRleHRJbmNsdWRlcyI6ICIrNDg2MDEyMDIzMDMiIH0KICAgIF0KICB9LAogIHsKICAgICJpZCI6ICJkb20ta2VlcC1leGlzdGluZy1wcmVmaXgiLAogICAgInRleHQiOiAiUG9wcmF3bnkgbnVtZXIgeiArNDggcHJ6ZWNob2R6aSBiZXogZHVibG93YW5pYSBwcmVmaWtzdSAoKzQ4KzQ4KSIsCiAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAiYWN0aW9ucyI6IFsKICAgICAgeyAidHlwZSI6ICJzZXRWYWx1ZSIsICJzZWxlY3RvciI6ICIjcG9sZS10ZWwiLCAidmFsdWUiOiAiKzQ4NTAwNjAwNzAwIiB9LAogICAgICB7ICJ0eXBlIjogImRpc3BhdGNoRXZlbnQiLCAic2VsZWN0b3IiOiAiI2Zvcm0tdGVsIiwgImV2ZW50IjogInN1Ym1pdCIgfQogICAgXSwKICAgICJhc3NlcnRpb25zIjogWwogICAgICB7ICJzZWxlY3RvciI6ICIja29tdW5pa2F0LXRlbCIsICJjbGFzc0NvbnRhaW5zIjogInN1a2NlcyIgfSwKICAgICAgeyAic2VsZWN0b3IiOiAiI2tvbXVuaWthdC10ZWwiLCAiY2xhc3NOb3RDb250YWlucyI6ICJibGFkIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIja29tdW5pa2F0LXRlbCIsICJ0ZXh0SW5jbHVkZXMiOiAiKzQ4NTAwNjAwNzAwIiB9CiAgICBdCiAgfSwKICB7CiAgICAiaWQiOiAibm8taW5uZXJodG1sIiwKICAgICJ0ZXh0IjogIk5pZSB1xbx5d2EgbmllYmV6cGllY3puZWdvIGlubmVySFRNTCIsCiAgICAidHlwZSI6ICJub3QtY29udGFpbnMiLAogICAgInBhdHRlcm4iOiAiaW5uZXJIVE1MIgogIH0KXQ==" data-html="PHN0eWxlPgogIC5wYW5lbC10ZWwgewogICAgZm9udC1mYW1pbHk6IHN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZjsKICAgIHBhZGRpbmc6IDE4cHg7CiAgICBiYWNrZ3JvdW5kOiAjMGYxNzJhOwogICAgY29sb3I6ICNmOGZhZmM7CiAgICBib3JkZXItcmFkaXVzOiAxMnB4OwogICAgYm9yZGVyOiAxcHggc29saWQgIzFlMjkzYjsKICAgIG1heC13aWR0aDogNDgwcHg7CiAgfQoKICAucGFuZWwtdGVsIGgzIHsKICAgIG1hcmdpbjogMCAwIDEycHggMDsKICAgIGZvbnQtc2l6ZTogMXJlbTsKICAgIGNvbG9yOiAjZTJlOGYwOwogIH0KCiAgI2Zvcm0tdGVsIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBnYXA6IDhweDsKICAgIGZsZXgtd3JhcDogd3JhcDsKICAgIG1hcmdpbi1ib3R0b206IDEycHg7CiAgfQoKICAjcG9sZS10ZWwgewogICAgZmxleDogMSAxIDIyMHB4OwogICAgcGFkZGluZzogOXB4IDEycHg7CiAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICBib3JkZXI6IDFweCBzb2xpZCAjMzM0MTU1OwogICAgYmFja2dyb3VuZDogIzFlMjkzYjsKICAgIGNvbG9yOiAjZjhmYWZjOwogICAgZm9udC1zaXplOiAwLjkycmVtOwogIH0KCiAgI2J0bi16YXBpc3otdGVsIHsKICAgIHBhZGRpbmc6IDlweCAxNnB4OwogICAgYm9yZGVyOiBub25lOwogICAgYm9yZGVyLXJhZGl1czogOHB4OwogICAgYmFja2dyb3VuZDogIzI1NjNlYjsKICAgIGNvbG9yOiAjZmZmZmZmOwogICAgZm9udC13ZWlnaHQ6IDcwMDsKICAgIGZvbnQtc2l6ZTogMC45cmVtOwogICAgY3Vyc29yOiBwb2ludGVyOwogIH0KCiAgI2J0bi16YXBpc3otdGVsOmhvdmVyIHsKICAgIGJhY2tncm91bmQ6ICMxZDRlZDg7CiAgfQoKICAja29tdW5pa2F0LXRlbCB7CiAgICBtYXJnaW46IDA7CiAgICBwYWRkaW5nOiAxMHB4IDEycHg7CiAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICBiYWNrZ3JvdW5kOiAjMWUyOTNiOwogICAgYm9yZGVyLWxlZnQ6IDRweCBzb2xpZCAjNjQ3NDhiOwogICAgZm9udC1zaXplOiAwLjg4cmVtOwogICAgY29sb3I6ICNjYmQ1ZTE7CiAgfQoKICAja29tdW5pa2F0LXRlbC5ibGFkIHsKICAgIGJhY2tncm91bmQ6ICM0NTBhMGE7CiAgICBib3JkZXItbGVmdC1jb2xvcjogI2VmNDQ0NDsKICAgIGNvbG9yOiAjZmVjYWNhOwogIH0KCiAgI2tvbXVuaWthdC10ZWwuc3VrY2VzIHsKICAgIGJhY2tncm91bmQ6ICMxNDUzMmQ7CiAgICBib3JkZXItbGVmdC1jb2xvcjogIzIyYzU1ZTsKICAgIGNvbG9yOiAjZGNmY2U3OwogIH0KPC9zdHlsZT4KPGRpdiBjbGFzcz0icGFuZWwtdGVsIj4KICA8aDM+TnVtZXIga29udGFrdG93eSBkbyBrdXJpZXJhPC9oMz4KICA8Zm9ybSBpZD0iZm9ybS10ZWwiPgogICAgPGlucHV0IGlkPSJwb2xlLXRlbCIgdHlwZT0idGV4dCIgcGxhY2Vob2xkZXI9Im5wLiA2MDEyMDIzMDMgbHViICs0ODYwMTIwMjMwMyIgYXV0b2NvbXBsZXRlPSJvZmYiPgogICAgPGJ1dHRvbiBpZD0iYnRuLXphcGlzei10ZWwiIHR5cGU9InN1Ym1pdCI+WmFwaXN6IG51bWVyPC9idXR0b24+CiAgPC9mb3JtPgogIDxwIGlkPSJrb211bmlrYXQtdGVsIj5XcGlzeiA5LWN5ZnJvd3kgbnVtZXIgdGVsZWZvbnUgKG1vxbxlc3ogcG9kYcSHICs0OCkuPC9wPgo8L2Rpdj4="></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 2: Interaktywne FAQ z <code>&lt;details&gt;</code> i licznikiem</h2>
+<p>Połącz instrukcję <code>if / else</code>, funkcje strzałkowe i zdarzenia na realistycznym komponencie FAQ zbudowanym ze znaczników <code>&lt;details&gt;</code> i <code>&lt;summary&gt;</code>.</p>
+<p>W HTML masz trzy sekcje (<code>#faq-1</code>, <code>#faq-2</code>, <code>#faq-3</code>) oraz licznik <code>#licznik-faq</code>. Napisz funkcję pomocniczą <code>przelaczFaq(aktywne, inne1, inne2)</code> i podepnij ją pod kliknięcie każdego <code>&lt;summary&gt;</code> (z <code>e.preventDefault()</code>, żeby samemu sterować otwieraniem):</p>
+<ol>
+<li>Jeśli <code>aktywne.open</code> jest już <code>true</code> -&gt; zamknij je (<code>aktywne.open = false;</code>).</li>
+<li>W przeciwnym razie (<code>else</code>):<ul>
+<li>otwórz <code>aktywne</code> (<code>aktywne.open = true;</code>) i zamknij pozostałe dwie sekcje (<code>inne1.open = false; inne2.open = false;</code>),</li>
+<li>sprawdź przez <code>if (!aktywne.classList.contains("przeczytane"))</code>: jeśli użytkownik otwiera tę sekcję po raz pierwszy, dodaj klasę <code>"przeczytane"</code>, zwiększ licznik <code>przeczytane++</code> i zaktualizuj tekst <code>#licznik-faq</code> przez konkatenację (np. <code>`Przeczytano: ${przeczytane} / 3`</code>).</li>
+</ul>
+</li>
+</ol>
+<data-gate>
+<data-code-runner language="javascript" sandbox="dom" title="Interaktywne FAQ (details + if/else)" data-code="Y29uc3QgZmFxMSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNmYXEtMSIpOwpjb25zdCBmYXEyID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2ZhcS0yIik7CmNvbnN0IGZhcTMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjZmFxLTMiKTsKY29uc3QgbGljem5pa0ZhcSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNsaWN6bmlrLWZhcSIpOwoKbGV0IHByemVjenl0YW5lID0gMDsKCmNvbnN0IHByemVsYWN6RmFxID0gKGFrdHl3bmUsIGlubmUxLCBpbm5lMikgPT4gewogIC8vIE5hcGlzeiBsb2dpa8SZIG90d2llcmFuaWEvemFteWthbmlhIG9yYXogemxpY3phbmlhIHByemVjenl0YW55Y2ggcHl0YcWEOgoKfTsKCmRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNzdW0tMSIpLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgKGUpID0+IHsKICBlLnByZXZlbnREZWZhdWx0KCk7CiAgcHJ6ZWxhY3pGYXEoZmFxMSwgZmFxMiwgZmFxMyk7Cn0pOwoKZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI3N1bS0yIikuYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCAoZSkgPT4gewogIGUucHJldmVudERlZmF1bHQoKTsKICBwcnplbGFjekZhcShmYXEyLCBmYXExLCBmYXEzKTsKfSk7Cgpkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjc3VtLTMiKS5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIChlKSA9PiB7CiAgZS5wcmV2ZW50RGVmYXVsdCgpOwogIHByemVsYWN6RmFxKGZhcTMsIGZhcTEsIGZhcTIpOwp9KTs=" data-requirements="WwogIHsKICAgICJpZCI6ICJkb20tb3Blbi1maXJzdCIsCiAgICAidGV4dCI6ICJLbGlrbmnEmWNpZSAxLiBweXRhbmlhIG90d2llcmEgI2ZhcS0xLCBkb2RhamUga2xhc8SZIHByemVjenl0YW5lIGkgdXN0YXdpYSBsaWN6bmlrIG5hIDEiLAogICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgImFjdGlvbnMiOiBbCiAgICAgIHsgInR5cGUiOiAiY2xpY2siLCAic2VsZWN0b3IiOiAiI3N1bS0xIiB9CiAgICBdLAogICAgImFzc2VydGlvbnMiOiBbCiAgICAgIHsgInNlbGVjdG9yIjogIiNmYXEtMSIsICJwcm9wRXF1YWxzIjogeyAicHJvcCI6ICJvcGVuIiwgInZhbHVlIjogdHJ1ZSB9IH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNmYXEtMSIsICJjbGFzc0NvbnRhaW5zIjogInByemVjenl0YW5lIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIjbGljem5pay1mYXEiLCAidGV4dEluY2x1ZGVzIjogIjEgLyAzIiB9CiAgICBdCiAgfSwKICB7CiAgICAiaWQiOiAiZG9tLXN3aXRjaC1jbG9zZXMtcHJldmlvdXMiLAogICAgInRleHQiOiAiT3R3YXJjaWUgMi4gcHl0YW5pYSB6YW15a2EgI2ZhcS0xIGkgcG9kYmlqYSBsaWN6bmlrIGRvIDIgLyAzIiwKICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICJhY3Rpb25zIjogWwogICAgICB7ICJ0eXBlIjogImNsaWNrIiwgInNlbGVjdG9yIjogIiNzdW0tMSIgfSwKICAgICAgeyAidHlwZSI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjc3VtLTIiIH0KICAgIF0sCiAgICAiYXNzZXJ0aW9ucyI6IFsKICAgICAgeyAic2VsZWN0b3IiOiAiI2ZhcS0xIiwgInByb3BFcXVhbHMiOiB7ICJwcm9wIjogIm9wZW4iLCAidmFsdWUiOiBmYWxzZSB9IH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNmYXEtMiIsICJwcm9wRXF1YWxzIjogeyAicHJvcCI6ICJvcGVuIiwgInZhbHVlIjogdHJ1ZSB9IH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNmYXEtMiIsICJjbGFzc0NvbnRhaW5zIjogInByemVjenl0YW5lIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIjbGljem5pay1mYXEiLCAidGV4dEluY2x1ZGVzIjogIjIgLyAzIiB9CiAgICBdCiAgfSwKICB7CiAgICAiaWQiOiAiZG9tLW5vLWRvdWJsZS1jb3VudCIsCiAgICAidGV4dCI6ICJQb25vd25lIG90d2FyY2llIGp1xbwgcHJ6ZWN6eXRhbmVnbyAjZmFxLTEgbmllIHp3acSZa3N6YSBsaWN6bmlrYSBkcnVnaSByYXoiLAogICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgImFjdGlvbnMiOiBbCiAgICAgIHsgInR5cGUiOiAiY2xpY2siLCAic2VsZWN0b3IiOiAiI3N1bS0xIiB9LAogICAgICB7ICJ0eXBlIjogImNsaWNrIiwgInNlbGVjdG9yIjogIiNzdW0tMiIgfSwKICAgICAgeyAidHlwZSI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjc3VtLTEiIH0KICAgIF0sCiAgICAiYXNzZXJ0aW9ucyI6IFsKICAgICAgeyAic2VsZWN0b3IiOiAiI2ZhcS0xIiwgInByb3BFcXVhbHMiOiB7ICJwcm9wIjogIm9wZW4iLCAidmFsdWUiOiB0cnVlIH0gfSwKICAgICAgeyAic2VsZWN0b3IiOiAiI2ZhcS0yIiwgInByb3BFcXVhbHMiOiB7ICJwcm9wIjogIm9wZW4iLCAidmFsdWUiOiBmYWxzZSB9IH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNsaWN6bmlrLWZhcSIsICJ0ZXh0SW5jbHVkZXMiOiAiMiAvIDMiIH0KICAgIF0KICB9LAogIHsKICAgICJpZCI6ICJuby1pbm5lcmh0bWwiLAogICAgInRleHQiOiAiTmllIHXFvHl3YSBuaWViZXpwaWVjem5lZ28gaW5uZXJIVE1MIiwKICAgICJ0eXBlIjogIm5vdC1jb250YWlucyIsCiAgICAicGF0dGVybiI6ICJpbm5lckhUTUwiCiAgfQpd" data-html="PHN0eWxlPgogIC5mYXEtYm94IHsKICAgIGZvbnQtZmFtaWx5OiBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWY7CiAgICBwYWRkaW5nOiAxOHB4OwogICAgYmFja2dyb3VuZDogIzBmMTcyYTsKICAgIGNvbG9yOiAjZjhmYWZjOwogICAgYm9yZGVyLXJhZGl1czogMTJweDsKICAgIGJvcmRlcjogMXB4IHNvbGlkICMxZTI5M2I7CiAgICBtYXgtd2lkdGg6IDUyMHB4OwogIH0KCiAgLmZhcS1oZWFkIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAgZ2FwOiAxMHB4OwogICAgbWFyZ2luLWJvdHRvbTogMTJweDsKICB9CgogIC5mYXEtaGVhZCBoMyB7CiAgICBtYXJnaW46IDA7CiAgICBmb250LXNpemU6IDFyZW07CiAgfQoKICAjbGljem5pay1mYXEgewogICAgcGFkZGluZzogNHB4IDEwcHg7CiAgICBib3JkZXItcmFkaXVzOiA5OTlweDsKICAgIGJhY2tncm91bmQ6ICMxZTI5M2I7CiAgICBjb2xvcjogIzM4YmRmODsKICAgIGZvbnQtc2l6ZTogMC44cmVtOwogICAgZm9udC13ZWlnaHQ6IDcwMDsKICB9CgogIC5mYXEtaXRlbSB7CiAgICBtYXJnaW4tYm90dG9tOiA4cHg7CiAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICBib3JkZXI6IDFweCBzb2xpZCAjMzM0MTU1OwogICAgYmFja2dyb3VuZDogIzFlMjkzYjsKICAgIG92ZXJmbG93OiBoaWRkZW47CiAgfQoKICAuZmFxLWl0ZW0ucHJ6ZWN6eXRhbmUgewogICAgYm9yZGVyLWNvbG9yOiAjMjJjNTVlOwogIH0KCiAgLmZhcS1pdGVtIHN1bW1hcnkgewogICAgcGFkZGluZzogMTBweCAxNHB4OwogICAgZm9udC13ZWlnaHQ6IDcwMDsKICAgIGZvbnQtc2l6ZTogMC45cmVtOwogICAgY3Vyc29yOiBwb2ludGVyOwogICAgbGlzdC1zdHlsZTogbm9uZTsKICB9CgogIC5mYXEtaXRlbS5wcnplY3p5dGFuZSBzdW1tYXJ5OjphZnRlciB7CiAgICBjb250ZW50OiAiIOKckyI7CiAgICBjb2xvcjogIzIyYzU1ZTsKICB9CgogIC5mYXEtaXRlbSBwIHsKICAgIG1hcmdpbjogMDsKICAgIHBhZGRpbmc6IDAgMTRweCAxMnB4OwogICAgZm9udC1zaXplOiAwLjg2cmVtOwogICAgY29sb3I6ICNjYmQ1ZTE7CiAgICBsaW5lLWhlaWdodDogMS40NTsKICB9Cjwvc3R5bGU+CjxkaXYgY2xhc3M9ImZhcS1ib3giPgogIDxkaXYgY2xhc3M9ImZhcS1oZWFkIj4KICAgIDxoMz5OYWpjesSZc3RzemUgcHl0YW5pYSAoRkFRKTwvaDM+CiAgICA8c3BhbiBpZD0ibGljem5pay1mYXEiPlByemVjenl0YW5vOiAwIC8gMzwvc3Bhbj4KICA8L2Rpdj4KICA8ZGV0YWlscyBpZD0iZmFxLTEiIGNsYXNzPSJmYXEtaXRlbSI+CiAgICA8c3VtbWFyeSBpZD0ic3VtLTEiPklsZSB0cndhIGRvc3Rhd2EgemFtw7N3aWVuaWE/PC9zdW1tYXJ5PgogICAgPHA+UGFjemtvbWF0IGRvc3RhcmN6YSBwcnplc3nFgmvEmSB3IDHigJMyIGRuaSByb2JvY3plLCBhIGt1cmllciBuYWpjesSZxZtjaWVqIGtvbGVqbmVnbyBkbmlhLjwvcD4KICA8L2RldGFpbHM+CiAgPGRldGFpbHMgaWQ9ImZhcS0yIiBjbGFzcz0iZmFxLWl0ZW0iPgogICAgPHN1bW1hcnkgaWQ9InN1bS0yIj5KYWsgendyw7NjacSHIHByb2R1a3Q/PC9zdW1tYXJ5PgogICAgPHA+TWFzeiAxNCBkbmkgb2Qgb2RiaW9ydSBwYWN6a2kgbmEgendyb3QgYmV6IHBvZGF3YW5pYSBwcnp5Y3p5bnkgcHJ6ZXogcGFuZWwga2xpZW50YS48L3A+CiAgPC9kZXRhaWxzPgogIDxkZXRhaWxzIGlkPSJmYXEtMyIgY2xhc3M9ImZhcS1pdGVtIj4KICAgIDxzdW1tYXJ5IGlkPSJzdW0tMyI+Q3p5IG90cnp5bWFtIGZha3R1csSZIFZBVD88L3N1bW1hcnk+CiAgICA8cD5UYWssIGZha3R1cmEgUERGIHBvamF3aWEgc2nEmSBhdXRvbWF0eWN6bmllIG5hIGtvbmNpZSB0dcW8IHBvIG9wxYJhY2VuaXUgemFtw7N3aWVuaWEuPC9wPgogIDwvZGV0YWlscz4KPC9kaXY+"></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🎛️ Instrukcja <code>switch</code> i pułapka brakującego <code>break</code></h2>
+<p>Gdy porównujesz <span class="color-green">jedną zmienną</span> z kilkoma konkretnymi wartościami (na przykład wyborem z listy <code>&lt;select&gt;</code> albo statusem zamówienia), długi ciąg <code>else if</code> robi się mało czytelny. W takim miejscu lepiej sprawdza się instrukcja <span class="color-green"><code>switch</code></span>:</p>
+<pre><code class="language-javascript">switch (statusZamowienia) {
+  case "nowe":
+    etykieta.textContent = "Przyjęte do realizacji";
+    break;
+  case "wyslane":
+    etykieta.textContent = "Paczka jest w drodze";
+    break;
+  case "dostarczone":
+    etykieta.textContent = "Odebrane przez klienta";
+    break;
+  default:
+    etykieta.textContent = "Nieznany status";
+}
+</code></pre>
+<p>Jak działa <code>switch</code>:</p>
+<ul>
+<li>Porównuje wartość w nawiasach ze wszystkimi etykietami <code>case</code> w sposób ścisły (identycznie jak <code>===</code>).</li>
+<li>Gdy znajdzie pasujący <code>case</code>, wykonuje kod aż do napotkania instrukcji <span class="color-green"><code>break;</code></span>.</li>
+<li>Jeśli żaden <code>case</code> nie pasuje, wykonuje sekcję <span class="color-green"><code>default:</code></span> (odpowiednik <code>else</code>).</li>
+</ul>
+<h3>Pułapka: zapomniane <code>break</code> (fall-through)</h3>
+<p>Jeśli zapomnisz <code>break;</code> na końcu jednego <code>case</code>, JavaScript <span class="color-green">nie zatrzyma się</span> przy następnej etykiecie. Przeleci dalej przez kolejne bloki (zjawisko nazywane <span class="color-blue">fall‑through</span>) i nadpisze wcześniejszy wynik:</p>
+<pre><code class="language-javascript">let koszt = 0;
+
+switch ("paczkomat") {
+  case "paczkomat":
+    koszt = 12; // brak break!
+  case "kurier":
+    koszt = 19; // wykona się mimo że wartość to "paczkomat"!
+    break;
+}
+// koszt wynosi 19 zamiast 12!
+</code></pre>
+<p>Czasem <span class="color-blue">fall‑through</span> wykorzystuje się celowo, aby połączyć kilka wartości pod jednym blokiem kodu:</p>
+<pre><code class="language-javascript">switch (dzien) {
+  case "sobota":
+  case "niedziela":
+    typDnia = "Weekend";
+    break;
+  default:
+    typDnia = "Dzień roboczy";
+}
+</code></pre>
+<div class="markdown-alert markdown-alert--warning">
+<p class="markdown-alert-title">
+<span class="alert-icon">🚧</span> Uwaga
+</p>
+<div class="markdown-alert-content">
+<p><span class="color-green">Kiedy <code>if</code>, a kiedy <code>switch</code>:</span> Używaj <code>if / else if</code>, gdy sprawdzasz przedziały (<code>bmi &gt;= 30</code>, <code>wiek &lt; 18</code>) lub złożone warunki logiczne (<code>&amp;&amp;</code>, <code>||</code>). Używaj <code>switch</code>, gdy jedna zmienna przyjmuje skończony zbiór konkretnych wartości (np. opcje z <code>&lt;select&gt;</code>).</p>
+
+</div>
+</div><hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 3: Wybór metody dostawy w sklepie (<code>switch</code>)</h2>
+<p>W koszyku sklepu znajduje się lista rozwijana <code>&lt;select id="wybor-dostawy"&gt;</code> oraz dwa pola podsumowania: <code>#koszt-dostawy</code> i <code>#czas-dostawy</code>.</p>
+<p>Podepnij zdarzenie <code>"change"</code> do <code>#wybor-dostawy</code> i użyj instrukcji <span class="color-green"><code>switch (e.target.value)</code></span>, aby ustawić odpowiednie wartości:</p>
+<ul>
+<li><code>"paczkomat"</code> -&gt; <code>#koszt-dostawy</code>: <code>"12 zł"</code>, <code>#czas-dostawy</code>: <code>"1-2 dni robocze"</code>,</li>
+<li><code>"kurier"</code> -&gt; <code>#koszt-dostawy</code>: <code>"19 zł"</code>, <code>#czas-dostawy</code>: <code>"Następny dzień roboczy"</code>,</li>
+<li><code>"odbior"</code> -&gt; <code>#koszt-dostawy</code>: <code>"0 zł"</code>, <code>#czas-dostawy</code>: <code>"Dziś od 14:00"</code>,</li>
+<li><code>default</code> -&gt; <code>#koszt-dostawy</code>: <code>"-"</code>, <code>#czas-dostawy</code>: <code>"Wybierz metodę dostawy"</code>.</li>
+</ul>
+<data-gate>
+<data-code-runner language="javascript" sandbox="dom" title="Wybór metody dostawy (switch)" data-code="Y29uc3Qgc2VsZWN0RG9zdGF3YSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiN3eWJvci1kb3N0YXd5Iik7CmNvbnN0IGtvc3p0RWwgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIja29zenQtZG9zdGF3eSIpOwpjb25zdCBjemFzRWwgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjY3phcy1kb3N0YXd5Iik7CgpzZWxlY3REb3N0YXdhLmFkZEV2ZW50TGlzdGVuZXIoImNoYW5nZSIsIChlKSA9PiB7CiAgLy8gVcW8eWogaW5zdHJ1a2NqaSBzd2l0Y2ggKGUudGFyZ2V0LnZhbHVlKSBpIHBhbWnEmXRhaiBvIGJyZWFrOgoKfSk7" data-requirements="WwogIHsKICAgICJpZCI6ICJkb20tcGFjemtvbWF0IiwKICAgICJ0ZXh0IjogIld5YsOzciBwYWN6a29tYXQgdXN0YXdpYSBrb3N6dCAxMiB6xYIgaSBjemFzIDEtMiBkbmkgcm9ib2N6ZSIsCiAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAiYWN0aW9ucyI6IFsKICAgICAgeyAidHlwZSI6ICJzZXRWYWx1ZSIsICJzZWxlY3RvciI6ICIjd3lib3ItZG9zdGF3eSIsICJ2YWx1ZSI6ICJwYWN6a29tYXQiIH0sCiAgICAgIHsgInR5cGUiOiAiZGlzcGF0Y2hFdmVudCIsICJzZWxlY3RvciI6ICIjd3lib3ItZG9zdGF3eSIsICJldmVudCI6ICJjaGFuZ2UiIH0KICAgIF0sCiAgICAiYXNzZXJ0aW9ucyI6IFsKICAgICAgeyAic2VsZWN0b3IiOiAiI2tvc3p0LWRvc3Rhd3kiLCAidGV4dEVxdWFscyI6ICIxMiB6xYIiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNjemFzLWRvc3Rhd3kiLCAidGV4dEluY2x1ZGVzIjogIjEtMiBkbmkiIH0KICAgIF0KICB9LAogIHsKICAgICJpZCI6ICJkb20ta3VyaWVyIiwKICAgICJ0ZXh0IjogIld5YsOzciBrdXJpZXIgdXN0YXdpYSBrb3N6dCAxOSB6xYIgaSBjemFzIE5hc3TEmXBueSBkemllxYQgcm9ib2N6eSIsCiAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAiYWN0aW9ucyI6IFsKICAgICAgeyAidHlwZSI6ICJzZXRWYWx1ZSIsICJzZWxlY3RvciI6ICIjd3lib3ItZG9zdGF3eSIsICJ2YWx1ZSI6ICJrdXJpZXIiIH0sCiAgICAgIHsgInR5cGUiOiAiZGlzcGF0Y2hFdmVudCIsICJzZWxlY3RvciI6ICIjd3lib3ItZG9zdGF3eSIsICJldmVudCI6ICJjaGFuZ2UiIH0KICAgIF0sCiAgICAiYXNzZXJ0aW9ucyI6IFsKICAgICAgeyAic2VsZWN0b3IiOiAiI2tvc3p0LWRvc3Rhd3kiLCAidGV4dEVxdWFscyI6ICIxOSB6xYIiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNjemFzLWRvc3Rhd3kiLCAidGV4dEluY2x1ZGVzIjogIk5hc3TEmXBueSBkemllxYQiIH0KICAgIF0KICB9LAogIHsKICAgICJpZCI6ICJkb20tb2RiaW9yIiwKICAgICJ0ZXh0IjogIld5YsOzciBvZGJpb3IgdXN0YXdpYSBrb3N6dCAwIHrFgiBpIGN6YXMgRHppxZsgb2QgMTQ6MDAiLAogICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgImFjdGlvbnMiOiBbCiAgICAgIHsgInR5cGUiOiAic2V0VmFsdWUiLCAic2VsZWN0b3IiOiAiI3d5Ym9yLWRvc3Rhd3kiLCAidmFsdWUiOiAib2RiaW9yIiB9LAogICAgICB7ICJ0eXBlIjogImRpc3BhdGNoRXZlbnQiLCAic2VsZWN0b3IiOiAiI3d5Ym9yLWRvc3Rhd3kiLCAiZXZlbnQiOiAiY2hhbmdlIiB9CiAgICBdLAogICAgImFzc2VydGlvbnMiOiBbCiAgICAgIHsgInNlbGVjdG9yIjogIiNrb3N6dC1kb3N0YXd5IiwgInRleHRFcXVhbHMiOiAiMCB6xYIiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNjemFzLWRvc3Rhd3kiLCAidGV4dEluY2x1ZGVzIjogIjE0OjAwIiB9CiAgICBdCiAgfSwKICB7CiAgICAiaWQiOiAiZG9tLWRlZmF1bHQiLAogICAgInRleHQiOiAiUG93csOzdCBkbyBwdXN0ZWogb3BjamkgdXJ1Y2hhbWlhIGRlZmF1bHQgaSByZXNldHVqZSBwb2RzdW1vd2FuaWUiLAogICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgImFjdGlvbnMiOiBbCiAgICAgIHsgInR5cGUiOiAic2V0VmFsdWUiLCAic2VsZWN0b3IiOiAiI3d5Ym9yLWRvc3Rhd3kiLCAidmFsdWUiOiAia3VyaWVyIiB9LAogICAgICB7ICJ0eXBlIjogImRpc3BhdGNoRXZlbnQiLCAic2VsZWN0b3IiOiAiI3d5Ym9yLWRvc3Rhd3kiLCAiZXZlbnQiOiAiY2hhbmdlIiB9LAogICAgICB7ICJ0eXBlIjogInNldFZhbHVlIiwgInNlbGVjdG9yIjogIiN3eWJvci1kb3N0YXd5IiwgInZhbHVlIjogIiIgfSwKICAgICAgeyAidHlwZSI6ICJkaXNwYXRjaEV2ZW50IiwgInNlbGVjdG9yIjogIiN3eWJvci1kb3N0YXd5IiwgImV2ZW50IjogImNoYW5nZSIgfQogICAgXSwKICAgICJhc3NlcnRpb25zIjogWwogICAgICB7ICJzZWxlY3RvciI6ICIja29zenQtZG9zdGF3eSIsICJ0ZXh0RXF1YWxzIjogIi0iIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNjemFzLWRvc3Rhd3kiLCAidGV4dEluY2x1ZGVzIjogIld5YmllcnogbWV0b2TEmSIgfQogICAgXQogIH0sCiAgewogICAgImlkIjogInVzZS1zd2l0Y2gtYnJlYWsiLAogICAgInRleHQiOiAiS29kIGtvcnp5c3RhIHogaW5zdHJ1a2NqaSBzd2l0Y2ggb3JheiBicmVhayIsCiAgICAidHlwZSI6ICJyZWdleCIsCiAgICAicGF0dGVybiI6ICJzd2l0Y2hcXHMqXFwoW1xcc1xcU10qXFxiYnJlYWtcXGIiCiAgfSwKICB7CiAgICAiaWQiOiAibm8taW5uZXJodG1sIiwKICAgICJ0ZXh0IjogIk5pZSB1xbx5d2EgbmllYmV6cGllY3puZWdvIGlubmVySFRNTCIsCiAgICAidHlwZSI6ICJub3QtY29udGFpbnMiLAogICAgInBhdHRlcm4iOiAiaW5uZXJIVE1MIgogIH0KXQ==" data-html="PHN0eWxlPgogIC5wYW5lbC1kb3N0YXdhIHsKICAgIGZvbnQtZmFtaWx5OiBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWY7CiAgICBwYWRkaW5nOiAxOHB4OwogICAgYmFja2dyb3VuZDogIzBmMTcyYTsKICAgIGNvbG9yOiAjZjhmYWZjOwogICAgYm9yZGVyLXJhZGl1czogMTJweDsKICAgIGJvcmRlcjogMXB4IHNvbGlkICMxZTI5M2I7CiAgICBtYXgtd2lkdGg6IDQ2MHB4OwogIH0KCiAgLnBhbmVsLWRvc3Rhd2EgbGFiZWwgewogICAgZGlzcGxheTogYmxvY2s7CiAgICBmb250LXNpemU6IDAuODVyZW07CiAgICBmb250LXdlaWdodDogNzAwOwogICAgY29sb3I6ICM5NGEzYjg7CiAgICBtYXJnaW4tYm90dG9tOiA2cHg7CiAgfQoKICAjd3lib3ItZG9zdGF3eSB7CiAgICB3aWR0aDogMTAwJTsKICAgIHBhZGRpbmc6IDlweCAxMnB4OwogICAgYm9yZGVyLXJhZGl1czogOHB4OwogICAgYm9yZGVyOiAxcHggc29saWQgIzMzNDE1NTsKICAgIGJhY2tncm91bmQ6ICMxZTI5M2I7CiAgICBjb2xvcjogI2Y4ZmFmYzsKICAgIGZvbnQtc2l6ZTogMC45MnJlbTsKICAgIG1hcmdpbi1ib3R0b206IDE0cHg7CiAgfQoKICAuZG9zdGF3YS1wb2RzdW1vd2FuaWUgewogICAgZGlzcGxheTogZ3JpZDsKICAgIGdyaWQtdGVtcGxhdGUtY29sdW1uczogcmVwZWF0KDIsIG1pbm1heCgwLCAxZnIpKTsKICAgIGdhcDogMTBweDsKICB9CgogIC5kb3N0YXdhLWthZmVsZWsgewogICAgcGFkZGluZzogMTBweCAxMnB4OwogICAgYm9yZGVyLXJhZGl1czogOHB4OwogICAgYmFja2dyb3VuZDogIzFlMjkzYjsKICAgIGJvcmRlcjogMXB4IHNvbGlkICMzMzQxNTU7CiAgfQoKICAuZG9zdGF3YS1ldHlraWV0YSB7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIGZvbnQtc2l6ZTogMC43NHJlbTsKICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7CiAgICBsZXR0ZXItc3BhY2luZzogMC4wNGVtOwogICAgY29sb3I6ICM5NGEzYjg7CiAgICBtYXJnaW4tYm90dG9tOiA0cHg7CiAgfQoKICAuZG9zdGF3YS13YXJ0b3NjIHsKICAgIGZvbnQtc2l6ZTogMC45NXJlbTsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBjb2xvcjogIzM4YmRmODsKICB9Cjwvc3R5bGU+CjxkaXYgY2xhc3M9InBhbmVsLWRvc3Rhd2EiPgogIDxsYWJlbCBmb3I9Ind5Ym9yLWRvc3Rhd3kiPk1ldG9kYSBkb3N0YXd5PC9sYWJlbD4KICA8c2VsZWN0IGlkPSJ3eWJvci1kb3N0YXd5Ij4KICAgIDxvcHRpb24gdmFsdWU9IiI+V3liaWVyeiBkb3N0YXfEmS4uLjwvb3B0aW9uPgogICAgPG9wdGlvbiB2YWx1ZT0icGFjemtvbWF0Ij5QYWN6a29tYXQgMjQvNzwvb3B0aW9uPgogICAgPG9wdGlvbiB2YWx1ZT0ia3VyaWVyIj5LdXJpZXIgcG9kIGRyendpPC9vcHRpb24+CiAgICA8b3B0aW9uIHZhbHVlPSJvZGJpb3IiPk9kYmnDs3Igb3NvYmlzdHkgdyBwdW5rY2llPC9vcHRpb24+CiAgPC9zZWxlY3Q+CiAgPGRpdiBjbGFzcz0iZG9zdGF3YS1wb2RzdW1vd2FuaWUiPgogICAgPGRpdiBjbGFzcz0iZG9zdGF3YS1rYWZlbGVrIj4KICAgICAgPHNwYW4gY2xhc3M9ImRvc3Rhd2EtZXR5a2lldGEiPktvc3p0PC9zcGFuPgogICAgICA8c3BhbiBpZD0ia29zenQtZG9zdGF3eSIgY2xhc3M9ImRvc3Rhd2Etd2FydG9zYyI+LTwvc3Bhbj4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0iZG9zdGF3YS1rYWZlbGVrIj4KICAgICAgPHNwYW4gY2xhc3M9ImRvc3Rhd2EtZXR5a2lldGEiPlN6YWNvd2FueSBjemFzPC9zcGFuPgogICAgICA8c3BhbiBpZD0iY3phcy1kb3N0YXd5IiBjbGFzcz0iZG9zdGF3YS13YXJ0b3NjIj5XeWJpZXJ6IG1ldG9kxJkgZG9zdGF3eTwvc3Bhbj4KICAgIDwvZGl2PgogIDwvZGl2Pgo8L2Rpdj4="></data-code-runner>
+</data-gate>
+
+<hr>
+<details class="deep-dive">
+<summary>
+<span class="deep-dive-title">🔬 Pod maską: krótkie spięcie (short-circuit), tablice skoków dla <code>switch</code> i przewidywanie rozgałęzień w CPU</span>
+<span class="deep-dive-badge">SILNIK JS I CPU</span>
+</summary>
+<div class="deep-dive-content">
+
+<h3>Krótkie spięcie (short-circuit evaluation) w <code>&amp;&amp;</code> i <code>||</code></h3>
+<p>Operatory logiczne <code>&amp;&amp;</code> oraz <code>||</code> w JavaScript (podobnie jak w C i C++) są <span class="color-green">leniwe</span>: obliczają wyrażenie od lewej do prawej i zatrzymują się natychmiast, gdy wynik jest już przesądzony.</p>
+<ul>
+<li>W <code>A &amp;&amp; B</code>: jeśli <code>A</code> jest fałszywe (<span class="color-blue">falsy</span>), silnik w ogóle nie wykonuje <code>B</code>.</li>
+<li>W <code>A || B</code>: jeśli <code>A</code> jest prawdziwe (<span class="color-blue">truthy</span>), silnik w ogóle nie wykonuje <code>B</code>.</li>
+</ul>
+<p>To dlatego poniższy kod nigdy nie rzuci <code>TypeError</code>, nawet gdy element <code>#baner</code> nie istnieje na stronie (<code>baner === null</code>):</p>
+<pre><code class="language-javascript">const baner = document.querySelector("#baner");
+baner &amp;&amp; baner.classList.add("widoczny");
+// Jeśli baner to null, prawa strona w ogóle się nie wykona.
+</code></pre>
+<h3>Jak kompilator zamienia <code>switch</code> na kod maszynowy (Jump Table)</h3>
+<p>Na poziomie asemblera (x86‑64 / ARM64) pojedynczy <code>if</code> to para instrukcji: porównanie (<code>cmp</code>) i skok warunkowy (<code>jne</code> / <code>je</code>). Długi łańcuch 20 gałęzi <code>else if</code> wymaga w najgorszym razie wykonania 20 kolejnych porównań, czyli złożoności $O(n)$.</p>
+<p>Gdy jednak w języku C, C++ lub w gorącym kodzie skompilowanym przez JIT w V8 (TurboFan) użyjesz <code>switch</code> dla gęstych liczb całkowitych (np. <code>case 0:</code> .. <code>case 15:</code>), kompilator buduje w pamięci <span class="color-green">tablicę skoków (<span class="color-blue">jump table</span>)</span> zawierającą adresy początków poszczególnych bloków. Zamiast sprawdzać 15 warunków po kolei, procesor wykonuje jeden skok pośredni w czasie $O(1)$:</p>
+<pre><code class="language-asm">; Sprawdzenie zakresu i bezpośredni skok z tablicy adresów (x86-64):
+cmp  eax, 15
+ja   .default_case
+jmp  [jump_table + rax*8]
+</code></pre>
+<h3>Koszt błędnego przewidywania skoku (Branch Misprediction)</h3>
+<p>Nowoczesny procesor nie czeka z pobieraniem kolejnych instrukcji, aż sprawdzi wynik warunku w <code>if</code>. Wewnątrz potoku (pipeline o głębokości 14–19 etapów) działa sprzętowy <span class="color-green">predyktor rozgałęzień (<span class="color-blue">branch predictor</span>)</span>, który zgaduje, w którą gałąź <code>if</code> wejdzie program, i wykonuje ją spekulatywnie z wyprzedzeniem.</p>
+<p>Jeśli predyktor trafi, <code>if</code> kosztuje niemal 0 dodatkowych cykli. Jeśli jednak dane są nieprzewidywalne (np. losowe wartości w wielkiej pętli), procesor musi wyrzucić całą spekulatywnie wykonaną pracę z potoku (<span class="color-blue">pipeline flush</span>) i cofnąć się do właściwej gałęzi, co kosztuje około <span class="color-green">15–20 cykli zegara</span> na każdą pomyłkę. Właśnie dlatego pętla z warunkiem <code>if (x &gt; 128)</code> na milionie posortowanych liczb potrafi działać w C++ i JS kilkukrotnie szybciej niż na tym samym milionie liczb w losowej kolejności.</p>
+</div>
+</details>
+
+<hr>
+<h3><span class="header-koala"><span>🦾</span><span>🐨</span><span>🦾</span></span> Co masz wynieść z tej lekcji:</h3>
+<ul>
+<li><span class="color-green">Kolejność w <code>if / else if / else</code>:</span> silnik wykonuje tylko pierwszą pasującą gałąź. Układając progi od najwyższego w dół, unikasz powtarzania granic w <code>&amp;&amp;</code> i chronisz kod przed martwymi gałęziami.</li>
+<li><span class="color-green">Ścisłe porównanie <code>===</code> i <code>!==</code>:</span> unikaj <code>==</code>, bo niejawna konwersja typów potrafi uznać <code>"" == false</code> i <code>"0" == 0</code> za prawdę.</li>
+<li><span class="color-green">Czyszczenie i standaryzacja napisów:</span> <code>.trim()</code> usuwa spacje z końców wpisu, <code>.startsWith(...)</code> sprawdza prefiks bez regexów, a <code>+</code> lub <code>`${...}`</code> łączy tekst w gotowy komunikat.</li>
+<li><span class="color-green">Instrukcja <code>switch</code>:</span> świetna, gdy porównujesz jedną zmienną ze zbiorem konkretnych wartości (np. <code>&lt;select&gt;</code>). Zawsze kończ blok <code>case</code> słowem <code>break;</code>, chyba że świadomie łączysz kilka przypadków.</li>
+</ul>
+<div class="markdown-alert markdown-alert--tip">
+<p class="markdown-alert-title">
+<span class="alert-icon">✨</span> Wskazówka
+</p>
+<div class="markdown-alert-content">
+<p>Chcesz poćwiczyć <code>if/else</code> i <code>switch</code> na rozbudowanych kalkulatorach i konfiguratorach z gotowym HTML i CSS? Zobacz <a href="/arkusze/?qual=INF.03&amp;tag=JS">Katalog zadań praktycznych</a>.</p>
+
+</div>
+</div></section>
+        </article>
+
+        <!-- Puste miejsce na nawigację po nagłówkach -->
+        <section id="course-lesson-content-nav" class="drawer-right" aria-label="Spis treści lekcji"></section>
+    </main>
+
+    <footer>
+      <p>
+        <button class="important-font scroll-to-top-btn" aria-label="Wróć na górę" title="Wróć na górę">
+          <span style="font-size: 28px;position: absolute;top: 0;left: 16px;">⬆</span>
+        </button>
+        <span class="important-font">©</span> 2026 Koala-V
+      </p>
+      <p>kamil.zbrzezniak@teb.edu.pl</p>
+    </footer>
+
+</body>
+</html>

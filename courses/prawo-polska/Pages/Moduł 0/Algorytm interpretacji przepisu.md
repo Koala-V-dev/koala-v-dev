@@ -153,6 +153,9 @@ Wybierz art. 7 Konstytucji i wykonaj pełną kartę analizy: adresat, operator, 
 
 W kolejnych modułach ten sam algorytm zastosujemy do prawa autorskiego, prawa oświatowego oraz RODO.
 
+> [!TIP]
+> **Zastosowanie w IT:** Chcesz zobaczyć, jak ten algorytm działa w praktyce na przepisach karnych dotyczących włamań i skanowania sieci (art. 267–269b Kodeksu karnego)? Zajrzyj do lekcji [Etyka, granice prawa i zasada sandboxa](/courses/cyberbezpieczenstwo/) w kursie Cyberbezpieczeństwo.
+
 ## Podstawa metodyczna
 
 - Maciej Zieliński, *Wykładnia prawa. Zasady, reguły, wskazówki*.

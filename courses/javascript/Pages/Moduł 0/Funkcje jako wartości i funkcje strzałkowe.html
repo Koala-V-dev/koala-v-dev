@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <script>
+      (function () {
+        try {
+          var c = document.cookie.split('; ').find(row => row.startsWith('theme='));
+          var t = c ? c.split('=')[1] : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') {
+            document.write('<style>html, body { background-color: #0b0f19; color: #e1e1e1; }</style>');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funkcje jako wartości i funkcje strzałkowe - Koala-V</title>
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/course-style.css" />
+    <script type="module" src="/js/course-app.js"></script>
+</head>
+<body class="browser-firefox">
+    <a class="skip-link" href="#course-lesson-content">Przejdź do treści lekcji</a>
+    <div id="course-slug" style="display:none;">javascript</div>
+    <header>
+        <p class="site-logo medievalsharp-regular">
+            <a href="/" aria-label="Koala-V — strona główna">
+                <img src="/main-logo.svg" alt="" height="80" width="80" class="lazy-image lazy-image--loaded">
+                <span class="logo-text">Koala-V</span>
+            </a>
+        </p>
+        <div class="header-actions" id="header-actions">
+           <!-- Zdublowany theme-switcher z html zostal usuniety. js zajmie sie dodaniem jednego! -->
+        </div>
+
+        <div class="course-mobile-header">
+            <div class="header-left">
+                <button class="btn btn-icon btn-drawer btn-modules" aria-label="Moduły" title="Moduły" aria-expanded="false" aria-controls="course-lesson-content-nav-inner">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon btn-drawer btn-toc" aria-label="Spis Treści" title="Spis Treści" aria-expanded="false" aria-controls="course-lesson-content-nav">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="drawer-backdrop"></div>
+
+    <main class="course-page fade-in" id="course-page-shell">
+        <aside class="course-sidebar" id="course-lesson-content-nav-inner" aria-label="Nawigacja po modułach i lekcjach">
+            <nav class="module-menu drawer-left"><ul><li class="module">Moduł 0: Fundamenty DOM, funkcje strzałkowe, zdarzenia, warunki i pętle</li><li class="lesson-item lesson" data-path="Moduł 0/Drzewo DOM i document.querySelector"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Drzewo DOM i document.querySelector</a></li><li class="lesson-item lesson" data-path="Moduł 0/Funkcje jako wartości i funkcje strzałkowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Funkcje jako wartości i funkcje strzałkowe</a></li><li class="lesson-item lesson" data-path="Moduł 0/Zdarzenia i addEventListener w drzewie DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zdarzenia i addEventListener w drzewie DOM</a></li><li class="lesson-item lesson" data-path="Moduł 0/Instrukcje warunkowe - if, else i switch"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Instrukcje warunkowe - if, else i switch</a></li><li class="lesson-item lesson" data-path="Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kolekcje elementów - querySelectorAll i pętla forEach</a></li><li class="lesson-item lesson" data-path="Moduł 0/Synteza - querySelectorAll, forEach i addEventListener"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Synteza - querySelectorAll, forEach i addEventListener</a></li><li class="module">Moduł 1: Matematyka, typy i komponenty zegarowe</li><li class="lesson-item lesson" data-path="Moduł 1/Kalkulator kosztów i rzutowanie typów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kalkulator kosztów i rzutowanie typów</a></li><li class="lesson-item lesson" data-path="Moduł 1/Zużycie materiałów i zaokrąglanie liczb"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zużycie materiałów i zaokrąglanie liczb</a></li><li class="lesson-item lesson" data-path="Moduł 1/Reszta z dzielenia i zegar cyfrowy HH-MM-SS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Reszta%20z%20dzielenia%20i%20zegar%20cyfrowy%20HH-MM-SS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Reszta z dzielenia i zegar cyfrowy HH-MM-SS</a></li><li class="lesson-item lesson" data-path="Moduł 1/Kąty, radiany i zegar tarczowy ze wskazówkami"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/K%C4%85ty%2C%20radiany%20i%20zegar%20tarczowy%20ze%20wskaz%C3%B3wkami.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kąty, radiany i zegar tarczowy ze wskazówkami</a></li><li class="module">Moduł 2: Logika warunkowa, checkboxy i przyciski opcji</li><li class="lesson-item lesson" data-path="Moduł 2/Grupy opcji radio i cenniki wariantowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Grupy opcji radio i cenniki wariantowe</a></li><li class="lesson-item lesson" data-path="Moduł 2/Wielokrotny wybór i akumulatory sumujące"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Wielokrotny wybór i akumulatory sumujące</a></li><li class="module">Moduł 3: Dynamiczne style i walidacja danych</li><li class="lesson-item lesson" data-path="Moduł 3/Analiza tekstu i dynamiczne style CSS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Analiza tekstu i dynamiczne style CSS</a></li><li class="lesson-item lesson" data-path="Moduł 3/Paski postępu i zdarzenia formularzy"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Paski postępu i zdarzenia formularzy</a></li><li class="lesson-item lesson" data-path="Moduł 3/Dynamiczne filtry graficzne CSS i suwaki"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne filtry graficzne CSS i suwaki</a></li><li class="module">Moduł 4: Tablice i komponenty multimedialne</li><li class="lesson-item lesson" data-path="Moduł 4/Karuzela zdjęć i cykliczne indeksowanie"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Karuzela zdjęć i cykliczne indeksowanie</a></li><li class="module">Moduł 5: Interaktywne drzewo DOM i stan aplikacji</li><li class="lesson-item lesson" data-path="Moduł 5/Dynamiczne listy i manipulacja drzewem DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne listy i manipulacja drzewem DOM</a></li><li class="lesson-item lesson" data-path="Moduł 5/Pamięć podręczna localStorage i trwałość danych"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Pamięć podręczna localStorage i trwałość danych</a></li><li class="module">Moduł 6: Maszyny stanów i gry turowe</li><li class="lesson-item lesson" data-path="Moduł 6/Plansza do gry i maszyna stanów tury"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Plansza do gry i maszyna stanów tury</a></li><li class="module">Moduł 7: Zaawansowane interakcje i przeciąganie elementów</li><li class="lesson-item lesson" data-path="Moduł 7/Techniki Drag and Drop i przeciąganie elementów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Techniki Drag and Drop i przeciąganie elementów</a></li></ul></nav>
+        </aside>
+        
+        <article id="course-lesson-content">
+            <h1>Funkcje jako wartości i funkcje strzałkowe</h1>
+<p>W poprzedniej lekcji napisałeś skrypt, który pobierał elementy drzewa DOM i aktualizował podsumowanie koszyka. Taki skrypt wykonuje się jednak dokładnie raz: natychmiast po załadowaniu strony.</p>
+<p>Co zrobisz, gdy aplikacja musi zmienić komunikat alertu w czterech różnych momentach działania? Kopiowanie tych samych pięciu linii kodu w każde miejsce szybko zamienia skrypt w trudny do utrzymania bałagan. Jeszcze większy problem pojawia się wtedy, gdy chcesz przekazać przeglądarce instrukcję, którą ma uruchomić dopiero w przyszłości.</p>
+<p>Rozwiązaniem obu tych problemów są funkcje traktowane jako zwykłe wartości oraz nowoczesny zapis funkcji strzałkowych.</p>
+<hr>
+<section class="lesson-section" data-lesson-section="true"><h2>🧩 Funkcja klasyczna jako nazwany przepis</h2>
+<p>Zanim przejdziesz do zapisu strzałkowego, zobacz klasyczną deklarację funkcji. Słowo kluczowe <code>function</code> tworzy nazwany blok instrukcji, który możesz uruchamiać wielokrotnie z różnymi danymi wejściowymi.</p>
+<pre><code class="language-javascript">function ustawKomunikat(tekst) {
+  const pole = document.querySelector("#komunikat");
+  pole.textContent = tekst;
+}
+</code></pre>
+<p>Przeanalizuj trzy elementy tej konstrukcji:</p>
+<ul>
+<li><span class="color-blue"><code>ustawKomunikat</code></span>: nazwa funkcji, po której odwołujesz się do przepisu.</li>
+<li><span class="color-blue"><code>tekst</code></span>: <span class="color-green">parametr</span>, czyli lokalna zmienna czekająca na dane wejściowe.</li>
+<li><code>{ ... }</code>: <span class="color-green">ciało funkcji</span>, czyli instrukcje uruchamiane dopiero w chwili wywołania.</li>
+</ul>
+<p>Sama definicja funkcji nie zmienia jeszcze niczego na stronie. Silnik JavaScript zapisuje przepis w pamięci i przechodzi do kolejnej linii. Dopiero wywołanie funkcji z nawiasami i argumentem uruchamia jej wnętrze:</p>
+<pre><code class="language-javascript">ustawKomunikat("Połączenie nawiązane");
+ustawKomunikat("Zapisano ustawienia");
+</code></pre>
+<p>Funkcja może też obliczyć wynik i oddać go z powrotem do miejsca wywołania za pomocą słowa kluczowego <span class="color-green"><code>return</code></span> (na przykład <code>return cena - znizka;</code>). Jeśli w funkcji nie ma instrukcji <code>return</code>, silnik automatycznie zwraca wartość <code>undefined</code>.</p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>📦 Funkcja jako wartość w zmiennej <code>const</code></h2>
+<p>W JavaScript <span class="color-green">funkcja jest zwykłą wartością</span> (funkcją pierwszej kategorii). Możesz ją zapisać w zmiennej <span class="color-green"><code>const</code></span> dokładnie tak samo, jak zapisujesz liczbę <code>42</code>, napis <code>"Online"</code> albo referencję do węzła DOM. Taki zapis nazywa się <span class="color-green">wyrażeniem funkcyjnym</span>.</p>
+<pre><code class="language-javascript">const ustawKomunikat = function(tekst) {
+  const pole = document.querySelector("#komunikat");
+  pole.textContent = tekst;
+};
+</code></pre>
+<p>Spójrz na prawą stronę znaku <code>=</code>. Po słowie <code>function</code> brakuje nazwy, ponieważ funkcja siedzi bezpośrednio pod etykietą <code>const ustawKomunikat</code>. Funkcję bez własnej nazwy nazywamy <span class="color-green">funkcją anonimową</span>.</p>
+<p>Zapisywanie funkcji w <span class="color-green"><code>const</code></span> chroni ją przed przypadkowym nadpisaniem w dalszej części programu. Jednocześnie pokazuje wprost, że nazwa funkcji jest zwykłą zmienną wskazującą na obiekt w pamięci.</p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>➡️ Ewolucja do funkcji strzałkowej</h2>
+<p>Zapis <code>const nazwa = function(parametr) { ... }</code> działa poprawnie, ale w codziennej pracy jest rozwlekły. Szczególnie wtedy, gdy przekazujesz krótkie funkcje anonimowe wprost do metod przeglądarki.</p>
+<p>Standard języka wprowadził krótszy zapis: <span class="color-green">funkcję strzałkową</span> z operatorem <code>=&gt;</code>. Zobacz krok po kroku, jak klasyczna funkcja zamienia się w strzałkową:</p>
+<pre><code class="language-javascript">// Krok 1: Deklaracja klasyczna
+function policzRabat(cena, znizka) {
+  return cena - znizka;
+}
+
+// Krok 2: Wyrażenie funkcyjne zapisane w const
+const policzRabat = function(cena, znizka) {
+  return cena - znizka;
+};
+
+// Krok 3: Usunięcie słowa function i dodanie strzałki =&gt; po nawiasach
+const policzRabat = (cena, znizka) =&gt; {
+  return cena - znizka;
+};
+</code></pre>
+<p>W funkcji strzałkowej zachowujesz dokładnie tę samą logikę, ale pozbywasz się powtarzalnego słowa <code>function</code>.<br>Znak <code>=&gt;</code> czytaj w myślach jako „przekazuje parametry do bloku instrukcji”.</p>
+<p>Zobacz trzy warianty listy parametrów, które spotkasz w kodzie każdego dnia:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Liczba parametrów</th>
+<th align="left">Zapis funkcji strzałkowej</th>
+<th align="left">Przykład użycia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Zero parametrów</td>
+<td align="left"><code>() =&gt; { ... }</code></td>
+<td align="left"><code>const wyczysc = () =&gt; { pole.textContent = ""; };</code></td>
+</tr>
+<tr>
+<td align="left">Jeden parametr</td>
+<td align="left"><code>(tekst) =&gt; { ... }</code></td>
+<td align="left"><code>const pokaz = (tekst) =&gt; { pole.textContent = tekst; };</code></td>
+</tr>
+<tr>
+<td align="left">Wiele parametrów</td>
+<td align="left"><code>(a, b) =&gt; { ... }</code></td>
+<td align="left"><code>const dodaj = (a, b) =&gt; { return a + b; };</code></td>
+</tr>
+</tbody></table>
+<div class="markdown-alert markdown-alert--tip">
+<p class="markdown-alert-title">
+<span class="alert-icon">✨</span> Wskazówka
+</p>
+<div class="markdown-alert-content">
+<p>Przy jednym parametrze JavaScript pozwala pominąć nawiasy (<code>tekst =&gt; { ... }</code>), jednak na początku nauki zawsze pisz nawiasy <code>(tekst) =&gt; { ... }</code>. Jednolity zapis zmniejsza ryzyko błędu składniowego, gdy później dopiszesz drugi parametr.</p>
+
+</div>
+</div><hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 1: Jedna funkcja strzałkowa dla trzech pasków alertów</h2>
+<p>W panelu aplikacji masz trzy paski powiadomień: <code>#alert-baza</code>, <code>#alert-platnosci</code> oraz <code>#alert-poczta</code>. Każdy z nich zawiera w środku akapit z klasą <code>.alert-tresc</code>.</p>
+<p>Zamiast powtarzać te same linijki trzy razy, napisz jedną funkcję strzałkową i użyj jej kolejno na wszystkich trzech referencjach:</p>
+<ol>
+<li>Pobierz referencje do <code>#alert-baza</code>, <code>#alert-platnosci</code> oraz <code>#alert-poczta</code> w zmiennych <code>const</code>.</li>
+<li>Zdefiniuj funkcję strzałkową <code>const ustawAlert = (element, wiadomosc, typ) =&gt; { ... }</code>, która:<ul>
+<li>znajduje wewnątrz <code>element</code> akapit <code>.alert-tresc</code> i ustawia mu <code>textContent</code> na <code>wiadomosc</code>,</li>
+<li>usuwa z <code>element</code> klasy <code>"info"</code>, <code>"sukces"</code> i <code>"blad"</code>, a następnie dodaje klasę z parametru <code>typ</code>.</li>
+</ul>
+</li>
+<li>Wywołaj <code>ustawAlert</code> kolejno na trzech referencjach:<ul>
+<li><code>#alert-baza</code>: <code>"Połączenie aktywne"</code>, typ <code>"sukces"</code>,</li>
+<li><code>#alert-platnosci</code>: <code>"Błąd autoryzacji"</code>, typ <code>"blad"</code>,</li>
+<li><code>#alert-poczta</code>: <code>"Kolejka: 3 wiadomości"</code>, typ <code>"info"</code>.</li>
+</ul>
+</li>
+</ol>
+<data-gate>
+  <data-code-runner language="javascript" sandbox="dom" title="Sterownik pasków alertów" data-code="Ly8gMS4gUG9iaWVyeiByZWZlcmVuY2plIGRvICNhbGVydC1iYXphLCAjYWxlcnQtcGxhdG5vc2NpIG9yYXogI2FsZXJ0LXBvY3p0YToKY29uc3QgYWxlcnRCYXphID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2FsZXJ0LWJhemEiKTsKCi8vIDIuIE5hcGlzeiBmdW5rY2rEmSBzdHJ6YcWCa293xIUgY29uc3QgdXN0YXdBbGVydCA9IChlbGVtZW50LCB3aWFkb21vc2MsIHR5cCkgPT4geyAuLi4gfToKCi8vIDMuIFd5d2/FgmFqIHVzdGF3QWxlcnQga29sZWpubyBkbGEgd3N6eXN0a2ljaCB0cnplY2ggcmVmZXJlbmNqaTo=" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJiYXphLXRleHQiLAogICAgICAgICAgInRleHQiOiAiUGFzZWsgI2FsZXJ0LWJhemEgKC5hbGVydC10cmVzYykgd3nFm3dpZXRsYSBcIlBvxYLEhWN6ZW5pZSBha3R5d25lXCIiLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogW10sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2FsZXJ0LWJhemEgLmFsZXJ0LXRyZXNjIiwgIm1vZGUiOiAidGV4dEVxdWFscyIsICJleHBlY3RlZCI6ICJQb8WCxIVjemVuaWUgYWt0eXduZSIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogImJhemEtY2xhc3MiLAogICAgICAgICAgInRleHQiOiAiUGFzZWsgI2FsZXJ0LWJhemEgbWEga2xhc8SZIFwic3VrY2VzXCIgKGJleiBzdGFyZWoga2xhc3kgXCJpbmZvXCIpIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNhbGVydC1iYXphIiwgIm1vZGUiOiAiY2xhc3NDb250YWlucyIsICJleHBlY3RlZCI6ICJzdWtjZXMiIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJiYXphLW5vLWluZm8iLAogICAgICAgICAgInRleHQiOiAiUGFzZWsgI2FsZXJ0LWJhemEgbmllIG1hIGp1xbwgc3RhcmVqIGtsYXN5IFwiaW5mb1wiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNhbGVydC1iYXphIiwgIm1vZGUiOiAiY2xhc3NOb3RDb250YWlucyIsICJleHBlY3RlZCI6ICJpbmZvIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAicGxhdG5vc2NpLXRleHQiLAogICAgICAgICAgInRleHQiOiAiUGFzZWsgI2FsZXJ0LXBsYXRub3NjaSAoLmFsZXJ0LXRyZXNjKSB3ecWbd2lldGxhIFwiQsWCxIVkIGF1dG9yeXphY2ppXCIiLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogW10sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2FsZXJ0LXBsYXRub3NjaSAuYWxlcnQtdHJlc2MiLCAibW9kZSI6ICJ0ZXh0RXF1YWxzIiwgImV4cGVjdGVkIjogIkLFgsSFZCBhdXRvcnl6YWNqaSIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInBsYXRub3NjaS1jbGFzcyIsCiAgICAgICAgICAidGV4dCI6ICJQYXNlayAjYWxlcnQtcGxhdG5vc2NpIG1hIGtsYXPEmSBcImJsYWRcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjYWxlcnQtcGxhdG5vc2NpIiwgIm1vZGUiOiAiY2xhc3NDb250YWlucyIsICJleHBlY3RlZCI6ICJibGFkIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAicG9jenRhLXRleHQiLAogICAgICAgICAgInRleHQiOiAiUGFzZWsgI2FsZXJ0LXBvY3p0YSAoLmFsZXJ0LXRyZXNjKSB3ecWbd2lldGxhIFwiS29sZWprYTogMyB3aWFkb21vxZtjaVwiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNhbGVydC1wb2N6dGEgLmFsZXJ0LXRyZXNjIiwgIm1vZGUiOiAidGV4dEVxdWFscyIsICJleHBlY3RlZCI6ICJLb2xlamthOiAzIHdpYWRvbW/Fm2NpIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAicG9jenRhLWNsYXNzIiwKICAgICAgICAgICJ0ZXh0IjogIlBhc2VrICNhbGVydC1wb2N6dGEgbWEga2xhc8SZIFwiaW5mb1wiIChiZXogc3RhcmVqIGtsYXN5IFwiYmxhZFwiKSIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjYWxlcnQtcG9jenRhIiwgIm1vZGUiOiAiY2xhc3NDb250YWlucyIsICJleHBlY3RlZCI6ICJpbmZvIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAicG9jenRhLW5vLWJsYWQiLAogICAgICAgICAgInRleHQiOiAiUGFzZWsgI2FsZXJ0LXBvY3p0YSBuaWUgbWEganXFvCBzdGFyZWoga2xhc3kgXCJibGFkXCIiLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogW10sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2FsZXJ0LXBvY3p0YSIsICJtb2RlIjogImNsYXNzTm90Q29udGFpbnMiLCAiZXhwZWN0ZWQiOiAiYmxhZCIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogIm5vLWNsYXNzaWMtZnVuY3Rpb24td3MxIiwKICAgICAgICAgICJ0ZXh0IjogIlNrxYJhZG5pYTogdcW8eXRvIGZ1bmtjamkgc3RyemHFgmtvd2VqIChiZXogc8WCb3dhIGZ1bmN0aW9uKSIsCiAgICAgICAgICAidHlwZSI6ICJub3QtY29udGFpbnMiLAogICAgICAgICAgInBhdHRlcm4iOiAiZnVuY3Rpb24gIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogIm5vLWlubmVyaHRtbC13czEiLAogICAgICAgICAgInRleHQiOiAiQmV6cGllY3plxYRzdHdvOiByb3p3acSFemFuaWUgbmllIHXFvHl3YSBpbm5lckhUTUwiLAogICAgICAgICAgInR5cGUiOiAibm90LWNvbnRhaW5zIiwKICAgICAgICAgICJwYXR0ZXJuIjogImlubmVySFRNTCIKICAgICAgICB9CiAgICAgIF0=" data-html="PHN0eWxlPgogIC5hbGVydC1saXN0YSB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsKICAgIGdhcDogMTBweDsKICAgIG1heC13aWR0aDogNDIwcHg7CiAgICBmb250LWZhbWlseTogc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmOwogIH0KCiAgLmFsZXJ0LWJveCB7CiAgICBwYWRkaW5nOiAxMnB4IDE2cHg7CiAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICBib3JkZXItbGVmdDogNXB4IHNvbGlkICM2NDc0OGI7CiAgICBiYWNrZ3JvdW5kOiAjZjFmNWY5OwogICAgY29sb3I6ICMzMzQxNTU7CiAgfQoKICAuYWxlcnQtYm94LmluZm8gewogICAgYmFja2dyb3VuZDogI2VmZjZmZjsKICAgIGJvcmRlci1jb2xvcjogIzI1NjNlYjsKICAgIGNvbG9yOiAjMWUzYThhOwogIH0KCiAgLmFsZXJ0LWJveC5zdWtjZXMgewogICAgYmFja2dyb3VuZDogI2YwZmRmNDsKICAgIGJvcmRlci1jb2xvcjogIzE2YTM0YTsKICAgIGNvbG9yOiAjMTQ1MzJkOwogIH0KCiAgLmFsZXJ0LWJveC5ibGFkIHsKICAgIGJhY2tncm91bmQ6ICNmZWYyZjI7CiAgICBib3JkZXItY29sb3I6ICNkYzI2MjY7CiAgICBjb2xvcjogIzdmMWQxZDsKICB9CgogIC5hbGVydC1uYWdsb3dlayB7CiAgICBmb250LXNpemU6IDAuNzRyZW07CiAgICBmb250LXdlaWdodDogNzAwOwogICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsKICAgIGxldHRlci1zcGFjaW5nOiAwLjA0ZW07CiAgICBvcGFjaXR5OiAwLjc1OwogICAgbWFyZ2luOiAwIDAgM3B4OwogIH0KCiAgLmFsZXJ0LXRyZXNjIHsKICAgIG1hcmdpbjogMDsKICAgIGZvbnQtd2VpZ2h0OiA2MDA7CiAgICBmb250LXNpemU6IDAuOTRyZW07CiAgfQo8L3N0eWxlPgoKPGRpdiBjbGFzcz0iYWxlcnQtbGlzdGEiPgogIDxkaXYgaWQ9ImFsZXJ0LWJhemEiIGNsYXNzPSJhbGVydC1ib3ggaW5mbyI+CiAgICA8cCBjbGFzcz0iYWxlcnQtbmFnbG93ZWsiPkJhemEgZGFueWNoPC9wPgogICAgPHAgY2xhc3M9ImFsZXJ0LXRyZXNjIj5TcHJhd2R6YW5pZSBzdGF0dXN1Li4uPC9wPgogIDwvZGl2PgoKICA8ZGl2IGlkPSJhbGVydC1wbGF0bm9zY2kiIGNsYXNzPSJhbGVydC1ib3ggaW5mbyI+CiAgICA8cCBjbGFzcz0iYWxlcnQtbmFnbG93ZWsiPkJyYW1rYSBwxYJhdG5vxZtjaTwvcD4KICAgIDxwIGNsYXNzPSJhbGVydC10cmVzYyI+U3ByYXdkemFuaWUgc3RhdHVzdS4uLjwvcD4KICA8L2Rpdj4KCiAgPGRpdiBpZD0iYWxlcnQtcG9jenRhIiBjbGFzcz0iYWxlcnQtYm94IGJsYWQiPgogICAgPHAgY2xhc3M9ImFsZXJ0LW5hZ2xvd2VrIj5TZXJ3ZXIgcG9jenR5PC9wPgogICAgPHAgY2xhc3M9ImFsZXJ0LXRyZXNjIj5TcHJhd2R6YW5pZSBzdGF0dXN1Li4uPC9wPgogIDwvZGl2Pgo8L2Rpdj4="></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>⚖️ Kluczowe rozróżnienie: <span class="color-blue">nazwa</span> kontra <span class="color-blue">nazwa()</span></h2>
+<p>Zrozumienie różnicy między samą nazwą funkcji a jej wywołaniem oszczędzi Ci godzin szukania błędów przy zdarzeniach i pętlach.</p>
+<ul>
+<li><span class="color-blue"><code>pokazStatus</code></span> (bez nawiasów): to <span class="color-green">referencja do funkcji</span>, czyli sam przepis. Nic się w tym momencie nie wykonuje.</li>
+<li><span class="color-blue"><code>pokazStatus()</code></span> (z nawiasami): to <span class="color-green">natychmiastowe wywołanie funkcji</span>. Operator <code>()</code> uruchamia kod wewnątrz funkcji tu i teraz, a w miejscu wywołania wstawia jej wynik (<code>return</code> albo <code>undefined</code>).</li>
+</ul>
+<h3>🔮 Przewidywanie: trzy warianty tego samego przepisu</h3>
+<p>Przeanalizuj poniższe trzy fragmenty kodu, zakładając, że każdy z nich uruchamiasz osobno:</p>
+<pre><code class="language-javascript">// Wariant A
+const uruchomAlarm = () =&gt; {
+  console.log("ALARM!");
+};
+</code></pre>
+<pre><code class="language-javascript">// Wariant B
+const uruchomAlarm = () =&gt; {
+  console.log("ALARM!");
+};
+const wynik = uruchomAlarm();
+</code></pre>
+<pre><code class="language-javascript">// Wariant C
+const uruchomAlarm = () =&gt; {
+  console.log("ALARM!");
+};
+const kopiaPrzepisu = uruchomAlarm;
+</code></pre>
+<div class="markdown-alert markdown-alert--important">
+<p class="markdown-alert-title">
+<span class="alert-icon">📌</span> Ważny punkt
+</p>
+<div class="markdown-alert-content">
+<p>Przed spojrzeniem niżej odpowiedz sobie na dwa pytania:</p>
+<ol>
+<li>W którym wariancie w konsoli pojawi się napis <code>"ALARM!"</code>?</li>
+<li>Co siedzi w zmiennej <code>wynik</code> (Wariant B), a co w <code>kopiaPrzepisu</code> (Wariant C)?</li>
+</ol>
+
+</div>
+</div><h3>🔎 Jak zachowuje się silnik JavaScript</h3>
+<ul>
+<li><span class="color-green">Wariant A</span>: konsola pozostaje pusta. Zapisaliśmy przepis w pamięci pod nazwą <code>uruchomAlarm</code>, ale nigdzie nie użyliśmy nawiasów <code>()</code>.</li>
+<li><span class="color-green">Wariant B</span>: w konsoli pojawia się <code>"ALARM!"</code>, ponieważ nawiasy <code>()</code> od razu uruchomiły funkcję. Brakuje w niej instrukcji <code>return</code>, więc w zmiennej <code>wynik</code> ląduje wartość <span class="color-red"><code>undefined</code></span>.</li>
+<li><span class="color-green">Wariant C</span>: konsola pozostaje pusta, bo brakuje nawiasów <code>()</code>. Zmienna <code>kopiaPrzepisu</code> trzyma referencję do tej samej <span class="color-green">funkcji w pamięci</span> co <code>uruchomAlarm</code>. Możesz ją uruchomić później przez <code>kopiaPrzepisu()</code>.</li>
+</ul>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🔁 Funkcja zwrotna (<span class="color-blue">callback</span>): przekazywanie przepisu dalej</h2>
+<p>Skoro funkcja jest zwykłą wartością, możesz przekazać ją jako argument do innej funkcji. Funkcję przekazaną jako argument, którą inna funkcja uruchamia w odpowiednim momencie, nazywamy <span class="color-gold">funkcją zwrotną</span> (<span class="color-blue">callback</span>).</p>
+<p>Przejdź krok po kroku oba warianty poniżej: najpierw poprawne przekazanie referencji <code>wyswietlSukces</code>, a potem typowy błąd z nawiasami <code>wyswietlSukces()</code>, który kończy się <span class="color-red"><code>TypeError: zadanie is not a function</code></span>:</p>
+<p><data-execution-tracer lang="js" scenario="callback"></data-execution-tracer></p>
+<p>Dla jednorazowego zadania możesz przekazać anonimową funkcję strzałkową bezpośrednio jako argument, bez tworzenia osobnej zmiennej:</p>
+<pre><code class="language-javascript">wykonajZLogiem(() =&gt; {
+  console.log("Jednorazowe zadanie wykonane.");
+});
+</code></pre>
+<p>Dokładnie ten sam mechanizm zobaczysz w kolejnej lekcji przy obsłudze kliknięć przycisków oraz przy iterowaniu po listach elementów.</p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🚀 Warsztat 2: Publikacja wpisu przez funkcję zwrotną (callback)</h2>
+<p>W panelu redakcyjnym masz kartę wpisu <code>#karta-wpisu</code> w trybie szkicu (<code>szkic</code>), nagłówek <code>#tytul-wpisu</code>, etykietę <code>#status-wpisu</code>, zablokowany przycisk <code>#btn-udostepnij</code> oraz pasek ostatniej operacji <code>#log-publikacji</code>.</p>
+<p>W edytorze masz już gotową funkcję nadrzędną <code>uruchomZLogiem(komunikat, akcja)</code>, która wpisuje <code>komunikat</code> do <code>#log-publikacji</code>, a następnie uruchamia przekazaną funkcję zwrotną <code>akcja()</code>.</p>
+<p>Twoje zadanie:</p>
+<ol>
+<li>Pobierz referencje do <code>#karta-wpisu</code>, <code>#tytul-wpisu</code>, <code>#status-wpisu</code> oraz <code>#btn-udostepnij</code>.</li>
+<li>Napisz funkcję strzałkową <code>oznaczJakoOpublikowany</code>, która usuwa klasę <code>"szkic"</code> z <code>#karta-wpisu</code>, dodaje klasę <code>"opublikowany"</code> i zmienia <code>#status-wpisu</code> na <code>"Opublikowany"</code>.</li>
+<li>Wywołaj <code>uruchomZLogiem("Zmieniono status wpisu", oznaczJakoOpublikowany)</code>, przekazując <span class="color-green">samą referencję</span> bez nawiasów.</li>
+<li>Wywołaj <code>uruchomZLogiem</code> po raz drugi, tym razem przekazując <span class="color-green">anonimową funkcję strzałkową</span> bezpośrednio w argumencie: wpisz komunikat <code>"Wpis gotowy do udostępnienia"</code>, a wewnątrz anonimowej funkcji zmień <code>#tytul-wpisu</code> na <code>"Poradnik DOM"</code> oraz odblokuj przycisk <code>#btn-udostepnij</code>.</li>
+</ol>
+<data-gate>
+  <data-code-runner language="javascript" sandbox="dom" title="Publikacja wpisu przez callback" data-code="Y29uc3QgbG9nRWwgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjbG9nLXB1Ymxpa2FjamkiKTsKCi8vIEdvdG93YSBmdW5rY2phIHByenlqbXVqxIVjYSBjYWxsYmFjazoKY29uc3QgdXJ1Y2hvbVpMb2dpZW0gPSAoa29tdW5pa2F0LCBha2NqYSkgPT4gewogIGxvZ0VsLnRleHRDb250ZW50ID0ga29tdW5pa2F0OwogIGFrY2phKCk7Cn07CgovLyAxLiBQb2JpZXJ6IHJlZmVyZW5jamUgZG8gI2thcnRhLXdwaXN1LCAjdHl0dWwtd3Bpc3UsICNzdGF0dXMtd3Bpc3UgaSAjYnRuLXVkb3N0ZXBuaWouCi8vIDIuIE5hcGlzeiBmdW5rY2rEmSBzdHJ6YcWCa293xIUgb3puYWN6SmFrb09wdWJsaWtvd2FueS4KLy8gMy4gV3l3b8WCYWogdXJ1Y2hvbVpMb2dpZW0oIlptaWVuaW9ubyBzdGF0dXMgd3Bpc3UiLCBvem5hY3pKYWtvT3B1Ymxpa293YW55KS4KLy8gNC4gV3l3b8WCYWogdXJ1Y2hvbVpMb2dpZW0oIldwaXMgZ290b3d5IGRvIHVkb3N0xJlwbmllbmlhIiwgKCkgPT4geyAuLi4gfSkgeiBhbm9uaW1vd8SFIGZ1bmtjasSFLg==" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJwb3N0LXJlbW92ZWQtZHJhZnQiLAogICAgICAgICAgInRleHQiOiAiS2FydGEgI2thcnRhLXdwaXN1IG5pZSBtYSBqdcW8IGtsYXN5IFwic3praWNcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIja2FydGEtd3Bpc3UiLCAibW9kZSI6ICJjbGFzc05vdENvbnRhaW5zIiwgImV4cGVjdGVkIjogInN6a2ljIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAicG9zdC1hZGRlZC1wdWJsaXNoZWQiLAogICAgICAgICAgInRleHQiOiAiS2FydGEgI2thcnRhLXdwaXN1IG1hIGtsYXPEmSBcIm9wdWJsaWtvd2FueVwiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNrYXJ0YS13cGlzdSIsICJtb2RlIjogImNsYXNzQ29udGFpbnMiLCAiZXhwZWN0ZWQiOiAib3B1Ymxpa293YW55IiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAicG9zdC1zdGF0dXMtdGV4dCIsCiAgICAgICAgICAidGV4dCI6ICJFdHlraWV0YSAjc3RhdHVzLXdwaXN1IHd5xZt3aWV0bGEgXCJPcHVibGlrb3dhbnlcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjc3RhdHVzLXdwaXN1IiwgIm1vZGUiOiAidGV4dEVxdWFscyIsICJleHBlY3RlZCI6ICJPcHVibGlrb3dhbnkiIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJwb3N0LXRpdGxlLXVwZGF0ZWQiLAogICAgICAgICAgInRleHQiOiAiTmFnxYLDs3dlayAjdHl0dWwtd3Bpc3Ugd3nFm3dpZXRsYSBcIlBvcmFkbmlrIERPTVwiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiN0eXR1bC13cGlzdSIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiUG9yYWRuaWsgRE9NIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAicG9zdC1zaGFyZS1lbmFibGVkIiwKICAgICAgICAgICJ0ZXh0IjogIlByenljaXNrICNidG4tdWRvc3RlcG5paiBqZXN0IG9kYmxva293YW55IChkaXNhYmxlZCA9PT0gZmFsc2UpIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNidG4tdWRvc3RlcG5paiIsICJtb2RlIjogInByb3BFcXVhbHMiLCAicHJvcCI6ICJkaXNhYmxlZCIsICJleHBlY3RlZCI6IGZhbHNlIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJwb3N0LWxvZy11cGRhdGVkIiwKICAgICAgICAgICJ0ZXh0IjogIlBhc2VrICNsb2ctcHVibGlrYWNqaSB3ecWbd2lldGxhIFwiV3BpcyBnb3Rvd3kgZG8gdWRvc3TEmXBuaWVuaWFcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjbG9nLXB1Ymxpa2FjamkiLCAibW9kZSI6ICJ0ZXh0RXF1YWxzIiwgImV4cGVjdGVkIjogIldwaXMgZ290b3d5IGRvIHVkb3N0xJlwbmllbmlhIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAibm8tY2xhc3NpYy1mdW5jdGlvbi13czIiLAogICAgICAgICAgInRleHQiOiAiU2vFgmFkbmlhOiB1xbx5dG8gd3nFgsSFY3puaWUgZnVua2NqaSBzdHJ6YcWCa293eWNoIChiZXogc8WCb3dhIGZ1bmN0aW9uKSIsCiAgICAgICAgICAidHlwZSI6ICJub3QtY29udGFpbnMiLAogICAgICAgICAgInBhdHRlcm4iOiAiZnVuY3Rpb24gIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogIm5vLWlubmVyaHRtbC13czIiLAogICAgICAgICAgInRleHQiOiAiQmV6cGllY3plxYRzdHdvOiByb3p3acSFemFuaWUgbmllIHXFvHl3YSBpbm5lckhUTUwiLAogICAgICAgICAgInR5cGUiOiAibm90LWNvbnRhaW5zIiwKICAgICAgICAgICJwYXR0ZXJuIjogImlubmVySFRNTCIKICAgICAgICB9CiAgICAgIF0=" data-html="PHN0eWxlPgogIC53cGlzLWthcnRhIHsKICAgIG1heC13aWR0aDogNDIwcHg7CiAgICBwYWRkaW5nOiAxOHB4OwogICAgYm9yZGVyLXJhZGl1czogMTJweDsKICAgIGJvcmRlcjogMnB4IHNvbGlkICNjYmQ1ZTE7CiAgICBiYWNrZ3JvdW5kOiAjZjhmYWZjOwogICAgY29sb3I6ICMwZjE3MmE7CiAgICBmb250LWZhbWlseTogc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmOwogICAgZGlzcGxheTogZmxleDsKICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47CiAgICBnYXA6IDEycHg7CiAgfQoKICAud3Bpcy1rYXJ0YS5zemtpYyB7CiAgICBib3JkZXItY29sb3I6ICM5NGEzYjg7CiAgICBiYWNrZ3JvdW5kOiAjZjhmYWZjOwogIH0KCiAgLndwaXMta2FydGEub3B1Ymxpa293YW55IHsKICAgIGJvcmRlci1jb2xvcjogIzE2YTM0YTsKICAgIGJhY2tncm91bmQ6ICNmMGZkZjQ7CiAgfQoKICAud3Bpcy1nb3JhIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAgZ2FwOiAxMHB4OwogIH0KCiAgLndwaXMtdHl0dWwgewogICAgbWFyZ2luOiAwOwogICAgZm9udC1zaXplOiAxLjA4cmVtOwogIH0KCiAgLndwaXMtc3RhdHVzIHsKICAgIHBhZGRpbmc6IDNweCA5cHg7CiAgICBib3JkZXItcmFkaXVzOiA5OTlweDsKICAgIGZvbnQtc2l6ZTogMC43NnJlbTsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBiYWNrZ3JvdW5kOiAjZTJlOGYwOwogICAgY29sb3I6ICMzMzQxNTU7CiAgfQoKICAud3Bpcy1rYXJ0YS5vcHVibGlrb3dhbnkgLndwaXMtc3RhdHVzIHsKICAgIGJhY2tncm91bmQ6ICNkY2ZjZTc7CiAgICBjb2xvcjogIzE2NjUzNDsKICB9CgogIC53cGlzLWxvZyB7CiAgICBtYXJnaW46IDA7CiAgICBwYWRkaW5nOiA4cHggMTBweDsKICAgIGJvcmRlci1yYWRpdXM6IDZweDsKICAgIGJhY2tncm91bmQ6IHJnYmEoMTUsIDIzLCA0MiwgMC4wNik7CiAgICBmb250LWZhbWlseTogQ29uc29sYXMsIG1vbm9zcGFjZTsKICAgIGZvbnQtc2l6ZTogMC44cmVtOwogICAgY29sb3I6ICMzMzQxNTU7CiAgfQoKICAud3Bpcy1idG4gewogICAgcGFkZGluZzogOXB4IDE0cHg7CiAgICBib3JkZXI6IG5vbmU7CiAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICBiYWNrZ3JvdW5kOiAjMDI4NGM3OwogICAgY29sb3I6ICNmZmZmZmY7CiAgICBmb250LXNpemU6IDAuOXJlbTsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBjdXJzb3I6IHBvaW50ZXI7CiAgfQoKICAud3Bpcy1idG46ZGlzYWJsZWQgewogICAgYmFja2dyb3VuZDogIzk0YTNiODsKICAgIGN1cnNvcjogbm90LWFsbG93ZWQ7CiAgfQo8L3N0eWxlPgoKPGFydGljbGUgaWQ9ImthcnRhLXdwaXN1IiBjbGFzcz0id3Bpcy1rYXJ0YSBzemtpYyI+CiAgPGRpdiBjbGFzcz0id3Bpcy1nb3JhIj4KICAgIDxoMyBpZD0idHl0dWwtd3Bpc3UiIGNsYXNzPSJ3cGlzLXR5dHVsIj5Ob3d5IHN6a2ljIGJleiB0eXR1xYJ1PC9oMz4KICAgIDxzcGFuIGlkPSJzdGF0dXMtd3Bpc3UiIGNsYXNzPSJ3cGlzLXN0YXR1cyI+U3praWM8L3NwYW4+CiAgPC9kaXY+CiAgPHAgaWQ9ImxvZy1wdWJsaWthY2ppIiBjbGFzcz0id3Bpcy1sb2ciPk9zdGF0bmlhIGFrY2phOiBicmFrPC9wPgogIDxidXR0b24gaWQ9ImJ0bi11ZG9zdGVwbmlqIiBjbGFzcz0id3Bpcy1idG4iIGRpc2FibGVkPlVkb3N0xJlwbmlqIGxpbms8L2J1dHRvbj4KPC9hcnRpY2xlPg=="></data-code-runner>
+</data-gate>
+
+<hr>
+<details class="deep-dive">
+<summary>
+<span class="deep-dive-title">🔬 Pod maską: Hoisting, skrócony return i różnice między function a () =&gt; {}</span>
+<span class="deep-dive-badge">ECMASCRIPT</span>
+</summary>
+<div class="deep-dive-content">
+
+<p>Funkcja strzałkowa różni się od klasycznej deklaracji <code>function</code> nie tylko krótszym zapisem. Trzy detale specyfikacji ECMAScript mają realny wpływ na to, jak działa Twój kod.</p>
+<h3>Hoisting i Temporal Dead Zone (TDZ)</h3>
+<p>Zanim silnik uruchomi pierwszą linię skryptu, skanuje nazwy zmiennych i funkcji w bieżącym zakresie:</p>
+<ul>
+<li>Klasyczne <code>function powitaj() {}</code> jest inicjalizowane od razu w tej fazie (tzw. <span class="color-green">hoisting</span>), więc możesz je wywołać nawet linię wyżej przed definicją.</li>
+<li>Funkcja zapisana w <code>const</code> podlega tym samym zasadom co każda stała: od początku bloku aż do linii definicji znajduje się w strefie <span class="color-green">TDZ</span> (Temporal Dead Zone). Próba wywołania jej wcześniej kończy się błędem <span class="color-red"><code>ReferenceError</code></span>.</li>
+</ul>
+<pre><code class="language-javascript">powitaj(); // Działa (hoisting deklaracji function)
+function powitaj() {
+  console.log("Cześć");
+}
+
+pozegnaj(); // Błąd ReferenceError: Cannot access 'pozegnaj' before initialization
+const pozegnaj = () =&gt; {
+  console.log("Na razie");
+};
+</code></pre>
+<h3>Skrócony zwrot (implicit <code>return</code>) i pułapka z obiektem</h3>
+<p>Gdy ciało funkcji strzałkowej składa się z jednego wyrażenia, możesz pominąć klamry <code>{}</code> oraz słowo <code>return</code>. Wynik wyrażenia wraca wtedy automatycznie:</p>
+<pre><code class="language-javascript">const podwoj = (x) =&gt; x * 2;
+</code></pre>
+<p>Jeśli jednak spróbujesz w ten sposób zwrócić obiekt <code>const punkt = (x, y) =&gt; { x, y };</code>, parser potraktuje klamry <code>{ ... }</code> jako blok instrukcji, a funkcja zwróci <span class="color-red"><code>undefined</code></span>. Aby zwrócić obiekt w skróconym zapisie, owiń go w nawiasy okrągłe:</p>
+<pre><code class="language-javascript">const punkt = (x, y) =&gt; ({ x, y });
+</code></pre>
+<h3>Czego nie ma funkcja strzałkowa</h3>
+<ul>
+<li><span class="color-green">Własnego <code>this</code>:</span> klasyczna funkcja wyznacza <code>this</code> zależnie od tego, <span class="color-blue">jak</span> została wywołana (przez co w callbackach łatwo zgubić kontekst). Funkcja strzałkowa dziedziczy <code>this</code> z otaczającego zakresu tak samo jak zwykłą zmienną.</li>
+<li><span class="color-green">Konstruktora <code>new</code>:</span> funkcji strzałkowej nie wywołasz z operatorem <code>new</code> (dostaniesz <span class="color-red"><code>TypeError</code></span>). Dzięki brakowi obiektu <code>.prototype</code> zużywa też nieco mniej pamięci przy dużej liczbie callbacków.</li>
+<li><span class="color-green">Obiektu <code>arguments</code>:</span> zamiast niego w nowoczesnym JS używa się parametru resztowego <code>(...args) =&gt; { ... }</code>, który zbiera argumenty w zwykłą tablicę.</li>
+</ul>
+</div>
+</details>
+
+<hr>
+<h3><span class="header-koala"><span>🦾</span><span>🐨</span><span>🦾</span></span> Co masz wynieść z tej lekcji:</h3>
+<ul>
+<li><span class="color-green">Funkcja jako wartość</span>: możesz ją zapisać w <code>const</code>, skopiować do innej zmiennej albo przekazać jako argument do kolejnej funkcji.</li>
+<li><span class="color-green">Składnia strzałkowa <code>() =&gt; {}</code></span>: zastępuje rozwlekłe <code>function() {}</code>; zapisuj parametry w nawiasach <code>(a, b) =&gt; { ... }</code>, a logikę w klamrach.</li>
+<li><span class="color-green">Referencja <code>fn</code> kontra wywołanie <code>fn()</code></span>: sama nazwa to przepis, a nawiasy uruchamiają kod od razu, więc przekazując funkcję na później, nie dopisuj <code>()</code>.</li>
+<li><span class="color-green">Funkcja zwrotna (callback)</span>: funkcja przekazana jako argument; to funkcja nadrzędna decyduje, kiedy dopisze nawiasy i ją uruchomi.</li>
+</ul>
+</section>
+        </article>
+
+        <!-- Puste miejsce na nawigację po nagłówkach -->
+        <section id="course-lesson-content-nav" class="drawer-right" aria-label="Spis treści lekcji"></section>
+    </main>
+
+    <footer>
+      <p>
+        <button class="important-font scroll-to-top-btn" aria-label="Wróć na górę" title="Wróć na górę">
+          <span style="font-size: 28px;position: absolute;top: 0;left: 16px;">⬆</span>
+        </button>
+        <span class="important-font">©</span> 2026 Koala-V
+      </p>
+      <p>kamil.zbrzezniak@teb.edu.pl</p>
+    </footer>
+
+</body>
+</html>

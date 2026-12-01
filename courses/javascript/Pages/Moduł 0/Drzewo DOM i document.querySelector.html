@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <script>
+      (function () {
+        try {
+          var c = document.cookie.split('; ').find(row => row.startsWith('theme='));
+          var t = c ? c.split('=')[1] : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') {
+            document.write('<style>html, body { background-color: #0b0f19; color: #e1e1e1; }</style>');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drzewo DOM i document.querySelector - Koala-V</title>
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/course-style.css" />
+    <script type="module" src="/js/course-app.js"></script>
+</head>
+<body class="browser-firefox">
+    <a class="skip-link" href="#course-lesson-content">Przejdź do treści lekcji</a>
+    <div id="course-slug" style="display:none;">javascript</div>
+    <header>
+        <p class="site-logo medievalsharp-regular">
+            <a href="/" aria-label="Koala-V — strona główna">
+                <img src="/main-logo.svg" alt="" height="80" width="80" class="lazy-image lazy-image--loaded">
+                <span class="logo-text">Koala-V</span>
+            </a>
+        </p>
+        <div class="header-actions" id="header-actions">
+           <!-- Zdublowany theme-switcher z html zostal usuniety. js zajmie sie dodaniem jednego! -->
+        </div>
+
+        <div class="course-mobile-header">
+            <div class="header-left">
+                <button class="btn btn-icon btn-drawer btn-modules" aria-label="Moduły" title="Moduły" aria-expanded="false" aria-controls="course-lesson-content-nav-inner">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon btn-drawer btn-toc" aria-label="Spis Treści" title="Spis Treści" aria-expanded="false" aria-controls="course-lesson-content-nav">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="drawer-backdrop"></div>
+
+    <main class="course-page fade-in" id="course-page-shell">
+        <aside class="course-sidebar" id="course-lesson-content-nav-inner" aria-label="Nawigacja po modułach i lekcjach">
+            <nav class="module-menu drawer-left"><ul><li class="module">Moduł 0: Fundamenty DOM, funkcje strzałkowe, zdarzenia, warunki i pętle</li><li class="lesson-item lesson" data-path="Moduł 0/Drzewo DOM i document.querySelector"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Drzewo DOM i document.querySelector</a></li><li class="lesson-item lesson" data-path="Moduł 0/Funkcje jako wartości i funkcje strzałkowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Funkcje jako wartości i funkcje strzałkowe</a></li><li class="lesson-item lesson" data-path="Moduł 0/Zdarzenia i addEventListener w drzewie DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zdarzenia i addEventListener w drzewie DOM</a></li><li class="lesson-item lesson" data-path="Moduł 0/Instrukcje warunkowe - if, else i switch"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Instrukcje warunkowe - if, else i switch</a></li><li class="lesson-item lesson" data-path="Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kolekcje elementów - querySelectorAll i pętla forEach</a></li><li class="lesson-item lesson" data-path="Moduł 0/Synteza - querySelectorAll, forEach i addEventListener"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Synteza - querySelectorAll, forEach i addEventListener</a></li><li class="module">Moduł 1: Matematyka, typy i komponenty zegarowe</li><li class="lesson-item lesson" data-path="Moduł 1/Kalkulator kosztów i rzutowanie typów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kalkulator kosztów i rzutowanie typów</a></li><li class="lesson-item lesson" data-path="Moduł 1/Zużycie materiałów i zaokrąglanie liczb"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zużycie materiałów i zaokrąglanie liczb</a></li><li class="lesson-item lesson" data-path="Moduł 1/Reszta z dzielenia i zegar cyfrowy HH-MM-SS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Reszta%20z%20dzielenia%20i%20zegar%20cyfrowy%20HH-MM-SS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Reszta z dzielenia i zegar cyfrowy HH-MM-SS</a></li><li class="lesson-item lesson" data-path="Moduł 1/Kąty, radiany i zegar tarczowy ze wskazówkami"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/K%C4%85ty%2C%20radiany%20i%20zegar%20tarczowy%20ze%20wskaz%C3%B3wkami.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kąty, radiany i zegar tarczowy ze wskazówkami</a></li><li class="module">Moduł 2: Logika warunkowa, checkboxy i przyciski opcji</li><li class="lesson-item lesson" data-path="Moduł 2/Grupy opcji radio i cenniki wariantowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Grupy opcji radio i cenniki wariantowe</a></li><li class="lesson-item lesson" data-path="Moduł 2/Wielokrotny wybór i akumulatory sumujące"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Wielokrotny wybór i akumulatory sumujące</a></li><li class="module">Moduł 3: Dynamiczne style i walidacja danych</li><li class="lesson-item lesson" data-path="Moduł 3/Analiza tekstu i dynamiczne style CSS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Analiza tekstu i dynamiczne style CSS</a></li><li class="lesson-item lesson" data-path="Moduł 3/Paski postępu i zdarzenia formularzy"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Paski postępu i zdarzenia formularzy</a></li><li class="lesson-item lesson" data-path="Moduł 3/Dynamiczne filtry graficzne CSS i suwaki"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne filtry graficzne CSS i suwaki</a></li><li class="module">Moduł 4: Tablice i komponenty multimedialne</li><li class="lesson-item lesson" data-path="Moduł 4/Karuzela zdjęć i cykliczne indeksowanie"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Karuzela zdjęć i cykliczne indeksowanie</a></li><li class="module">Moduł 5: Interaktywne drzewo DOM i stan aplikacji</li><li class="lesson-item lesson" data-path="Moduł 5/Dynamiczne listy i manipulacja drzewem DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne listy i manipulacja drzewem DOM</a></li><li class="lesson-item lesson" data-path="Moduł 5/Pamięć podręczna localStorage i trwałość danych"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Pamięć podręczna localStorage i trwałość danych</a></li><li class="module">Moduł 6: Maszyny stanów i gry turowe</li><li class="lesson-item lesson" data-path="Moduł 6/Plansza do gry i maszyna stanów tury"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Plansza do gry i maszyna stanów tury</a></li><li class="module">Moduł 7: Zaawansowane interakcje i przeciąganie elementów</li><li class="lesson-item lesson" data-path="Moduł 7/Techniki Drag and Drop i przeciąganie elementów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Techniki Drag and Drop i przeciąganie elementów</a></li></ul></nav>
+        </aside>
+        
+        <article id="course-lesson-content">
+            <h1>Drzewo DOM i document.querySelector</h1>
+<p>Otwierasz kartę produktu w sklepie internetowym. Na ekranie widnieje napis „Brak w magazynie”, a przycisk zakupu jest nieaktywny. Po sekundzie status zmienia się na „Dostępny”, kolor ramki przechodzi w zieleń, a przycisk daje się kliknąć.</p>
+<p>Plik HTML na serwerze nie zmienił się w tym czasie ani o jeden znak. Przeglądarka nie przeładowała też strony. Jak JavaScript zmienił zawartość ekranu, skoro sam plik HTML jest tylko statycznym tekstem?</p>
+<p>Aby sterować stroną z poziomu JavaScript, potrzebujesz dwóch fundamentów: zmiennych do przechowywania danych i odniesień oraz zrozumienia struktury, którą przeglądarka buduje w pamięci komputera z pliku HTML.</p>
+<hr>
+<section class="lesson-section" data-lesson-section="true"><h2>📦 Zmienne <code>const</code> i <code>let</code>: nazewnictwo i podstawy</h2>
+<p>Zanim przechwycisz dowolny element strony lub zapiszesz stan aplikacji, potrzebujesz zmiennej. Zmienna to nazwane miejsce w pamięci, pod którym przechowujesz wartość albo wskazanie na obiekt.</p>
+<p>W nowoczesnym JavaScript używasz dwóch słów kluczowych: <span class="color-green"><code>const</code></span> oraz <span class="color-blue"><code>let</code></span>. Słowo <code>const</code> tworzy stałe powiązanie między nazwą a wartością, natomiast <code>let</code> pozwala później podmienić zapisaną wartość na nową.</p>
+<p>W dokumentacji i podczas pracy z kodem spotkasz pięć podstawowych pojęć, które warto odróżniać od pierwszej lekcji:</p>
+<ul>
+<li><span class="color-green">deklaracja</span>: zarezerwowanie nazwy zmiennej w pamięci bez podawania wartości początkowej (<code>let licznik;</code> otrzymuje domyślnie wartość <code>undefined</code>).</li>
+<li><span class="color-green">inicjalizacja</span>: nadanie zmiennej pierwszej wartości w chwili jej tworzenia (<code>let licznik = 0;</code>). W przypadku <span class="color-green"><code>const</code></span> inicjalizacja jest obowiązkowa od razu przy deklaracji.</li>
+<li><span class="color-green">definicja</span>: pełne utworzenie zmiennej gotowej do pracy, czyli połączenie deklaracji z inicjalizacją (<code>const nazwaSklepu = "TechLab";</code>).</li>
+<li><span class="color-green">przypisanie</span>: zapisanie lub nadpisanie wartości w już istniejącej zmiennej (<code>licznik = 4;</code>). Ponowne przypisanie działa dla <span class="color-blue"><code>let</code></span>, a dla <span class="color-green"><code>const</code></span> kończy się błędem <span class="color-red"><code>TypeError</code></span>.</li>
+<li><span class="color-green">referencja</span>: zapisane w zmiennej odniesienie (wskazanie) do obiektu w pamięci. Gdy trzymasz referencję w <span class="color-green"><code>const</code></span>, nie podmienisz samej zmiennej na inny obiekt, ale wnętrze wskazywanego obiektu nadal możesz modyfikować.</li>
+</ul>
+<pre><code class="language-javascript">let licznik;                 // Deklaracja (wartość: undefined)
+licznik = 3;                 // Przypisanie wartości
+let liczbaSztuk = 3;         // Definicja (deklaracja + inicjalizacja)
+const nazwaSklepu = "TechLab"; // Definicja stałej (inicjalizacja obowiązkowa)
+
+liczbaSztuk = 4;             // Ponowne przypisanie: poprawne dla let
+// nazwaSklepu = "Inny";     // Błąd TypeError: nie można ponownie przypisać const
+</code></pre>
+<p>Do podglądania wartości zmiennych podczas pracy służy wbudowane polecenie <code>console.log(wartosc)</code>. Wypisuje ono przekazaną wartość, lub wartości po przecinku w konsoli narzędzi deweloperskich przeglądarki (skrót <kbd>F12</kbd>).</p>
+<img src="https://raw.githubusercontent.com/Edu-Koala-V/Courses/main/Courses/javascript/Images/konsola-zmienne-let-i-const.webp" alt="Okno konsoli z wprowadzonymi instrukcjami z bloku kodu powyżej" width="765" height="648" class="lazy-image" loading="lazy" decoding="async">
+
+
+
+<div class="markdown-alert markdown-alert--important">
+<p class="markdown-alert-title">
+<span class="alert-icon">📌</span> Ważny punkt
+</p>
+<div class="markdown-alert-content">
+<p>W <span class="color-green"><code>const</code></span> trzymaj dane, których nie chcesz przypadkowo nadpisać kolejnymi instrukcjami (na przykład referencje do elementów strony). Z kolei <span class="color-blue"><code>let</code></span> traktuj jak pudełko operacyjne: służy do przechowywania tymczasowych danych, które w trakcie działania programu nadpiszesz nowszymi lub innymi wartościami.</p>
+
+</div>
+</div><hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🌳 Od pliku HTML do żywego drzewa DOM</h2>
+<p>Plik HTML to płaski tekst zapisany na dysku lub przesłany przez sieć. Zawiera znaczniki takie jak <code>&lt;article&gt;</code>, <code>&lt;h2&gt;</code> czy <code>&lt;button&gt;</code>, ale sam w sobie nie potrafi reagować na działania użytkownika ani zmieniać swojego stanu.</p>
+<p>Gdy przeglądarka pobiera ten tekst, uruchamia parser HTML. Parser czyta znaczniki od góry do dołu i zamienia każdy z nich w żywy obiekt w pamięci RAM. Wszystkie te obiekty tworzą hierarchiczną strukturę nazywaną <span class="color-green">drzewem DOM</span> (Document Object Model).</p>
+<p>Spójrz na krótki fragment HTML karty produktu:</p>
+<pre><code class="language-html">&lt;article id="karta-produktu" class="karta"&gt;
+  &lt;h2&gt;Klawiatura mechaniczna&lt;/h2&gt;
+  &lt;p class="cena"&gt;299 zł&lt;/p&gt;
+  &lt;button id="btn-kup"&gt;Dodaj do koszyka&lt;/button&gt;
+&lt;/article&gt;
+</code></pre>
+<p>W pamięci przeglądarki ten tekst zamienia się w drzewo powiązanych ze sobą obiektów:</p>
+<ul>
+<li>korzeniem całego dokumentu jest obiekt <span class="color-gold"><code>document</code></span>,</li>
+<li>pod nim leży główny węzeł <code>&lt;html&gt;</code>, a w nim <code>&lt;body&gt;</code>,</li>
+<li>wewnątrz <code>&lt;body&gt;</code> stoi węzeł <code>&lt;article&gt;</code>, który ma troje dzieci: <code>&lt;h2&gt;</code>, <code>&lt;p&gt;</code> oraz <code>&lt;button&gt;</code>.</li>
+</ul>
+<p>Każdy punkt tej struktury to <span class="color-green">węzeł</span> drzewa DOM. Znaczniki HTML stają się <span class="color-blue">węzłami elementów</span>, a napisy w ich wnętrzu stają się <span class="color-blue">węzłami tekstowymi</span>.</p>
+<p>Gdy Twój skrypt zmienia coś w <span class="color-green">drzewie DOM</span>, przeglądarka od razu pokazuje tę zmianę na ekranie. Oryginalny plik <code>.html</code> na serwerze pozostaje bez zmian: po odświeżeniu strony przeglądarka zbuduje z niego drzewo od nowa.</p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🎯 Namierzanie elementu przez <code>document.querySelector</code></h2>
+<p>Głównym punktem wejścia do drzewa DOM jest obiekt <span class="color-gold"><code>document</code></span>. Aby namierzyć w nim pojedynczy element, wywołujesz metodę <span class="color-green"><code>document.querySelector</code></span> i przekazujesz jej w nawiasach tekst z selektorem CSS: dokładnie takim samym, jakiego używasz w arkuszach stylów.</p>
+<p>Spójrz na typowy zapis pobierania elementu:</p>
+<pre><code class="language-javascript">const el = document.querySelector("#el");
+</code></pre>
+<p>Ta linia definiuje stałą <code>el</code>, w której zapisuje <b><span class="color-green">referencję</span> do elementu HTML z atrybutem <code>id</code> równym <span class="color-blue"><code>el</code></span></b>. Dzięki <code>const</code> masz pewność, że nazwa <code>el</code> zawsze wskazuje ten sam węzeł, a jego zawartość (tekst lub klasy CSS) nadal możesz swobodnie zmieniać.</p>
+<p><data-dom-tree-lab></data-dom-tree-lab></p>
+<p>Zwróć uwagę na składnię selektora przekazywanego jako tekst do <code>querySelector</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Selektor w <code>querySelector</code></th>
+<th align="left">Czego szuka w drzewie DOM</th>
+<th align="left">Przykład dopasowanego HTML</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><span class="color-blue"><code>".cena"</code></span></td>
+<td align="left">Pierwszego elementu z klasą CSS <span class="color-blue"><code>cena</code></span></td>
+<td align="left"><pre><code class="language-html">&lt;p class="cena"&gt;
+  299 zł 
+&lt;/p&gt;</code></pre></td>
+</tr>
+<tr>
+<td align="left"><code>"#btn-kup"</code></td>
+<td align="left">Elementu o unikalnym atrybucie <code>id="btn-kup"</code></td>
+<td align="left"><pre><code class="language-html">&lt;button id="btn‑kup"&gt;
+  Kup
+&lt;/button&gt;</code></pre></td>
+</tr>
+<tr>
+<td align="left"><code>"#karta-produktu .cena"</code></td>
+<td align="left">Elementu <span class="color-blue"><code>.cena</code></span> położonego wewnątrz <span class="color-gold"><code>#karta-produktu</code></span></td>
+<td align="left"><pre><code class="language-html">&lt;article id="karta‑produktu"&gt;
+  &lt;p class="cena"&gt;299 zł&lt;/p&gt;
+&lt;/article&gt;</code></pre></td>
+</tr>
+<tr>
+<td align="left"><code>"h2"</code></td>
+<td align="left">Pierwszego znacznika <code>&lt;h2&gt;</code></td>
+<td align="left"><pre><code class="language-html">&lt;h2&gt;
+  Klawiatura
+&lt;/h2&gt;</code></pre></td>
+</tr>
+<tr>
+<td align="left"><code>"button[disabled]"</code></td>
+<td align="left">Znacznik przycisku posiadający atrybut <code>disabled</code></td>
+<td align="left"><pre><code class="language-html">&lt;button disabled&gt;
+  Klik
+&lt;/button&gt;</code></pre></td>
+</tr>
+</tbody></table>
+<h3>Kolejność przeszukiwania i zawężanie zakresu</h3>
+<p>Co się stanie, jeśli na stronie znajdują się dwie karty produktów i każda z nich ma własny akapit <code>&lt;p class="cena"&gt;</code>?</p>
+<p>Wywołanie <code>document.querySelector(".cena")</code> zwróci <span class="color-green">wyłącznie pierwszy pasujący węzeł</span> w dokumencie, a pozostałe pominie. Gdy masz wiele podobnych kart, zawęź poszukiwania do konkretnego rodzica. Metodę <code>querySelector</code> posiada każdy pojedynczy pobrany wcześniej element DOM:</p>
+<pre><code class="language-javascript">const kartaPromocyjna = document.querySelector("#karta-promocja");
+// Szuka klasy .cena wyłącznie wewnątrz węzła kartaPromocyjna:
+const cenaWPromocji = kartaPromocyjna.querySelector(".cena");
+</code></pre>
+<hr>
+<data-gate>
+  <data-sortable-list title="Ułóż etapy od pobrania HTML do aktualizacji elementu w DOM">
+    <item data-correct="4">Skrypt modyfikuje właściwość obiektu w pamięci, a przeglądarka natychmiast odrysowuje widok</item>
+    <item data-correct="1">Przeglądarka pobiera tekstowy plik HTML z serwera</item>
+    <item data-correct="3">Skrypt wywołuje document.querySelector("#status") i otrzymuje referencję do węzła (albo null)</item>
+    <item data-correct="2">Parser HTML buduje żywe drzewo obiektów DOM w pamięci RAM</item>
+  </data-sortable-list>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🩺 Diagnozowanie <code>null</code> i <code>TypeError</code></h2>
+<p>Co się stanie, gdy selektor przekazany do <code>document.querySelector</code> nie pasuje do żadnego elementu w drzewie DOM? Metoda nie zgłasza wtedy błędu. Zamiast tego zwraca specjalną wartość <span class="color-red">null</span>, która oznacza „nie znaleziono żadnego obiektu”.</p>
+<h3>🔮 Przewidywanie: brak znaku <code>#</code> przed identyfikatorem</h3>
+<p>Przeanalizuj poniższy kod HTML i JavaScript:</p>
+<pre><code class="language-html">&lt;p id="status-zamowienia"&gt;Oczekuje na płatność&lt;/p&gt;
+</code></pre>
+<pre><code class="language-javascript">const statusEl = document.querySelector("status-zamowienia");
+statusEl.textContent = "Opłacone";
+</code></pre>
+<p>W pierwszej linii brakuje znaku <code>#</code> przed nazwą identyfikatora. Przeglądarka szuka więc nieistniejącego znacznika <code>&lt;status-zamowienia&gt;</code> i zapisuje w zmiennej <code>statusEl</code> wartość <span class="color-red">null</span>. Awaria następuje dopiero w drugiej linii, gdy próbujesz ustawić <code>textContent</code> na <code>null</code>:</p>
+<pre><code class="language-text" style="color: var(--task-bold-italic-color);">Uncaught TypeError: Cannot set properties of null (setting 'textContent')
+</code></pre>
+
+<p>Błąd nie leży w samym <code>textContent</code>, tylko linijkę wyżej, w błędnym selektorze lub braku elementu w drzewie. Gdy zobaczysz <span class="color-red">TypeError</span> związany z <code>null</code>, sprawdź trzy przyczyny:</p>
+<ol>
+<li><span class="color-red">Brak prefiksu <code>#</code> lub <code>.</code></span>: dla <code>id</code> wymagany jest <code>#</code>, a dla <code>class</code> wymagana jest kropka <code>.</code>.</li>
+<li><span class="color-red">Literówka w nazwie</span>: selektory rozróżniają wielkość liter i myślniki (<code>#statusZamowienia</code> to nie <code>#status-zamowienia</code>).</li>
+<li><span class="color-red">Zbyt wczesne uruchomienie skryptu</span>: znacznik <code>&lt;script&gt;</code> w <code>&lt;head&gt;</code> bez atrybutu <code>defer</code> wykonuje się, zanim przeglądarka zbuduje elementy w <code>&lt;body&gt;</code>.</li>
+</ol>
+<div class="markdown-alert markdown-alert--warning">
+<p class="markdown-alert-title">
+<span class="alert-icon">🚧</span> Uwaga
+</p>
+<div class="markdown-alert-content">
+<p>Aby skrypt nie uruchomił się przed zbudowaniem drzewa DOM, podepnij go na jeden z trzech sposobów:</p>
+<ul>
+<li>w <code>&lt;head&gt;</code> z atrybutem <code>defer</code>: <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code>,</li>
+<li>jako moduł ES w <code>&lt;head&gt;</code>: <code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code> (ma wbudowane <code>defer</code>),</li>
+<li>na samym końcu <code>&lt;body&gt;</code>, tuż przed <code>&lt;/body&gt;</code>: <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> (lub skrypt liniowy <code>&lt;script&gt;...&lt;/script&gt;</code>).</li>
+</ul>
+
+</div>
+</div><hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>✍️ Bezpieczna zmiana treści: <code>textContent</code> kontra <code>innerHTML</code> i atak XSS</h2>
+<p>Po namierzeniu węzła możesz zmienić jego zawartość tekstową przez <span class="color-green">textContent</span> albo <span class="color-blue">innerHTML</span>. Właściwość <span class="color-green">textContent</span> traktuje napis wyłącznie jako surowy tekst, natomiast <span class="color-blue">innerHTML</span> uruchamia parser HTML przeglądarki i buduje ze znaczników nowe węzły DOM.</p>
+<p>Jeśli wyświetlasz dane wpisane przez użytkownika przez <code>innerHTML</code>, złośliwy wpis ze znacznikiem i zdarzeniem wykona obcy kod JavaScript w przeglądarce ofiary. Taki atak nazywa się <span class="color-red">XSS</span> (Cross‑Site Scripting).</p>
+<p>Sprawdź poniżej, jak silnik przeglądarki przetwarza ten sam tekst w trybie <code>textContent</code> oraz <code>innerHTML</code>:</p>
+<p><data-xss-demo></data-xss-demo></p>
+<details>
+  <summary>Informacja o obrazach użytych w powyższym widgecie</summary>
+  <p>Wszystkie ilustracje wyświetlane w powyższym widgecie (<a href="/Resources/cc0-assets/xss-demo/actor-attacker.webp" target="_blank" rel="noopener">actor-attacker.webp</a>, <a href="/Resources/cc0-assets/xss-demo/actor-user.webp" target="_blank" rel="noopener">actor-user.webp</a>, <a href="/Resources/cc0-assets/xss-demo/actor-mule.webp" target="_blank" rel="noopener">actor-mule.webp</a>, <a href="/Resources/cc0-assets/xss-demo/product-drill.webp" target="_blank" rel="noopener">product-drill.webp</a>, <a href="/Resources/cc0-assets/xss-demo/product-grinder.webp" target="_blank" rel="noopener">product-grinder.webp</a>) zostały <b>wygenerowane przez sztuczną inteligencję (AI) wyłącznie na potrzeby przykładu edukacyjnego</b>. Przedstawione osoby oraz produkty są fikcyjne i nie odwzorowują rzeczywistych osób ani marek.</p>
+</details>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 1: Naprawa karty produktu w sklepie</h2>
+<p>W katalogu sklepu ze sprzętem stoją obok siebie dwie karty produktów. Skrypt miał zaktualizować cenę i status wyłącznie w <span class="color-green">drugiej karcie (promocyjnej)</span>, ale zawiera błędy w selektorach: rzuca <code>TypeError</code> albo podmienia cenę w złym produkcie.</p>
+<p>Napraw skrypt tak, aby karta promocyjna wyświetliła nową cenę i status dostępności, a sąsiednia karta pozostała nietknięta.</p>
+<data-gate>
+  <data-code-runner language="javascript" sandbox="dom" title="Naprawa karty produktu" data-code="Ly8gTmFwcmF3IHNlbGVrdG9yeSB0YWssIGFieSB6bWllbmnEhyB3ecWCxIVjem5pZSBrYXJ0xJkgcHJvbW9jeWpuxIUgKCNrYXJ0YS1wcm9tb2NqYSk6CmNvbnN0IGthcnRhUHJvbW9jamkgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIja2FydGEtcHJvbW9jamEiKTsKY29uc3QgY2VuYVByb21vY3lqbmEgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIuY2VuYSIpOwpjb25zdCBzdGF0dXNQcm9tb2NqaSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoInN0YXR1cy1wcm9tb2NqaSIpOwoKY2VuYVByb21vY3lqbmEudGV4dENvbnRlbnQgPSAiMTk5IHrFgiI7CnN0YXR1c1Byb21vY2ppLmlubmVySFRNTCA9ICJQcm9tb2NqYSBha3R5d25hIjs=" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJwcm9tby1wcmljZS11cGRhdGVkIiwKICAgICAgICAgICJ0ZXh0IjogIkthcnRhIHByb21vY3lqbmEgKCNrYXJ0YS1wcm9tb2NqYSAuY2VuYSkgd3nFm3dpZXRsYSBub3fEhSBjZW7EmSBcIjE5OSB6xYJcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIja2FydGEtcHJvbW9jamEgLmNlbmEiLCAibW9kZSI6ICJ0ZXh0RXF1YWxzIiwgImV4cGVjdGVkIjogIjE5OSB6xYIiIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJwcm9tby1zdGF0dXMtdXBkYXRlZCIsCiAgICAgICAgICAidGV4dCI6ICJTdGF0dXMgcHJvbW9jamkgKCNzdGF0dXMtcHJvbW9jamkpIHpvc3RhxYIgemFrdHVhbGl6b3dhbnkgbmEgXCJQcm9tb2NqYSBha3R5d25hXCIiLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogW10sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI3N0YXR1cy1wcm9tb2NqaSIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiUHJvbW9jamEgYWt0eXduYSIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInN0YW5kYXJkLWNhcmQtdW50b3VjaGVkIiwKICAgICAgICAgICJ0ZXh0IjogIldhcnVuZWsgYnJ6ZWdvd3k6IGNlbmEgdyBzxIVzaWVkbmllaiBrYXJjaWUgKCNrYXJ0YS1zdGFuZGFyZCAuY2VuYSkgcG96b3N0YcWCYSBuaWVuYXJ1c3pvbmEgKFwiMSAxOTkgesWCXCIpIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNrYXJ0YS1zdGFuZGFyZCAuY2VuYSIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiMSAxOTkgesWCIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAicHJvbW8tdGl0bGUtcHJlc2VydmVkIiwKICAgICAgICAgICJ0ZXh0IjogIldhcnVuZWsgYnJ6ZWdvd3k6IHR5dHXFgiBwcm9kdWt0dSB3IGthcmNpZSBwcm9tb2N5am5laiBuaWUgem9zdGHFgiBuYWRwaXNhbnkiLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogW10sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2thcnRhLXByb21vY2phIC5rYXJ0YS10eXR1bCIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiS2xhd2lhdHVyYSBtZWNoYW5pY3puYSBUS0wiIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJuby1pbm5lcmh0bWwtd3MxIiwKICAgICAgICAgICJ0ZXh0IjogIlJvendpxIV6YW5pZSBuaWUgdcW8eXdhIG5pZWJlenBpZWN6bmVqIHfFgmHFm2Npd2/Fm2NpIGlubmVySFRNTCIsCiAgICAgICAgICAidHlwZSI6ICJub3QtY29udGFpbnMiLAogICAgICAgICAgInBhdHRlcm4iOiAiaW5uZXJIVE1MIgogICAgICAgIH0KICAgICAgXQ==" data-html="PHN0eWxlPgogIC5rYXRhbG9nIHsKICAgIGRpc3BsYXk6IGdyaWQ7CiAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdChhdXRvLWZpdCwgbWlubWF4KDIyMHB4LCAxZnIpKTsKICAgIGdhcDogMTZweDsKICAgIGZvbnQtZmFtaWx5OiBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWY7CiAgfQoKICAua2FydGEgewogICAgcGFkZGluZzogMThweDsKICAgIGJvcmRlci1yYWRpdXM6IDEycHg7CiAgICBib3JkZXI6IDFweCBzb2xpZCAjY2JkNWUxOwogICAgYmFja2dyb3VuZDogI2ZmZmZmZjsKICAgIGNvbG9yOiAjMGYxNzJhOwogICAgZGlzcGxheTogZmxleDsKICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47CiAgICBnYXA6IDhweDsKICB9CgogIC5rYXJ0YS1rYXRlZ29yaWEgewogICAgYWxpZ24tc2VsZjogZmxleC1zdGFydDsKICAgIHBhZGRpbmc6IDNweCA4cHg7CiAgICBib3JkZXItcmFkaXVzOiA2cHg7CiAgICBiYWNrZ3JvdW5kOiAjZjFmNWY5OwogICAgY29sb3I6ICM0NzU1Njk7CiAgICBmb250LXNpemU6IDAuNzRyZW07CiAgICBmb250LXdlaWdodDogNzAwOwogICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsKICAgIGxldHRlci1zcGFjaW5nOiAwLjA0ZW07CiAgfQoKICAua2FydGEtdHl0dWwgewogICAgbWFyZ2luOiAwOwogICAgZm9udC1zaXplOiAxLjA1cmVtOwogICAgbGluZS1oZWlnaHQ6IDEuMzU7CiAgfQoKICAuY2VuYSB7CiAgICBtYXJnaW46IDRweCAwIDA7CiAgICBmb250LXNpemU6IDEuNHJlbTsKICAgIGZvbnQtd2VpZ2h0OiA4MDA7CiAgICBjb2xvcjogIzBmNzY2ZTsKICB9CgogIC5zdGF0dXMgewogICAgbWFyZ2luOiAwOwogICAgZm9udC1zaXplOiAwLjg2cmVtOwogICAgZm9udC13ZWlnaHQ6IDYwMDsKICAgIGNvbG9yOiAjNDc1NTY5OwogIH0KPC9zdHlsZT4KCjxkaXYgY2xhc3M9ImthdGFsb2ciPgogIDxhcnRpY2xlIGlkPSJrYXJ0YS1zdGFuZGFyZCIgY2xhc3M9ImthcnRhIj4KICAgIDxzcGFuIGNsYXNzPSJrYXJ0YS1rYXRlZ29yaWEiPk1vbml0b3J5PC9zcGFuPgogICAgPGgzIGNsYXNzPSJrYXJ0YS10eXR1bCI+TW9uaXRvciAyNyIgSVBTIDE0NEh6PC9oMz4KICAgIDxwIGNsYXNzPSJjZW5hIj4xIDE5OSB6xYI8L3A+CiAgICA8cCBjbGFzcz0ic3RhdHVzIj5DZW5hIHJlZ3VsYXJuYTwvcD4KICA8L2FydGljbGU+CgogIDxhcnRpY2xlIGlkPSJrYXJ0YS1wcm9tb2NqYSIgY2xhc3M9ImthcnRhIj4KICAgIDxzcGFuIGNsYXNzPSJrYXJ0YS1rYXRlZ29yaWEiPlBlcnlmZXJpYTwvc3Bhbj4KICAgIDxoMyBjbGFzcz0ia2FydGEtdHl0dWwiPktsYXdpYXR1cmEgbWVjaGFuaWN6bmEgVEtMPC9oMz4KICAgIDxwIGNsYXNzPSJjZW5hIj4yOTkgesWCPC9wPgogICAgPHAgaWQ9InN0YXR1cy1wcm9tb2NqaSIgY2xhc3M9InN0YXR1cyI+T2N6ZWt1amUgbmEgcHJ6ZWNlbsSZPC9wPgogIDwvYXJ0aWNsZT4KPC9kaXY+"></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🎨 Sterowanie wyglądem: <code>classList</code>, <code>className</code> i <code>disabled</code></h2>
+<p>Gdy w HTML wpisujesz <code>&lt;section class="panel-uslugi offline"&gt;</code>, przeglądarka rozdziela tekst po spacjach i tworzy z niego listę klas elementu. Wygląd poszczególnych stanów trzymasz w CSS, a w JavaScript tylko przełączasz odpowiednie klasy.</p>
+<hr>
+<h3>Metody <code>classList</code></h3>
+<p>Obiekt <span class="color-green"><code>classList</code></span> pozwala modyfikować pojedyncze klasy bez ruszania pozostałych:</p>
+<ul>
+<li><pre style="width: fit-content;display: inline-flex;margin: 0;"><code class="language-js">element.classList.add("online")</code></pre> dodaje klasę, jeśli jeszcze jej nie ma,</li>
+<li><pre style="width: fit-content;display: inline-flex;margin: 0;"><code class="language-js">element.classList.remove("offline")</code></pre> usuwa wskazaną klasę,</li>
+<li><pre style="width: fit-content;display: inline-flex;margin: 0;"><code class="language-js">element.classList.toggle("aktywne")</code></pre> dodaje klasę, gdy jej brakuje, albo usuwa ją, gdy już jest,</li>
+<li><pre style="width: fit-content;display: inline-flex;margin: 0;"><code class="language-js">element.classList.contains("aktywne")</code></pre> zwraca <code>true</code> lub <code>false</code>, sprawdzając obecność klasy.</li>
+</ul>
+<hr>
+<h3>Właściwości <code>className</code> i <code>disabled</code></h3>
+<p>Właściwość <span class="color-blue"><code>className</code></span> zawiera cały tekst atrybutu <code>class</code> jako jeden napis (np. <code>"panel-uslugi offline"</code>).<br>Przypisanie <code>element.className = "online"</code> <span class="color-red">nadpisuje całą listę klas</span> i kasuje dotychczasowe <code>panel-uslugi</code> oraz <code>offline</code>, więc używaj jej tylko wtedy, gdy chcesz podmienić wszystko naraz.</p>
+<p>Atrybuty logiczne HTML (takie jak <code>disabled</code> w <code>&lt;button disabled&gt;</code> czy <code>open</code> w <code>&lt;details open&gt;</code>) działają w DOM jako właściwości typu <code>true</code> / <code>false</code>. Ustawienie <span class="color-blue"><code>przycisk.disabled = false</code></span> od razu odblokowuje przycisk, a <span class="color-blue"><code>sekcja.open = true</code></span> rozwija panel <code>&lt;details&gt;</code>.</p>
+<hr>
+<data-gate>
+<data-connection-matcher title="Połącz operację DOM z jej rzeczywistym skutkiem">
+  <item left="`karta.querySelector('.cena')`" right="Szuka pierwszego węzła z klasą cena wyłącznie wewnątrz elementu karta"></item>
+  <item left="`document.querySelector('brak-hasha')`" right="Zwraca null, jeśli nie istnieje znacznik o takiej nazwie"></item>
+  <item left="`el.textContent = '<b>Test</b>'`" right="Wypisuje dosłowny tekst ze znacznikami, bez parsowania HTML"></item>
+  <item left="`el.classList.toggle('aktywne')`" right="Dodaje klasę aktywne, jeśli jej nie ma, lub usuwa ją, jeśli istnieje"></item>
+  <item left="`przycisk.disabled = false`" right="Odblokowuje przycisk, usuwając stan nieaktywności w DOM"></item>
+</data-connection-matcher>
+</data-gate>
+
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 2: Podsumowanie koszyka z rabatem i sekcją details</h2>
+<p>Masz gotowy komponent podsumowania koszyka przed przejściem do płatności. Widok w HTML nadal pokazuje starą cenę (<code>240 zł</code>), płatną dostawę, zwinięte szczegóły wysyłki i zablokowany przycisk.</p>
+<p>Uzupełnij skrypt tak, aby zaktualizował widok koszyka po naliczeniu rabatu:</p>
+<ul>
+<li>wpisz <code>"200 zł"</code> w <code>#koszyk-suma</code>,</li>
+<li>na <code>#koszyk-status</code> usuń klasę <code>platna</code>, dodaj klasę <code>darmowa</code> i zmień tekst na <code>"Darmowa dostawa"</code>,</li>
+<li>rozwiń panel <code>&lt;details id="szczegoly-dostawy"&gt;</code> przez właściwość <code>open</code> i zaktualizuj w nim <code>.koszyk-etykieta</code> na <code>"Kurier: 0 zł"</code>,</li>
+<li>odblokuj przycisk <code>#btn-platnosc</code>.</li>
+</ul>
+<data-gate>
+  <data-code-runner language="javascript" sandbox="dom" title="Podsumowanie koszyka z rabatem" data-code="Ly8gMS4gUG9iaWVyeiByZWZlcmVuY2plIGRvICNrb3N6eWstc3VtYSwgI2tvc3p5ay1zdGF0dXMsICNzemN6ZWdvbHktZG9zdGF3eSBvcmF6ICNidG4tcGxhdG5vc2MuCi8vIDIuIFpha3R1YWxpenVqIGt3b3TEmSB3ICNrb3N6eWstc3VtYSBuYSAiMjAwIHrFgiIuCi8vIDMuIFptaWXFhCBrbGFzeSBuYSAja29zenlrLXN0YXR1cyAodXN1xYQgInBsYXRuYSIsIGRvZGFqICJkYXJtb3dhIikgaSB1c3RhdyB0ZWtzdCBuYSAiRGFybW93YSBkb3N0YXdhIi4KLy8gNC4gT3R3w7NyeiAjc3pjemVnb2x5LWRvc3Rhd3ksIHpha3R1YWxpenVqIHcgbmltIC5rb3N6eWstZXR5a2lldGEgbmEgIkt1cmllcjogMCB6xYIiIGkgb2RibG9rdWogI2J0bi1wbGF0bm9zYy4=" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJjYXJ0LXRvdGFsLXVwZGF0ZWQiLAogICAgICAgICAgInRleHQiOiAiS3dvdGEgdyAja29zenlrLXN1bWEgd3lub3NpIFwiMjAwIHrFglwiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNrb3N6eWstc3VtYSIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiMjAwIHrFgiIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInN0YXR1cy1yZW1vdmVkLXBhaWQiLAogICAgICAgICAgInRleHQiOiAiWm5hY3puaWsgI2tvc3p5ay1zdGF0dXMgbmllIG1hIGp1xbwga2xhc3kgXCJwbGF0bmFcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIja29zenlrLXN0YXR1cyIsICJtb2RlIjogImNsYXNzTm90Q29udGFpbnMiLCAiZXhwZWN0ZWQiOiAicGxhdG5hIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAic3RhdHVzLWFkZGVkLWZyZWUiLAogICAgICAgICAgInRleHQiOiAiWm5hY3puaWsgI2tvc3p5ay1zdGF0dXMgbWEga2xhc8SZIFwiZGFybW93YVwiIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFtdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiNrb3N6eWstc3RhdHVzIiwgIm1vZGUiOiAiY2xhc3NDb250YWlucyIsICJleHBlY3RlZCI6ICJkYXJtb3dhIiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAic3RhdHVzLXRleHQtZnJlZSIsCiAgICAgICAgICAidGV4dCI6ICJabmFjem5payAja29zenlrLXN0YXR1cyB3ecWbd2lldGxhIFwiRGFybW93YSBkb3N0YXdhXCIiLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogW10sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2tvc3p5ay1zdGF0dXMiLCAibW9kZSI6ICJ0ZXh0RXF1YWxzIiwgImV4cGVjdGVkIjogIkRhcm1vd2EgZG9zdGF3YSIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInNoaXBwaW5nLWRldGFpbHMtb3BlbiIsCiAgICAgICAgICAidGV4dCI6ICJQYW5lbCAjc3pjemVnb2x5LWRvc3Rhd3kgamVzdCBvdHdhcnR5IChvcGVuID09PSB0cnVlKSIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjc3pjemVnb2x5LWRvc3Rhd3kiLCAibW9kZSI6ICJwcm9wRXF1YWxzIiwgInByb3AiOiAib3BlbiIsICJleHBlY3RlZCI6IHRydWUgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInNoaXBwaW5nLWxhYmVsLXVwZGF0ZWQiLAogICAgICAgICAgInRleHQiOiAiRXR5a2lldGEgI3N6Y3plZ29seS1kb3N0YXd5IC5rb3N6eWstZXR5a2lldGEgd3nFm3dpZXRsYSBcIkt1cmllcjogMCB6xYJcIiIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjc3pjemVnb2x5LWRvc3Rhd3kgLmtvc3p5ay1ldHlraWV0YSIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiS3VyaWVyOiAwIHrFgiIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInBheS1idXR0b24tZW5hYmxlZCIsCiAgICAgICAgICAidGV4dCI6ICJQcnp5Y2lzayAjYnRuLXBsYXRub3NjIGplc3Qgb2RibG9rb3dhbnkgKGRpc2FibGVkID09PSBmYWxzZSkiLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogW10sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI2J0bi1wbGF0bm9zYyIsICJtb2RlIjogInByb3BFcXVhbHMiLCAicHJvcCI6ICJkaXNhYmxlZCIsICJleHBlY3RlZCI6IGZhbHNlIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJuby1pbm5lcmh0bWwtd3MyIiwKICAgICAgICAgICJ0ZXh0IjogIkJlenBpZWN6ZcWEc3R3bzogcm96d2nEhXphbmllIG5pZSB1xbx5d2EgaW5uZXJIVE1MIiwKICAgICAgICAgICJ0eXBlIjogIm5vdC1jb250YWlucyIsCiAgICAgICAgICAicGF0dGVybiI6ICJpbm5lckhUTUwiCiAgICAgICAgfQogICAgICBd" data-html="PHN0eWxlPgogIC5rb3N6eWsta2FydGEgewogICAgbWF4LXdpZHRoOiA0MjBweDsKICAgIHBhZGRpbmc6IDE4cHg7CiAgICBib3JkZXItcmFkaXVzOiAxMnB4OwogICAgYm9yZGVyOiAxcHggc29saWQgI2NiZDVlMTsKICAgIGJhY2tncm91bmQ6ICNmZmZmZmY7CiAgICBjb2xvcjogIzBmMTcyYTsKICAgIGZvbnQtZmFtaWx5OiBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWY7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsKICAgIGdhcDogMTJweDsKICB9CgogIC5rb3N6eWstbmFnbG93ZWsgewogICAgZGlzcGxheTogZmxleDsKICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsKICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7CiAgICBnYXA6IDEwcHg7CiAgfQoKICAua29zenlrLXR5dHVsIHsKICAgIG1hcmdpbjogMDsKICAgIGZvbnQtc2l6ZTogMS4wNXJlbTsKICB9CgogIC5rb3N6eWstc3RhdHVzIHsKICAgIHBhZGRpbmc6IDNweCA5cHg7CiAgICBib3JkZXItcmFkaXVzOiA5OTlweDsKICAgIGZvbnQtc2l6ZTogMC43OHJlbTsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgfQoKICAua29zenlrLXN0YXR1cy5wbGF0bmEgewogICAgYmFja2dyb3VuZDogI2ZlZTJlMjsKICAgIGNvbG9yOiAjOTkxYjFiOwogIH0KCiAgLmtvc3p5ay1zdGF0dXMuZGFybW93YSB7CiAgICBiYWNrZ3JvdW5kOiAjZGNmY2U3OwogICAgY29sb3I6ICMxNjY1MzQ7CiAgfQoKICAua29zenlrLXdpZXJzeiB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOwogICAgYWxpZ24taXRlbXM6IGJhc2VsaW5lOwogICAgcGFkZGluZzogMTBweCAxMnB4OwogICAgYm9yZGVyLXJhZGl1czogOHB4OwogICAgYmFja2dyb3VuZDogI2Y4ZmFmYzsKICAgIGZvbnQtc2l6ZTogMC45MnJlbTsKICB9CgogIC5rb3N6eWstc3VtYSB7CiAgICBmb250LXNpemU6IDEuM3JlbTsKICAgIGZvbnQtd2VpZ2h0OiA4MDA7CiAgICBjb2xvcjogIzBmNzY2ZTsKICB9CgogIC5rb3N6eWstc3pjemVnb2x5IHsKICAgIGJvcmRlcjogMXB4IHNvbGlkICNlMmU4ZjA7CiAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICBwYWRkaW5nOiA5cHggMTJweDsKICAgIGJhY2tncm91bmQ6ICNmOGZhZmM7CiAgfQoKICAua29zenlrLXN6Y3plZ29seSBzdW1tYXJ5IHsKICAgIGN1cnNvcjogcG9pbnRlcjsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBmb250LXNpemU6IDAuODhyZW07CiAgICBkaXNwbGF5OiBmbGV4OwogICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOwogICAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICAgIGdhcDogOHB4OwogICAgbGlzdC1zdHlsZTogbm9uZTsKICB9CgogIC5rb3N6eWstc3pjemVnb2x5IHN1bW1hcnk6Oi13ZWJraXQtZGV0YWlscy1tYXJrZXIgewogICAgZGlzcGxheTogbm9uZTsKICB9CgogIC5rb3N6eWstZXR5a2lldGEgewogICAgcGFkZGluZzogMnB4IDdweDsKICAgIGJvcmRlci1yYWRpdXM6IDZweDsKICAgIGJhY2tncm91bmQ6ICNlMmU4ZjA7CiAgICBjb2xvcjogIzMzNDE1NTsKICAgIGZvbnQtc2l6ZTogMC43NnJlbTsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgfQoKICAua29zenlrLW9waXMgewogICAgbWFyZ2luOiA4cHggMCAwOwogICAgZm9udC1zaXplOiAwLjg1cmVtOwogICAgbGluZS1oZWlnaHQ6IDEuNDU7CiAgICBjb2xvcjogIzQ3NTU2OTsKICB9CgogIC5rb3N6eWstYnRuIHsKICAgIHBhZGRpbmc6IDEwcHggMTRweDsKICAgIGJvcmRlcjogbm9uZTsKICAgIGJvcmRlci1yYWRpdXM6IDhweDsKICAgIGJhY2tncm91bmQ6ICMxNmEzNGE7CiAgICBjb2xvcjogI2ZmZmZmZjsKICAgIGZvbnQtc2l6ZTogMC45NHJlbTsKICAgIGZvbnQtd2VpZ2h0OiA3MDA7CiAgICBjdXJzb3I6IHBvaW50ZXI7CiAgfQoKICAua29zenlrLWJ0bjpkaXNhYmxlZCB7CiAgICBiYWNrZ3JvdW5kOiAjOTRhM2I4OwogICAgY3Vyc29yOiBub3QtYWxsb3dlZDsKICB9Cjwvc3R5bGU+Cgo8c2VjdGlvbiBpZD0ia29zenlrIiBjbGFzcz0ia29zenlrLWthcnRhIj4KICA8ZGl2IGNsYXNzPSJrb3N6eWstbmFnbG93ZWsiPgogICAgPGgzIGNsYXNzPSJrb3N6eWstdHl0dWwiPlBvZHN1bW93YW5pZSBrb3N6eWthPC9oMz4KICAgIDxzcGFuIGlkPSJrb3N6eWstc3RhdHVzIiBjbGFzcz0ia29zenlrLXN0YXR1cyBwbGF0bmEiPkRvc3Rhd2E6IDE1IHrFgjwvc3Bhbj4KICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0ia29zenlrLXdpZXJzeiI+CiAgICA8c3Bhbj5EbyB6YXDFgmF0eSBwbyByYWJhY2llOjwvc3Bhbj4KICAgIDxzcGFuIGlkPSJrb3N6eWstc3VtYSIgY2xhc3M9Imtvc3p5ay1zdW1hIj4yNDAgesWCPC9zcGFuPgogIDwvZGl2PgoKICA8ZGV0YWlscyBpZD0ic3pjemVnb2x5LWRvc3Rhd3kiIGNsYXNzPSJrb3N6eWstc3pjemVnb2x5Ij4KICAgIDxzdW1tYXJ5PgogICAgICA8c3Bhbj5TemN6ZWfDs8WCeSBkb3N0YXd5PC9zcGFuPgogICAgICA8c3BhbiBjbGFzcz0ia29zenlrLWV0eWtpZXRhIj5LdXJpZXI6IDE1IHrFgjwvc3Bhbj4KICAgIDwvc3VtbWFyeT4KICAgIDxwIGNsYXNzPSJrb3N6eWstb3BpcyI+UHJ6ZXN5xYJraSBvZCAyMDAgesWCIHd5c3nFgmFteSBiZXpwxYJhdG5pZSBrdXJpZXJlbSBsdWIgZG8gYXV0b21hdHUgcGFjemtvd2Vnby48L3A+CiAgPC9kZXRhaWxzPgoKICA8YnV0dG9uIGlkPSJidG4tcGxhdG5vc2MiIGNsYXNzPSJrb3N6eWstYnRuIiBkaXNhYmxlZD5QcnplamTFuiBkbyBwxYJhdG5vxZtjaTwvYnV0dG9uPgo8L3NlY3Rpb24+"></data-code-runner>
+</data-gate>
+
+<hr>
+<details class="deep-dive">
+<summary>
+<span class="deep-dive-title">🔬 Pod maską: Starsze metody DOM, silnik przeglądarki i notacja dużego O</span>
+<span class="deep-dive-badge">DOM I ZŁOŻONOŚĆ</span>
+</summary>
+<div class="deep-dive-content">
+
+<p>W głównej części lekcji korzystasz z jednej uniwersalnej metody <span class="color-green"><code>document.querySelector</code></span>, ale przeglądarki udostępniają też starsze, wyspecjalizowane metody DOM: <span class="color-blue"><code>document.getElementById</code></span>, <span class="color-blue"><code>document.getElementsByClassName</code></span> oraz <span class="color-blue"><code>document.getElementsByTagName</code></span>. Różnią się one tym, jak silnik przeglądarki (np. Blink w Chrome lub Gecko w Firefoksie) przeszukuje natywne drzewo obiektów C++ w pamięci.</p>
+<h3>Notacja dużego $O$ w przeszukiwaniu DOM</h3>
+<p>Aby porównać szybkość operacji niezależnie od mocy procesora, w informatyce używa się <span class="color-green">notacji dużego $O$</span>, gdzie $N$ oznacza rozmiar danych (tutaj: liczbę węzłów w drzewie DOM):</p>
+<ul>
+<li><span class="color-green">$O(1)$ (czas stały):</span> operacja wykonuje stałą liczbę kroków, niezależnie od tego, czy strona ma 50, czy 50 000 elementów. Przeglądarka utrzymuje dla atrybutów <code>id</code> wewnętrzną tablicę mieszającą (słownik), więc od razu trafia w odpowiedni wskaźnik w pamięci.</li>
+<li><span class="color-green">$O(N)$ (czas liniowy):</span> w najgorszym razie silnik musi przejrzeć wszystkie $N$ węzłów po kolei. Jeśli strona urośnie 10 razy, maksymalny czas szukania też rośnie około 10 razy.</li>
+</ul>
+<p><data-big-o-chart curves="1,logn,n,nlogn,n2" active="1,n" n="20"></data-big-o-chart></p>
+<h3>Porównanie metod wyszukiwania</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Metoda</th>
+<th align="left">Co zwraca</th>
+<th align="left">Złożoność</th>
+<th align="left">Jak skaluje się w dużym DOM i pętli</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>getElementById("btn")</code></td>
+<td align="left">1 element lub <code>null</code></td>
+<td align="left">$O(1)$</td>
+<td align="left">Najszybsza: prosty odczyt ze słownika ID, minimalny narzut nawet przy 100 000 wywołań</td>
+</tr>
+<tr>
+<td align="left"><code>querySelector("#btn")</code></td>
+<td align="left">1 element lub <code>null</code></td>
+<td align="left">$O(1)$</td>
+<td align="left">Rozpoznaje proste <code>#id</code> i korzysta z tego samego słownika, ale płaci stały narzut za sparsowanie selektora CSS</td>
+</tr>
+<tr>
+<td align="left"><code>getElementsByClassName("cena")</code></td>
+<td align="left">Dynamiczna <code>HTMLCollection</code></td>
+<td align="left">$O(1)$ utworzenie / $O(N)$ pełny skan</td>
+<td align="left">Nie parsuje CSS; kolekcja sama aktualizuje się po zmianach w DOM (silniki buforują ją w cache)</td>
+</tr>
+<tr>
+<td align="left"><code>getElementsByTagName("p")</code></td>
+<td align="left">Dynamiczna <code>HTMLCollection</code></td>
+<td align="left">$O(1)$ utworzenie / $O(N)$ pełny skan</td>
+<td align="left">Działa analogicznie po nazwie znacznika, bez narzutu parsera selektorów</td>
+</tr>
+<tr>
+<td align="left"><code>querySelector(".karta p.cena")</code></td>
+<td align="left">1 element lub <code>null</code></td>
+<td align="left">$O(N)$</td>
+<td align="left">Parsuje selektor CSS od prawej do lewej; w dużym drzewie i przy tysiącach wywołań koszt szybko rośnie</td>
+</tr>
+</tbody></table>
+<h3>Dwa detale architektury silników</h3>
+<ul>
+<li><span class="color-green">Most JS ↔ C++:</span> drzewo DOM działa w natywnym kodzie C++ przeglądarki, a silnik JavaScript (V8) odwołuje się do niego przez lekki uchwyt zapisany w <code>const el</code>. Każde wywołanie metody DOM przekracza tę granicę, więc szybciej jest pobrać element raz przed pętlą niż szukać go w każdym obrocie.</li>
+<li><span class="color-green">Dynamiczna kolekcja (<code>HTMLCollection</code>) kontra statyczny wynik:</span> wynik <code>getElementsByClassName</code> i <code>getElementsByTagName</code> sam się zmienia, gdy dodajesz lub usuwasz elementy ze strony. Jeśli modyfikujesz DOM w trakcie pętli po takiej kolekcji, łatwo o <span class="color-red">poważny błąd</span> (pętla potrafi pominąć część elementów albo kręcić się bez końca).</li>
+</ul>
+<p>Możesz zmierzyć realną różnicę na własnym sprzęcie w konsoli przeglądarki (<kbd>F12</kbd>) dla 100 000 wywołań:</p>
+<pre><code class="language-javascript">console.time("getElementById");
+for (let i = 0; i &lt; 100000; i++) document.getElementById("koszyk");
+console.timeEnd("getElementById");
+
+console.time("querySelector #id");
+for (let i = 0; i &lt; 100000; i++) document.querySelector("#koszyk");
+console.timeEnd("querySelector #id");
+
+console.time("querySelector atrybut");
+for (let i = 0; i &lt; 100000; i++) document.querySelector('[id="koszyk"]');
+console.timeEnd("querySelector atrybut");
+</code></pre>
+</div>
+</details>
+
+<hr>
+<h3><span class="header-koala"><span>🦾</span><span>🐨</span><span>🦾</span></span> Co masz wynieść z tej lekcji:</h3>
+<ul>
+<li><span class="color-green">HTML a drzewo DOM</span>: HTML to plik tekstowy, a DOM to żywa struktura obiektów w RAM; JavaScript modyfikuje wyłącznie obiekty DOM, a przeglądarka natychmiast odzwierciedla zmiany.</li>
+<li><span class="color-green">Referencje w <code>const</code> i stan w <code>let</code></span>: stałe powiązanie chroni referencję do węzła przed nadpisaniem, a <code>let</code> służy do zmiennych wartości takich jak liczniki.</li>
+<li><span class="color-green">Wynik <code>document.querySelector</code></span>: metoda zwraca pierwszy pasujący element w dokumencie (lub w zawężonym rodzicu) albo <code>null</code>, dlatego zawsze sprawdzaj prefiks <code>#</code> oraz <code>.</code>.</li>
+<li><span class="color-green">Diagnoza błędu</span>: gdy widzisz <span class="color-red">TypeError</span> z komunikatem o <code>null</code>, szukaj przyczyny w linii z <code>querySelector</code>, nie w samej właściwości <code>textContent</code> czy <code>classList</code>.</li>
+<li><span class="color-green"><code>textContent</code> i <code>classList</code></span>: stosuj <code>textContent</code> do bezpiecznej zmiany napisów (ochrona przed XSS), a <code>classList</code> (<code>add</code>, <code>remove</code>, <code>toggle</code>, <code>contains</code>) do przełączania stanów wizualnych w CSS.</li>
+</ul>
+</section>
+        </article>
+
+        <!-- Puste miejsce na nawigację po nagłówkach -->
+        <section id="course-lesson-content-nav" class="drawer-right" aria-label="Spis treści lekcji"></section>
+    </main>
+
+    <footer>
+      <p>
+        <button class="important-font scroll-to-top-btn" aria-label="Wróć na górę" title="Wróć na górę">
+          <span style="font-size: 28px;position: absolute;top: 0;left: 16px;">⬆</span>
+        </button>
+        <span class="important-font">©</span> 2026 Koala-V
+      </p>
+      <p>kamil.zbrzezniak@teb.edu.pl</p>
+    </footer>
+
+</body>
+</html>

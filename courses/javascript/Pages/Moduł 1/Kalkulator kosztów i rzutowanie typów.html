@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <script>
+      (function () {
+        try {
+          var c = document.cookie.split('; ').find(row => row.startsWith('theme='));
+          var t = c ? c.split('=')[1] : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') {
+            document.write('<style>html, body { background-color: #0b0f19; color: #e1e1e1; }</style>');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator kosztów i rzutowanie typów - Koala-V</title>
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/course-style.css" />
+    <script type="module" src="/js/course-app.js"></script>
+</head>
+<body class="browser-firefox">
+    <a class="skip-link" href="#course-lesson-content">Przejdź do treści lekcji</a>
+    <div id="course-slug" style="display:none;">javascript</div>
+    <header>
+        <p class="site-logo medievalsharp-regular">
+            <a href="/" aria-label="Koala-V — strona główna">
+                <img src="/main-logo.svg" alt="" height="80" width="80" class="lazy-image lazy-image--loaded">
+                <span class="logo-text">Koala-V</span>
+            </a>
+        </p>
+        <div class="header-actions" id="header-actions">
+           <!-- Zdublowany theme-switcher z html zostal usuniety. js zajmie sie dodaniem jednego! -->
+        </div>
+
+        <div class="course-mobile-header">
+            <div class="header-left">
+                <button class="btn btn-icon btn-drawer btn-modules" aria-label="Moduły" title="Moduły" aria-expanded="false" aria-controls="course-lesson-content-nav-inner">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon btn-drawer btn-toc" aria-label="Spis Treści" title="Spis Treści" aria-expanded="false" aria-controls="course-lesson-content-nav">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="drawer-backdrop"></div>
+
+    <main class="course-page fade-in" id="course-page-shell">
+        <aside class="course-sidebar" id="course-lesson-content-nav-inner" aria-label="Nawigacja po modułach i lekcjach">
+            <nav class="module-menu drawer-left"><ul><li class="module">Moduł 0: Fundamenty DOM, funkcje strzałkowe, zdarzenia, warunki i pętle</li><li class="lesson-item lesson" data-path="Moduł 0/Drzewo DOM i document.querySelector"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Drzewo DOM i document.querySelector</a></li><li class="lesson-item lesson" data-path="Moduł 0/Funkcje jako wartości i funkcje strzałkowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Funkcje jako wartości i funkcje strzałkowe</a></li><li class="lesson-item lesson" data-path="Moduł 0/Zdarzenia i addEventListener w drzewie DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zdarzenia i addEventListener w drzewie DOM</a></li><li class="lesson-item lesson" data-path="Moduł 0/Instrukcje warunkowe - if, else i switch"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Instrukcje warunkowe - if, else i switch</a></li><li class="lesson-item lesson" data-path="Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kolekcje elementów - querySelectorAll i pętla forEach</a></li><li class="lesson-item lesson" data-path="Moduł 0/Synteza - querySelectorAll, forEach i addEventListener"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Synteza - querySelectorAll, forEach i addEventListener</a></li><li class="module">Moduł 1: Matematyka, typy i komponenty zegarowe</li><li class="lesson-item lesson" data-path="Moduł 1/Kalkulator kosztów i rzutowanie typów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kalkulator kosztów i rzutowanie typów</a></li><li class="lesson-item lesson" data-path="Moduł 1/Zużycie materiałów i zaokrąglanie liczb"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zużycie materiałów i zaokrąglanie liczb</a></li><li class="lesson-item lesson" data-path="Moduł 1/Reszta z dzielenia i zegar cyfrowy HH-MM-SS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Reszta%20z%20dzielenia%20i%20zegar%20cyfrowy%20HH-MM-SS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Reszta z dzielenia i zegar cyfrowy HH-MM-SS</a></li><li class="lesson-item lesson" data-path="Moduł 1/Kąty, radiany i zegar tarczowy ze wskazówkami"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/K%C4%85ty%2C%20radiany%20i%20zegar%20tarczowy%20ze%20wskaz%C3%B3wkami.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kąty, radiany i zegar tarczowy ze wskazówkami</a></li><li class="module">Moduł 2: Logika warunkowa, checkboxy i przyciski opcji</li><li class="lesson-item lesson" data-path="Moduł 2/Grupy opcji radio i cenniki wariantowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Grupy opcji radio i cenniki wariantowe</a></li><li class="lesson-item lesson" data-path="Moduł 2/Wielokrotny wybór i akumulatory sumujące"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Wielokrotny wybór i akumulatory sumujące</a></li><li class="module">Moduł 3: Dynamiczne style i walidacja danych</li><li class="lesson-item lesson" data-path="Moduł 3/Analiza tekstu i dynamiczne style CSS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Analiza tekstu i dynamiczne style CSS</a></li><li class="lesson-item lesson" data-path="Moduł 3/Paski postępu i zdarzenia formularzy"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Paski postępu i zdarzenia formularzy</a></li><li class="lesson-item lesson" data-path="Moduł 3/Dynamiczne filtry graficzne CSS i suwaki"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne filtry graficzne CSS i suwaki</a></li><li class="module">Moduł 4: Tablice i komponenty multimedialne</li><li class="lesson-item lesson" data-path="Moduł 4/Karuzela zdjęć i cykliczne indeksowanie"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Karuzela zdjęć i cykliczne indeksowanie</a></li><li class="module">Moduł 5: Interaktywne drzewo DOM i stan aplikacji</li><li class="lesson-item lesson" data-path="Moduł 5/Dynamiczne listy i manipulacja drzewem DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne listy i manipulacja drzewem DOM</a></li><li class="lesson-item lesson" data-path="Moduł 5/Pamięć podręczna localStorage i trwałość danych"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Pamięć podręczna localStorage i trwałość danych</a></li><li class="module">Moduł 6: Maszyny stanów i gry turowe</li><li class="lesson-item lesson" data-path="Moduł 6/Plansza do gry i maszyna stanów tury"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Plansza do gry i maszyna stanów tury</a></li><li class="module">Moduł 7: Zaawansowane interakcje i przeciąganie elementów</li><li class="lesson-item lesson" data-path="Moduł 7/Techniki Drag and Drop i przeciąganie elementów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Techniki Drag and Drop i przeciąganie elementów</a></li></ul></nav>
+        </aside>
+        
+        <article id="course-lesson-content">
+            <h1>Kalkulator kosztów i rzutowanie typów</h1>
+<p>W poprzednim module zmieniałeś klasy i teksty elementów DOM oraz reagowałeś na zdarzenia <code>"click"</code> i <code>"input"</code>. Teraz przechodzimy do obliczeń na danych wpisanych przez użytkownika w polach formularza — i tutaj natychmiast zderzysz się z cechą drzewa DOM, która odpowiada za tysiące błędów w aplikacjach produkcyjnych.</p>
+<p>Wpisujesz w polu formularza liczbę <code>40</code>, w drugim polu <code>10</code>, dodajesz je w JavaScripcie operatorem <code>+</code>, a na ekranie zamiast <code>50</code> pojawia się <code>4010</code>. Jeszcze dziwniejsza sytuacja dzieje się chwilę później: mnożysz w kodzie <code>0.1 * 3</code> albo <code>19.99 * 100</code>, a silnik wyświetla klientowi kwotę <code>0.30000000000000004 zł</code>.</p>
+<p>Aby budować aplikacje, które liczą bezbłędnie, musisz zrozumieć, w jakiej postaci DOM przechowuje dane z formularzy, jak działają trzy różne mechanizmy rzutowania typów i jak inżynierowie zabezpieczają obliczenia przed błędami walidacji.</p>
+<hr>
+<section class="lesson-section" data-lesson-section="true"><h2>🕳️ Dlaczego właściwość .value z formularza to zawsze tekst (string)?</h2>
+<p>Gdy pobierasz element <code>&lt;input&gt;</code> przez <code>document.querySelector</code> i odczytujesz jego właściwość <span class="color-green">.value</span>, przeglądarka <span class="color-green">zawsze zwraca ciąg znaków (<span class="color-blue">string</span>)</span>. Nie ma znaczenia, czy w kodzie HTML napisałeś <code>&lt;input type="text"&gt;</code>, <code>&lt;input type="number"&gt;</code> czy <code>&lt;input type="range"&gt;</code>.</p>
+<pre><code class="language-html">&lt;input id="pole-litry" type="number" value="40"&gt;
+</code></pre>
+<pre><code class="language-javascript">const poleLitry = document.querySelector("#pole-litry");
+console.log(poleLitry.value);        // "40"
+console.log(typeof poleLitry.value); // "string"
+</code></pre>
+<p>Dlaczego przeglądarka nie zwraca od razu liczby dla <code>type="number"</code>? Ponieważ pole tekstowe w DOM reprezentuje surowy bufor znaków wpisywanych z klawiatury: użytkownik może zostawić pole puste (<code>""</code>), wpisać sam znak minusa (<code>"-"</code>) albo ułamek w trakcie edycji (<code>"12."</code>).</p>
+<p>Problem wybucha w chwili, gdy użyjesz na tych wartościach operatora <code>+</code>. W JavaScripcie operator <code>+</code> pełni dwie zupełnie różne funkcje:</p>
+<ul>
+<li>gdy <span class="color-green">oba</span> operandy są liczbami, wykonuje <span class="color-green">dodawanie arytmetyczne</span> (<code>40 + 10</code> daje <code>50</code>),</li>
+<li>gdy <span class="color-green">choć jeden</span> operand jest tekstem (<code>string</code>), wykonuje <span class="color-green">konkatenację</span>, czyli skleja napisy (<code>"40" + "10"</code> daje <code>"4010"</code>).</li>
+</ul>
+<p>Pozostałe operatory arytmetyczne (<code>-</code>, <code>*</code>, <code>/</code>) nie służą do sklejania tekstu, więc silnik JavaScript po cichu wymusza w nich konwersję napisów na liczby (<span class="color-green">niejawna koercja typów</span>):</p>
+<pre><code class="language-javascript">console.log("100" - "20");        // 80  (odejmowanie wymusiło zamianę na liczby)
+console.log("100" - "20" + "10"); // "8010" (80 + "10" trafiło na string i skleiło tekst!)
+</code></pre>
+<p>W drugim wierszu wyrażenie liczy się od lewej do prawej: <code>"100" - "20"</code> daje liczbę <code>80</code>, ale chwilę później <code>80 + "10"</code> widzi po prawej stronie tekst, zamienia <code>80</code> z powrotem na <code>"80"</code> i zwraca <code>"8010"</code>.</p>
+<div class="markdown-alert markdown-alert--warning">
+<p class="markdown-alert-title">
+<span class="alert-icon">🚧</span> Uwaga
+</p>
+<div class="markdown-alert-content">
+<p>Nigdy nie polegaj na niejawnej konwersji typów przez <code>-</code> czy <code>*</code>. Każdą wartość odczytaną z <code>.value</code> albo <code>.dataset</code> jawnie konwertuj na liczbę na samym początku funkcji obsługującej zdarzenie.</p>
+
+</div>
+</div><hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>⚙️ Trzy mechanizmy jawnej konwersji: Number, parseFloat i parseInt</h2>
+<p>Silnik JavaScript udostępnia trzy podstawowe narzędzia do zamiany tekstu na liczbę. Choć dla prostego napisu <code>"42"</code> zwrócą ten sam wynik, na danych brzegowych zachowują się zupełnie inaczej.</p>
+<h3>1. Funkcja Number(tekst) — rygorystyczna konwersja całościowa</h3>
+<p>Funkcja <span class="color-green">Number</span> wymaga, aby cały napis (po odrzuceniu białych znaków na początku i końcu) był poprawnym zapisem liczby. Jeśli w środku lub na końcu napisu stoi choćby jedna litera albo symbol waluty, <code>Number</code> odrzuca cały napis i zwraca specjalną wartość <span class="color-red">NaN</span> (<span class="color-blue">Not‑a-Number</span>).</p>
+<p>Ma jednak jedną groźną cechę przy formularzach: dla pustego ciągu <code>""</code> (oraz samych spacji <code>"   "</code>) zwraca liczbę <span class="color-green"><code>0</code></span>!</p>
+<pre><code class="language-javascript">Number("120.50");    // 120.5
+Number("120.50 zł"); // NaN (niedozwolone znaki na końcu)
+Number("");          // 0   (UWAGA: puste pole formularza zamienia się w 0!)
+</code></pre>
+<h3>2. Funkcja parseFloat(tekst) — parser strumieniowy ułamków</h3>
+<p>Funkcja <span class="color-green">parseFloat</span> działa jak skaner czytający znaki od lewej do prawej. Dopóki widzi cyfry, znak <code>+</code>/<code>-</code> na początku oraz pierwszą kropkę dziesiętną <code>.</code>, buduje liczbę. Gdy natrafi na pierwszy znak niepasujący do liczby (np. spację lub <code>"zł"</code>), zatrzymuje czytanie i zwraca to, co zdążyła odczytać.</p>
+<p>Co ważne przy walidacji formularzy: dla pustego napisu <code>""</code> zwraca <span class="color-red">NaN</span>, dzięki czemu łatwo odróżnisz puste pole od wpisanego przez użytkownika zera <code>"0"</code>.</p>
+<pre><code class="language-javascript">parseFloat("120.50 zł"); // 120.5 (odczytuje liczbę, ignoruje " zł")
+parseFloat("120,50");    // 120   (UWAGA: przecinek przerywa parsowanie!)
+parseFloat("");          // NaN   (puste pole daje NaN, a nie 0)
+</code></pre>
+<h3>3. Funkcja parseInt(tekst, podstawa) — parser liczb całkowitych</h3>
+<p>Funkcja <span class="color-blue">parseInt</span> działa strumieniowo jak <code>parseFloat</code>, ale zatrzymuje się już na kropce dziesiętnej i odrzuca część ułamkową. Jako drugi argument zawsze przekazuj podstawę systemu liczbowego <code>10</code> (<code>parseInt(tekst, 10)</code>), aby jednoznacznie wymusić system dziesiętny.</p>
+<pre><code class="language-javascript">parseInt("120.99", 10); // 120 (ucina ułamek bez zaokrąglania)
+parseInt("08", 10);     // 8
+parseInt("", 10);       // NaN
+</code></pre>
+<table>
+<thead>
+<tr>
+<th align="left">Wywołanie</th>
+<th align="left"><code>"45.75"</code></th>
+<th align="left"><code>"45.75 PLN"</code></th>
+<th align="left"><code>""</code> (puste pole)</th>
+<th align="left"><code>"abc"</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Number(x)</code></td>
+<td align="left"><code>45.75</code></td>
+<td align="left"><span class="color-red">NaN</span></td>
+<td align="left"><code>0</code></td>
+<td align="left"><span class="color-red">NaN</span></td>
+</tr>
+<tr>
+<td align="left"><code>parseFloat(x)</code></td>
+<td align="left"><code>45.75</code></td>
+<td align="left"><code>45.75</code></td>
+<td align="left"><span class="color-red">NaN</span></td>
+<td align="left"><span class="color-red">NaN</span></td>
+</tr>
+<tr>
+<td align="left"><code>parseInt(x, 10)</code></td>
+<td align="left"><code>45</code></td>
+<td align="left"><code>45</code></td>
+<td align="left"><span class="color-red">NaN</span></td>
+<td align="left"><span class="color-red">NaN</span></td>
+</tr>
+</tbody></table>
+<h3>Właściwość valueAsNumber na polach type="number"</h3>
+<p>Gdy w HTML korzystasz z <code>&lt;input type="number"&gt;</code> lub <code>&lt;input type="range"&gt;</code>, obiekt węzła DOM udostępnia dodatkowo właściwość <span class="color-green">pole.valueAsNumber</span>. Zwraca ona od razu typ <code>number</code> (albo <span class="color-red">NaN</span>, gdy pole jest puste). W praktyce inżynierskiej najczęściej będziesz jednak stosować <code>parseFloat(pole.value)</code> lub <code>Number.parseFloat(pole.value)</code>, ponieważ działają one niezawodnie na każdym typie pola wejściowego.</p>
+<data-gate>
+  <data-connection-matcher title="Dopasuj wyrażenie konwersji do dokładnej wartości, jaką zwróci silnik JS">
+    <item left="` '40' + '10' `" right="Zwraca napis '4010', bo operator + przy stringu wykonuje konkatenację"></item>
+    <item left="`Number('199.90 zł')`" right="Zwraca NaN, ponieważ Number wymaga czystego zapisu liczby w całym napisie"></item>
+    <item left="`parseFloat('199.90 zł')`" right="Zwraca 199.9, czytając cyfry i kropkę od lewej aż do pierwszego znaku spoza liczby"></item>
+    <item left="`parseInt('199.90', 10)`" right="Zwraca liczbę całkowitą 199, odrzucając kropkę i część ułamkową"></item>
+    <item left="`Number('')` kontra `parseFloat('')`" right="Number zwraca 0 dla pustego napisu, natomiast parseFloat zwraca NaN"></item>
+  </data-connection-matcher>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛡️ Zaraźliwe NaN i wzorzec Guard Clause (Number.isNaN)</h2>
+<p>Wartość <span class="color-red">NaN</span> ma dwie szczególne właściwości w silniku JavaScript:</p>
+<ol>
+<li><span class="color-green">Jest zaraźliwa:</span> każda operacja arytmetyczna z udziałem <code>NaN</code> (np. <code>NaN * 4.5 + 20</code>) zwraca z powrotem <code>NaN</code>. Jeśli nie zatrzymasz błędnych danych na wejściu, <code>NaN</code> przedostanie się aż do <code>textContent</code> na ekranie klienta.</li>
+<li><span class="color-green">Nie jest równa samej sobie:</span> porównanie <code>zmienna === NaN</code> zawsze zwraca <code>false</code>!</li>
+</ol>
+<p>Do sprawdzania, czy po rzutowaniu otrzymałeś <code>NaN</code>, używaj metody <span class="color-green">Number.isNaN(wartosc)</span> (lub globalnego <code>isNaN(wartosc)</code>). Jeszcze silniejszym zabezpieczeniem jest metoda <span class="color-green">Number.isFinite(wartosc)</span>, która zwraca <code>true</code> wyłącznie dla prawdziwych, skończonych liczb (odrzuca jednocześnie <code>NaN</code>, <code>Infinity</code> oraz <code>-Infinity</code> powstałe np. po dzieleniu przez zero).</p>
+<p>W czystym kodzie produkcyjnym walidację umieszczamy na samym początku funkcji jako tzw. <span class="color-green">Guard Clause</span> (warunek strażnika). Jeśli dane wejściowe są niepoprawne, wyświetlamy czytelny komunikat i natychmiast wychodzimy z funkcji instrukcją <code>return</code>:</p>
+<pre><code class="language-javascript">btnOblicz.addEventListener("click", () =&gt; {
+  const ilosc = parseFloat(poleIlosc.value);
+  const cena = parseFloat(poleCena.value);
+
+  // Guard Clause: odrzucamy puste pola (NaN) oraz wartości &lt;= 0
+  if (Number.isNaN(ilosc) || Number.isNaN(cena) || ilosc &lt;= 0 || cena &lt; 0) {
+    wynikEl.textContent = "Podaj poprawne wartości dodatnie.";
+    return;
+  }
+
+  // Tu mamy 100% pewności, że ilosc i cena są poprawnymi liczbami:
+  const kosztGrosze = Math.round(ilosc * cena * 100);
+  const kosztZl = (kosztGrosze / 100).toFixed(2);
+  wynikEl.textContent = `Do zapłaty: ${kosztZl} zł`;
+});
+</code></pre>
+<p>Zwróć uwagę na dwie ostatnie linie:</p>
+<ul>
+<li><code>Math.round(kwota * 100) / 100</code> zaokrągla wynik liczbowy do pełnych groszy (eliminując ogon binarny w rodzaju <code>47.775000000000006</code>).</li>
+<li>Metoda <span class="color-green">liczba.toFixed(2)</span> formatuje liczbę do tekstu z dokładnie dwoma miejscami po kropce (np. <code>15</code> zamienia na <code>"15.00"</code>). Pamiętaj, że <code>.toFixed(2)</code> zwraca <span class="color-green">string</span>, więc wywołujemy ją dopiero w momencie budowania napisu dla użytkownika!</li>
+</ul>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat prowadzony: Rozliczanie zamówienia z napiwkiem i rabatem</h2>
+<p>Zanim przejdziesz do pełnego projektu z interfejsem DOM i assetami, zaprogramuj czystą funkcję logiki finansowej <code>rozliczRachunek(kwotaStr, napiwekProcentStr, rabatStr)</code>. Wszystkie trzy parametry przychodzą jako napisy (<code>string</code>), dokładnie tak jak z pól <code>.value</code>.</p>
+<p>Zasady działania funkcji:</p>
+<ol>
+<li>Skonwertuj wszystkie trzy parametry na liczby zmiennoprzecinkowe za pomocą <code>parseFloat</code>.</li>
+<li>Zastosuj <span class="color-green">Guard Clause</span>: jeśli którakolwiek z trzech wartości daje <code>NaN</code>, albo <code>kwota &lt;= 0</code>, albo <code>napiwek &lt; 0</code>, albo <code>rabat &lt; 0</code> — natychmiast zwróć liczbę <code>0</code>.</li>
+<li>Oblicz kwotę z napiwkiem: $\text{kwotaZNapiwkiem} = \text{kwota} + \text{kwota} \cdot \frac{\text{napiwek}}{100}$.</li>
+<li>Odejmij rabat kwotowy. Jeśli rabat przewyższa rachunek (wynik spadłby poniżej zera), zwróć <code>0</code>.</li>
+<li>Zaokrąglij końcową liczbę do dwóch miejsc po przecinku (<code>Math.round(wynik * 100) / 100</code>) i zwróć ją jako <code>number</code>.</li>
+</ol>
+<data-gate>
+  <data-code-runner language="javascript" title="Silnik rozliczania zamówienia z napiwkiem" data-code="ZnVuY3Rpb24gcm96bGljelJhY2h1bmVrKGt3b3RhU3RyLCBuYXBpd2VrUHJvY2VudFN0ciwgcmFiYXRTdHIpIHsKICAvLyAxLiBacnp1dHVqIGt3b3RhU3RyLCBuYXBpd2VrUHJvY2VudFN0ciBpIHJhYmF0U3RyIHByemV6IHBhcnNlRmxvYXQKICAvLyAyLiBEb2RhaiBHdWFyZCBDbGF1c2UgKGlzTmFOIGx1YiBrd290YSA8PSAwIC0+IHJldHVybiAwKQogIC8vIDMuIERvbGljeiBuYXBpd2VrIHByb2NlbnRvd3ksIG9kZWptaWogcmFiYXQgKG1pbmltdW0gMCkgaSB6YW9rcsSFZ2xpaiBkbyAyIG1pZWpzYwogIAogIHJldHVybiAwOwp9" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJ0ZXN0LXN0YW5kYXJkIiwKICAgICAgICAgICJ0ZXh0IjogIlJhY2h1bmVrICcxMDAnIHogbmFwaXdraWVtICcxMCcgKCUpIGkgcmFiYXRlbSAnMCcgendyYWNhIGxpY3pixJkgMTEwIiwKICAgICAgICAgICJ0eXBlIjogInRlc3QtY2FzZSIsCiAgICAgICAgICAiZnVuY3Rpb25OYW1lIjogInJvemxpY3pSYWNodW5layIsCiAgICAgICAgICAiaW5wdXQiOiBbIjEwMCIsICIxMCIsICIwIl0sCiAgICAgICAgICAiZXhwZWN0ZWQiOiAxMTAKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJ0ZXN0LXplLXpuaXprYSIsCiAgICAgICAgICAidGV4dCI6ICJSYWNodW5layAnMjAwJyB6IG5hcGl3a2llbSAnMTAnICglKSBpIHJhYmF0ZW0gJzMwJyB6d3JhY2EgMTkwIiwKICAgICAgICAgICJ0eXBlIjogInRlc3QtY2FzZSIsCiAgICAgICAgICAiZnVuY3Rpb25OYW1lIjogInJvemxpY3pSYWNodW5layIsCiAgICAgICAgICAiaW5wdXQiOiBbIjIwMCIsICIxMCIsICIzMCJdLAogICAgICAgICAgImV4cGVjdGVkIjogMTkwCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAidGVzdC11bGFta2kiLAogICAgICAgICAgInRleHQiOiAiUmFjaHVuZWsgJzQ1LjUwJyB6IG5hcGl3a2llbSAnNScgKCUpIGkgcmFiYXRlbSAnMCcgendyYWNhIHphb2tyxIVnbG9uZSA0Ny43OCIsCiAgICAgICAgICAidHlwZSI6ICJ0ZXN0LWNhc2UiLAogICAgICAgICAgImZ1bmN0aW9uTmFtZSI6ICJyb3psaWN6UmFjaHVuZWsiLAogICAgICAgICAgImlucHV0IjogWyI0NS41MCIsICI1IiwgIjAiXSwKICAgICAgICAgICJleHBlY3RlZCI6IDQ3Ljc4CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAidGVzdC1wdXN0eS1ibGFkIiwKICAgICAgICAgICJ0ZXh0IjogIlB1c3R5IG5hcGlzIGt3b3R5ICgnJykgem9zdGFqZSB6YXRyenltYW55IHByemV6IEd1YXJkIENsYXVzZSBpIHp3cmFjYSAwIiwKICAgICAgICAgICJ0eXBlIjogInRlc3QtY2FzZSIsCiAgICAgICAgICAiZnVuY3Rpb25OYW1lIjogInJvemxpY3pSYWNodW5layIsCiAgICAgICAgICAiaW5wdXQiOiBbIiIsICIxMCIsICIwIl0sCiAgICAgICAgICAiZXhwZWN0ZWQiOiAwCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAidGVzdC1yYWJhdC1wcnpld3l6c3phIiwKICAgICAgICAgICJ0ZXh0IjogIlJhYmF0ICgnMTAwJykgd2nEmWtzenkgb2Qga3dvdHkgKCc1MCcpIG5pZSBkYWplIHd5bmlrdSB1amVtbmVnbywgbGVjeiAwIiwKICAgICAgICAgICJ0eXBlIjogInRlc3QtY2FzZSIsCiAgICAgICAgICAiZnVuY3Rpb25OYW1lIjogInJvemxpY3pSYWNodW5layIsCiAgICAgICAgICAiaW5wdXQiOiBbIjUwIiwgIjAiLCAiMTAwIl0sCiAgICAgICAgICAiZXhwZWN0ZWQiOiAwCiAgICAgICAgfQogICAgICBd"></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🚀 Projekt: Konsola Tankowania Floty Orbitalnej</h2>
+<p>Zbuduj kompletny, udźwiękowiony komponent interfejsu webowego, który po napisaniu możesz jednym kliknięciem pobrać przyciskiem <span class="color-green"><code>📦 Pobierz .zip</code></span> na dole edytora. Twój kod zapisuje się automatycznie w pamięci przeglądarki, więc nie zniknie po odświeżeniu strony.</p>
+<p>W podglądzie DOM znajduje się terminal paliwowy z zasobami multimedialnymi:</p>
+<ul>
+<li>grafiki jednostek: myśliwiec zwiadowczy <code>ship-blue.png</code> (paliwo klasy <span class="color-green">1 — Plazma Deuterowa</span> w cenie <span class="color-green"><code>4.00 zł/l</code></span>) oraz ciężki frachtowiec <code>ship-orange.png</code> (paliwo klasy <span class="color-green">2 — Ciężki Hel‑3</span> w cenie <span class="color-green"><code>3.50 zł/l</code></span>),</li>
+<li>efekt dźwiękowy potwierdzenia transakcji <code>coin-drop.ogg</code>,</li>
+<li>model 3D pilota <code>astronaut.glb</code> dołączany do paczki projektowej <code>.zip</code>.</li>
+</ul>
+<h3>Wymagania dla Twojego skryptu:</h3>
+<ol>
+<li>Pobierz przez <code>document.querySelector</code> referencje do pól <code>#rodzaj</code>, <code>#litry</code>, przycisku <code>#btn-oblicz</code>, komunikatu <code>#wynik</code>, obrazu statku <code>#podglad-statku</code> oraz elementu audio <code>#sfx-transakcja</code>.</li>
+<li>Podepnij do <code>#btn-oblicz</code> nasłuchiwanie zdarzenia <code>"click"</code>.</li>
+<li>Wewnątrz obsługi kliknięcia odczytaj <code>.value</code> z obu pól: użyj <code>parseInt(inputRodzaj.value, 10)</code> dla klasy paliwa oraz <code>parseFloat(inputLitry.value)</code> dla liczby litrów.</li>
+<li><span class="color-green">Guard Clause:</span> jeśli <code>Number.isNaN(rodzaj)</code> lub <code>Number.isNaN(litry)</code> lub <code>litry &lt;= 0</code>, wpisz w <code>#wynik.textContent</code> dokładnie <code>"koszt paliwa: 0 zł"</code> i zakończ funkcję przez <code>return</code>.</li>
+<li>Ustal stawkę za litr oraz podmień grafikę podglądu (<code>podgladStatku.src</code>), jeśli element istnieje:<ul>
+<li>dla rodzaju <code>1</code>: stawka wynosi <code>4</code> (lub <code>4.0</code>), a obraz to <code>"/Resources/cc0-assets/images/ship-blue.png"</code>,</li>
+<li>dla rodzaju <code>2</code>: stawka wynosi <code>3.5</code>, a obraz to <code>"/Resources/cc0-assets/images/ship-orange.png"</code>,</li>
+<li>dla każdej innej liczby: stawka wynosi <code>0</code>.</li>
+</ul>
+</li>
+<li>Oblicz koszt całkowity (<code>Math.round(litry * stawka * 100) / 100</code>), zapisz w <code>#wynik.textContent</code> tekst <code>"koszt paliwa: " + koszt + " zł"</code>, a przy koszcie większym od zera odtwórz dźwięk transakcji (<code>sfx?.play?.().catch(() =&gt; {})</code>).</li>
+</ol>
+<data-gate>
+  <data-code-runner language="javascript" sandbox="dom" title="Konsola Tankowania Floty Orbitalnej" data-assets="/Resources/cc0-assets/images/ship-blue.png, /Resources/cc0-assets/images/ship-orange.png, /Resources/cc0-assets/audio/coin-drop.ogg, /Resources/cc0-assets/models/astronaut.glb" data-code="Y29uc3QgaW5wdXRSb2R6YWogPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjcm9kemFqIik7CmNvbnN0IGlucHV0TGl0cnkgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjbGl0cnkiKTsKY29uc3QgYnRuT2JsaWN6ID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2J0bi1vYmxpY3oiKTsKY29uc3Qgd3luaWtFbCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiN3eW5payIpOwpjb25zdCBwb2RnbGFkU3RhdGt1ID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI3BvZGdsYWQtc3RhdGt1Iik7CmNvbnN0IHNmeCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiNzZngtdHJhbnNha2NqYSIpOwoKLy8gUG9kZXBuaWogemRhcnplbmllICJjbGljayIgZG8gYnRuT2JsaWN6LCB6cnp1dHVqIHdhcnRvxZtjaSBwcnpleiBwYXJzZUludCBpIHBhcnNlRmxvYXQsCi8vIG9ic8WCdcW8IEd1YXJkIENsYXVzZSBpIHd5bGljeiBrb3N6dCBkbGEgcGFsaXdhIDEgKDQgesWCL2wpIG9yYXogMiAoMy41IHrFgi9sKTo=" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJkb20tcGxhem1hLTQwIiwKICAgICAgICAgICJ0ZXh0IjogIkRsYSBkb215xZtsbnljaCB3YXJ0b8WbY2kgKHJvZHphaiAxLCA0MCBsKSBrbGlrbmnEmWNpZSAjYnRuLW9ibGljeiB3eXBpc3VqZSAna29zenQgcGFsaXdhOiAxNjAgesWCJyIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjYnRuLW9ibGljeiIgfQogICAgICAgICAgXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjd3luaWsiLCAibW9kZSI6ICJ0ZXh0RXF1YWxzIiwgImV4cGVjdGVkIjogImtvc3p0IHBhbGl3YTogMTYwIHrFgiIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogImRvbS1oZWwzLTEwIiwKICAgICAgICAgICJ0ZXh0IjogIkRsYSByb2R6YWp1IDIgKEhlbC0zLCAzLjUgesWCL2wpIGkgMTAgbGl0csOzdyBrbGlrbmnEmWNpZSAjYnRuLW9ibGljeiB3eXBpc3VqZSAna29zenQgcGFsaXdhOiAzNSB6xYInIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFsKICAgICAgICAgICAgeyAiYWN0aW9uIjogInNldFZhbHVlIiwgInNlbGVjdG9yIjogIiNyb2R6YWoiLCAidmFsdWUiOiAiMiIgfSwKICAgICAgICAgICAgeyAiYWN0aW9uIjogInNldFZhbHVlIiwgInNlbGVjdG9yIjogIiNsaXRyeSIsICJ2YWx1ZSI6ICIxMCIgfSwKICAgICAgICAgICAgeyAiYWN0aW9uIjogImNsaWNrIiwgInNlbGVjdG9yIjogIiNidG4tb2JsaWN6IiB9CiAgICAgICAgICBdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiN3eW5payIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAia29zenQgcGFsaXdhOiAzNSB6xYIiIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJkb20tc2hpcC1zd2FwIiwKICAgICAgICAgICJ0ZXh0IjogIld5YsOzciByb2R6YWp1IDIgcG9kbWllbmlhIG9icmF6ICNwb2RnbGFkLXN0YXRrdSBuYSBzaGlwLW9yYW5nZS5wbmciLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogWwogICAgICAgICAgICB7ICJhY3Rpb24iOiAic2V0VmFsdWUiLCAic2VsZWN0b3IiOiAiI3JvZHphaiIsICJ2YWx1ZSI6ICIyIiB9LAogICAgICAgICAgICB7ICJhY3Rpb24iOiAic2V0VmFsdWUiLCAic2VsZWN0b3IiOiAiI2xpdHJ5IiwgInZhbHVlIjogIjEwIiB9LAogICAgICAgICAgICB7ICJhY3Rpb24iOiAiY2xpY2siLCAic2VsZWN0b3IiOiAiI2J0bi1vYmxpY3oiIH0KICAgICAgICAgIF0sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI3BvZGdsYWQtc3RhdGt1IiwgIm1vZGUiOiAiYXR0ckluY2x1ZGVzIiwgImF0dHIiOiAic3JjIiwgImV4cGVjdGVkIjogInNoaXAtb3JhbmdlLnBuZyIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogImRvbS1ndWFyZC1uZWdhdGl2ZSIsCiAgICAgICAgICAidGV4dCI6ICJHdWFyZCBDbGF1c2U6IGRsYSB1amVtbmVqIGxpY3pieSBsaXRyw7N3ICgtNSkgd3lwaXN1amUgJ2tvc3p0IHBhbGl3YTogMCB6xYInIiwKICAgICAgICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICAgICAgICJzdGVwcyI6IFsKICAgICAgICAgICAgeyAiYWN0aW9uIjogInNldFZhbHVlIiwgInNlbGVjdG9yIjogIiNsaXRyeSIsICJ2YWx1ZSI6ICItNSIgfSwKICAgICAgICAgICAgeyAiYWN0aW9uIjogImNsaWNrIiwgInNlbGVjdG9yIjogIiNidG4tb2JsaWN6IiB9CiAgICAgICAgICBdLAogICAgICAgICAgImFzc2VydCI6IHsgInNlbGVjdG9yIjogIiN3eW5payIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAia29zenQgcGFsaXdhOiAwIHrFgiIgfQogICAgICAgIH0KICAgICAgXQ==" data-html="PHNlY3Rpb24gaWQ9InN0YWNqYSIgY2xhc3M9InRlcm1pbmFsIj4KICA8ZGl2IGNsYXNzPSJ0ZXJtaW5hbC1oZWFkIj4KICAgIDxpbWcgaWQ9InBvZGdsYWQtc3RhdGt1IiBjbGFzcz0ic2hpcC1hdmF0YXIiIHNyYz0iL1Jlc291cmNlcy9jYzAtYXNzZXRzL2ltYWdlcy9zaGlwLWJsdWUucG5nIiBhbHQ9IlBvZGdsxIVkIGplZG5vc3RraSIgLz4KICAgIDxkaXY+CiAgICAgIDxoMz5UZXJtaW5hbCBQYWxpd293eSBTZWN0b3ItMDc8L2gzPgogICAgICA8c21hbGw+MSA9IFBsYXptYSAoNCB6xYIvbCkgwrcgMiA9IEhlbC0zICgzLjUgesWCL2wpPC9zbWFsbD4KICAgIDwvZGl2PgogIDwvZGl2PgogIDxkaXYgY2xhc3M9InRlcm1pbmFsLWdyaWQiPgogICAgPGRpdiBjbGFzcz0iZmllbGQiPgogICAgICA8bGFiZWwgZm9yPSJyb2R6YWoiPlJvZHphaiBwYWxpd2EgKDEgbHViIDIpOjwvbGFiZWw+CiAgICAgIDxpbnB1dCB0eXBlPSJudW1iZXIiIGlkPSJyb2R6YWoiIHZhbHVlPSIxIiBtaW49IjEiIG1heD0iMiIgLz4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0iZmllbGQiPgogICAgICA8bGFiZWwgZm9yPSJsaXRyeSI+SWxlIGxpdHLDs3c/PC9sYWJlbD4KICAgICAgPGlucHV0IHR5cGU9Im51bWJlciIgaWQ9ImxpdHJ5IiB2YWx1ZT0iNDAiIG1pbj0iMCIgc3RlcD0iMC41IiAvPgogICAgPC9kaXY+CiAgPC9kaXY+CiAgPGJ1dHRvbiBpZD0iYnRuLW9ibGljeiIgdHlwZT0iYnV0dG9uIj5PQkxJQ1ogSSBaQVRBTktVSjwvYnV0dG9uPgogIDxkaXYgY2xhc3M9InRlcm1pbmFsLXJlYWRvdXQiPgogICAgPHNwYW4gY2xhc3M9InRlcm1pbmFsLXJlYWRvdXQtbGFiZWwiPlJvemxpY3plbmllPC9zcGFuPgogICAgPHAgaWQ9Ind5bmlrIj5rb3N6dCBwYWxpd2E6IDAgesWCPC9wPgogIDwvZGl2PgogIDxhdWRpbyBpZD0ic2Z4LXRyYW5zYWtjamEiIHNyYz0iL1Jlc291cmNlcy9jYzAtYXNzZXRzL2F1ZGlvL2NvaW4tZHJvcC5vZ2ciIHByZWxvYWQ9Im5vbmUiPjwvYXVkaW8+Cjwvc2VjdGlvbj4=" data-css="LnRlcm1pbmFsIHsKICAtLWMtYmc6ICMxNTE1MTU7CiAgLS1jLXN1cmZhY2U6ICMyMzIzMjM7CiAgLS1jLWlucHV0OiAjMTAxMDEwOwogIC0tYy1ib3JkZXI6ICM0MDQwNDA7CiAgLS1jLXRleHQ6ICNlMmUyZTI7CiAgLS1jLW11dGVkOiAjYjhiOGI4OwogIC0tYy1idG46ICMwMDRjMTE7CiAgLS1jLWJ0bi1ob3ZlcjogIzBlNDkxYjsKICAtLWMtYWNjZW50OiAjMDBjODUzOwoKICBmb250LWZhbWlseTogJ0F0a2luc29uIEh5cGVybGVnaWJsZScsIHN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZjsKICBiYWNrZ3JvdW5kOiB2YXIoLS1jLWJnKTsKICBjb2xvcjogdmFyKC0tYy10ZXh0KTsKICBwYWRkaW5nOiAxOHB4OwogIGJvcmRlci1yYWRpdXM6IDEwcHg7CiAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYy1ib3JkZXIpOwogIG1heC13aWR0aDogNDEwcHg7Cn0KCkBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGxpZ2h0KSB7CiAgLnRlcm1pbmFsIHsKICAgIC0tYy1iZzogI2ZmZmZmZjsKICAgIC0tYy1zdXJmYWNlOiAjZjJmMmYyOwogICAgLS1jLWlucHV0OiAjZmZmZmZmOwogICAgLS1jLWJvcmRlcjogI2QwZDBkMDsKICAgIC0tYy10ZXh0OiAjMTQxNDE0OwogICAgLS1jLW11dGVkOiAjNDI0MjQyOwogICAgLS1jLWJ0bjogIzAwNjEwMDsKICAgIC0tYy1idG4taG92ZXI6ICMwZTQ5MWI7CiAgICAtLWMtYWNjZW50OiAjMDA2MTAwOwogIH0KfQoKaHRtbFtkYXRhLXRoZW1lPSJkYXJrIl0gLnRlcm1pbmFsIHsKICAtLWMtYmc6ICMxNTE1MTU7CiAgLS1jLXN1cmZhY2U6ICMyMzIzMjM7CiAgLS1jLWlucHV0OiAjMTAxMDEwOwogIC0tYy1ib3JkZXI6ICM0MDQwNDA7CiAgLS1jLXRleHQ6ICNlMmUyZTI7CiAgLS1jLW11dGVkOiAjYjhiOGI4OwogIC0tYy1idG46ICMwMDRjMTE7CiAgLS1jLWJ0bi1ob3ZlcjogIzBlNDkxYjsKICAtLWMtYWNjZW50OiAjMDBjODUzOwp9CgpodG1sW2RhdGEtdGhlbWU9ImxpZ2h0Il0gLnRlcm1pbmFsIHsKICAtLWMtYmc6ICNmZmZmZmY7CiAgLS1jLXN1cmZhY2U6ICNmMmYyZjI7CiAgLS1jLWlucHV0OiAjZmZmZmZmOwogIC0tYy1ib3JkZXI6ICNkMGQwZDA7CiAgLS1jLXRleHQ6ICMxNDE0MTQ7CiAgLS1jLW11dGVkOiAjNDI0MjQyOwogIC0tYy1idG46ICMwMDYxMDA7CiAgLS1jLWJ0bi1ob3ZlcjogIzBlNDkxYjsKICAtLWMtYWNjZW50OiAjMDA2MTAwOwp9CgoudGVybWluYWwtaGVhZCB7CiAgZGlzcGxheTogZmxleDsKICBhbGlnbi1pdGVtczogY2VudGVyOwogIGdhcDogMTRweDsKICBtYXJnaW4tYm90dG9tOiAxNHB4OwogIHBhZGRpbmctYm90dG9tOiAxMnB4OwogIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCB2YXIoLS1jLWJvcmRlcik7Cn0KCi5zaGlwLWF2YXRhciB7CiAgd2lkdGg6IDUycHg7CiAgaGVpZ2h0OiA1MnB4OwogIG9iamVjdC1maXQ6IGNvbnRhaW47CiAgYmFja2dyb3VuZDogdmFyKC0tYy1zdXJmYWNlKTsKICBwYWRkaW5nOiA2cHg7CiAgYm9yZGVyLXJhZGl1czogOHB4OwogIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWMtYm9yZGVyKTsKfQoKLnRlcm1pbmFsLWhlYWQgaDMgewogIG1hcmdpbjogMCAwIDNweDsKICBmb250LXNpemU6IDE1cHg7CiAgZm9udC13ZWlnaHQ6IDcwMDsKICBjb2xvcjogdmFyKC0tYy10ZXh0KTsKfQoKLnRlcm1pbmFsLWhlYWQgc21hbGwgewogIGNvbG9yOiB2YXIoLS1jLW11dGVkKTsKICBmb250LXNpemU6IDEycHg7Cn0KCi50ZXJtaW5hbC1ncmlkIHsKICBkaXNwbGF5OiBncmlkOwogIGdyaWQtdGVtcGxhdGUtY29sdW1uczogMWZyIDFmcjsKICBnYXA6IDEycHg7CiAgbWFyZ2luLWJvdHRvbTogMTRweDsKfQoKLmZpZWxkIGxhYmVsIHsKICBkaXNwbGF5OiBibG9jazsKICBmb250LXNpemU6IDEycHg7CiAgZm9udC13ZWlnaHQ6IDYwMDsKICBjb2xvcjogdmFyKC0tYy1tdXRlZCk7CiAgbWFyZ2luLWJvdHRvbTogNXB4Owp9CgouZmllbGQgaW5wdXQgewogIHdpZHRoOiAxMDAlOwogIGhlaWdodDogYXV0bzsKICBib3gtc2l6aW5nOiBib3JkZXItYm94OwogIHBhZGRpbmc6IDdweCAxMHB4OwogIGJvcmRlci1yYWRpdXM6IDZweDsKICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1jLWJvcmRlcik7CiAgYmFja2dyb3VuZDogdmFyKC0tYy1pbnB1dCk7CiAgY29sb3I6IHZhcigtLWMtdGV4dCk7CiAgZm9udC1zaXplOiAxNHB4OwogIGZvbnQtd2VpZ2h0OiA2MDA7Cn0KCi5maWVsZCBpbnB1dDpmb2N1cyB7CiAgb3V0bGluZTogMnB4IHNvbGlkIHZhcigtLWMtYWNjZW50KTsKICBvdXRsaW5lLW9mZnNldDogMXB4Owp9CgojYnRuLW9ibGljeiB7CiAgd2lkdGg6IDEwMCU7CiAgcGFkZGluZzogMTBweCAxNHB4OwogIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWMtYnRuKTsKICBib3JkZXItcmFkaXVzOiA3cHg7CiAgYmFja2dyb3VuZDogdmFyKC0tYy1idG4pOwogIGNvbG9yOiAjZmZmZmZmOwogIGZvbnQtc2l6ZTogMTNweDsKICBmb250LXdlaWdodDogNzAwOwogIGxldHRlci1zcGFjaW5nOiAwLjAzZW07CiAgY3Vyc29yOiBwb2ludGVyOwogIHRyYW5zaXRpb246IGJhY2tncm91bmQtY29sb3IgMC4xNXMgZWFzZTsKfQoKI2J0bi1vYmxpY3o6aG92ZXIgewogIGJhY2tncm91bmQ6IHZhcigtLWMtYnRuLWhvdmVyKTsKfQoKLnRlcm1pbmFsLXJlYWRvdXQgewogIG1hcmdpbi10b3A6IDE0cHg7CiAgcGFkZGluZzogMTBweCAxMnB4OwogIGJhY2tncm91bmQ6IHZhcigtLWMtc3VyZmFjZSk7CiAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYy1ib3JkZXIpOwogIGJvcmRlci1sZWZ0OiAzcHggc29saWQgdmFyKC0tYy1hY2NlbnQpOwogIGJvcmRlci1yYWRpdXM6IDZweDsKICBkaXNwbGF5OiBmbGV4OwogIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsKICBhbGlnbi1pdGVtczogY2VudGVyOwp9CgoudGVybWluYWwtcmVhZG91dC1sYWJlbCB7CiAgZm9udC1zaXplOiAxMXB4OwogIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7CiAgbGV0dGVyLXNwYWNpbmc6IDAuMDZlbTsKICBjb2xvcjogdmFyKC0tYy1tdXRlZCk7CiAgZm9udC13ZWlnaHQ6IDYwMDsKfQoKI3d5bmlrIHsKICBtYXJnaW46IDA7CiAgZm9udC1mYW1pbHk6ICdHb29nbGUgU2FucyBDb2RlJywgdWktbW9ub3NwYWNlLCBDb25zb2xhcywgbW9ub3NwYWNlOwogIGZvbnQtc2l6ZTogMTRweDsKICBmb250LXdlaWdodDogNzAwOwogIGNvbG9yOiB2YXIoLS1jLXRleHQpOwp9"></data-code-runner>
+</data-gate>
+
+<hr>
+<details class="deep-dive">
+  <summary>Głębsze spojrzenie: standard IEEE-754 (64-bit float), skąd bierze się 0.1 + 0.2 !== 0.3 i arytmetyka stałoprzecinkowa w groszach</summary>
+
+  <h4>Architektura liczb w JavaScript: format IEEE-754 Double Precision (64 bity)</h4>
+  <p>W przeciwieństwie do języków takich jak C# czy C++, które rozróżniają typy całkowite (<code>int</code>, <code>long</code>), zmiennoprzecinkowe (<code>float</code>, <code>double</code>) oraz dziesiętne finansowe (<code>decimal</code>), standardowy typ <code>number</code> w JavaScripcie ma zawsze jedną reprezentację sprzętową: <strong>64-bitową liczbę zmiennoprzecinkową podwójnej precyzji zgodną ze standardem IEEE-754 (binary64)</strong>. W pamięci RAM pojedyncza liczba zajmuje 8 bajtów podzielonych na trzy pola bitowe:</p>
+  <ul>
+    <li><strong>1 bit znaku ($S$, bit 63):</strong> <code>0</code> dla liczb dodatnich, <code>1</code> dla ujemnych (dlatego w JS istnieje zarówno <code>+0</code>, jak i <code>-0</code>!).</li>
+    <li><strong>11 bitów wykładnika ($E$, bity 62–52):</strong> przesuniętych o tzw. <em>bias</em> równy $1023$, co pozwala zapisywać rzędy wielkości od $2^{-1022}$ do $2^{1023}$ (oraz wartości specjalne <code>Infinity</code> i <code>NaN</code>, gdy wszystkie 11 bitów wykładnika ma wartość <code>1</code>).</li>
+    <li><strong>52 bity mantysy ($M$, bity 51–0) + 1 niejawny bit wiodący:</strong> daje to łącznie <strong>53 bity precyzji znaczącej</strong>, co przekłada się na około 15–17 cyfr dziesiętnych oraz maksymalną bezpieczną liczbę całkowitą <code>Number.MAX_SAFE_INTEGER</code> równą $2^{53} - 1 = 9\,007\,199\,254\,740\,991$.</li>
+  </ul>
+
+  <h4>Dlaczego 0.1 + 0.2 daje 0.30000000000000004?</h4>
+  <p>W systemie dziesiętnym ułamek $\frac{1}{3}$ ma nieskończone rozwinięcie okresowe $0{,}(3)$. Dokładnie tak samo w systemie dwójkowym (o podstawie 2) prosty ułamek dziesiętny $\frac{1}{10}$ ($0{,}1_{10}$) nie daje się zapisać skończoną liczbą potęg dwójki ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \frac{1}{16}\dots$) i zamienia się w nieskończony ułamek okresowy:</p>
+  <p>$$0{,}1_{10} = 0{,}000110011001100110011\dots_2$$</p>
+  <p>Ponieważ mantysa w rejestrze procesora FPU ma tylko 53 bity, ciąg ten musi zostać zaokrąglony na 53. bicie. Gdy procesor dodaje zaokrąglone binarnie $0{,}1$ oraz zaokrąglone binarnie $0{,}2$, błędy odcięcia na najmłodszym bicie (tzw. <em>ULP — Unit in the Last Place</em>) sumują się do liczby minimalnie większej od binarnej reprezentacji $0{,}3$. Przy konwersji z powrotem na tekst dziesiętny ujawnia się ogon <code>0.30000000000000004</code>.</p>
+
+  <h4>Wzorzec produkcyjny FinTech / E-commerce: arytmetyka całkowitoliczbowa w najmniejszych jednostkach (grosze / centy)</h4>
+  <p>W profesjonalnych systemach płatności, koszykach sklepowych i bankowości nigdy nie przechowuje się ani nie sumuje kwot jako ułamków zmiennoprzecinkowych (<code>19.99</code>). Zamiast tego wszystkie ceny trzyma się jako <strong>liczby całkowite reprezentujące grosze (lub centy)</strong>:</p>
+  <ul>
+    <li>Ponieważ każda liczba całkowita z przedziału $[-2^{53}+1,\; 2^{53}-1]$ ma w formacie IEEE-754 <strong>dokładną, bezstratną reprezentację bitową</strong> (błąd wynosi równe zero!), operacje na groszach <code>const cenaGrosze = 1999;</code> są w 100% wolne od błędów zaokrągleń binarnych.</li>
+    <li>Dopiero w warstwie prezentacji (tuż przed wstawieniem do DOM) dzieli się wynik w groszach przez <code>100</code> i formatuje natywnym API internacjonalizacji przeglądarki: <code>new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" }).format(kosztGrosze / 100)</code>.</li>
+  </ul>
+
+  <h4>Dlaczego Number.isNaN(x) jest bezpieczniejsze niż globalne isNaN(x)?</h4>
+  <p>Historyczna funkcja globalna <code>isNaN(wartosc)</code> z pierwszej wersji JavaScriptu najpierw po cichu konwertuje swój argument przez <code>Number(wartosc)</code>, a dopiero potem sprawdza, czy wynik to <code>NaN</code>. Przez to <code>isNaN("tekst")</code> zwraca <code>true</code>, ale <code>isNaN("")</code> oraz <code>isNaN(null)</code> zwracają <code>false</code> (bo <code>Number("") === 0</code> i <code>Number(null) === 0</code>!). Wprowadzona w ES6 metoda <strong><code>Number.isNaN(wartosc)</code></strong> nie wykonuje żadnej niejawnej koercji: zwraca <code>true</code> wyłącznie wtedy, gdy przekazana wartość jest już typu <code>number</code> i ma wartość bitową <code>NaN</code>.</p>
+</details>
+
+<hr>
+<h3><span class="header-koala"><span>🦾</span><span>🐨</span><span>🦾</span></span> Co masz wynieść z tej lekcji:</h3>
+<ul>
+<li><span class="color-green"><code>.value</code> to zawsze <code>string</code></span>: każda wartość odczytana z pola formularza jest napisem, dlatego operator <code>+</code> bez wcześniejszego rzutowania sklei tekst zamiast dodać liczby.</li>
+<li><span class="color-green">Dobór funkcji rzutującej</span>: używaj <code>parseFloat(pole.value)</code> dla liczb z ułamkiem (dla pustego pola zwróci <code>NaN</code>, a nie <code>0</code> jak <code>Number("")</code>) oraz <code>parseInt(pole.value, 10)</code> z podstawą <code>10</code> dla liczb całkowitych.</li>
+<li><span class="color-green">Wzorzec Guard Clause</span>: zaraz po rzutowaniu weryfikuj dane przez <code>Number.isNaN(...)</code> (lub <code>Number.isFinite(...)</code>) oraz warunki dziedzinowe (<code>&lt;= 0</code>) i przerywaj błędne wywołanie instrukcją <code>return</code>.</li>
+<li><span class="color-green">Ochrona przed błędem precyzji IEEE‑754</span>: zaokrąglaj wyliczone kwoty przez <code>Math.round(kwota * 100) / 100</code> lub prowadź obliczenia na całkowitych groszach, a do formatowania napisu używaj <code>.toFixed(2)</code>.</li>
+</ul>
+<div class="markdown-alert markdown-alert--tip">
+<p class="markdown-alert-title">
+<span class="alert-icon">✨</span> Wskazówka
+</p>
+<div class="markdown-alert-content">
+<p>Chcesz przećwiczyć kalkulatory z formularzy w pełnych zadaniach egzaminacyjnych? Otwórz <a href="/arkusze/?qual=INF.03&amp;tag=JS">Katalog arkuszy praktycznych INF.03</a>.</p>
+
+</div>
+</div></section>
+        </article>
+
+        <!-- Puste miejsce na nawigację po nagłówkach -->
+        <section id="course-lesson-content-nav" class="drawer-right" aria-label="Spis treści lekcji"></section>
+    </main>
+
+    <footer>
+      <p>
+        <button class="important-font scroll-to-top-btn" aria-label="Wróć na górę" title="Wróć na górę">
+          <span style="font-size: 28px;position: absolute;top: 0;left: 16px;">⬆</span>
+        </button>
+        <span class="important-font">©</span> 2026 Koala-V
+      </p>
+      <p>kamil.zbrzezniak@teb.edu.pl</p>
+    </footer>
+
+</body>
+</html>

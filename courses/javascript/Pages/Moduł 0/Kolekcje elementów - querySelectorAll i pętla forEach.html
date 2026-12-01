@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <script>
+      (function () {
+        try {
+          var c = document.cookie.split('; ').find(row => row.startsWith('theme='));
+          var t = c ? c.split('=')[1] : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') {
+            document.write('<style>html, body { background-color: #0b0f19; color: #e1e1e1; }</style>');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolekcje elementów - querySelectorAll i pętla forEach - Koala-V</title>
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/course-style.css" />
+    <script type="module" src="/js/course-app.js"></script>
+</head>
+<body class="browser-firefox">
+    <a class="skip-link" href="#course-lesson-content">Przejdź do treści lekcji</a>
+    <div id="course-slug" style="display:none;">javascript</div>
+    <header>
+        <p class="site-logo medievalsharp-regular">
+            <a href="/" aria-label="Koala-V — strona główna">
+                <img src="/main-logo.svg" alt="" height="80" width="80" class="lazy-image lazy-image--loaded">
+                <span class="logo-text">Koala-V</span>
+            </a>
+        </p>
+        <div class="header-actions" id="header-actions">
+           <!-- Zdublowany theme-switcher z html zostal usuniety. js zajmie sie dodaniem jednego! -->
+        </div>
+
+        <div class="course-mobile-header">
+            <div class="header-left">
+                <button class="btn btn-icon btn-drawer btn-modules" aria-label="Moduły" title="Moduły" aria-expanded="false" aria-controls="course-lesson-content-nav-inner">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon btn-drawer btn-toc" aria-label="Spis Treści" title="Spis Treści" aria-expanded="false" aria-controls="course-lesson-content-nav">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="drawer-backdrop"></div>
+
+    <main class="course-page fade-in" id="course-page-shell">
+        <aside class="course-sidebar" id="course-lesson-content-nav-inner" aria-label="Nawigacja po modułach i lekcjach">
+            <nav class="module-menu drawer-left"><ul><li class="module">Moduł 0: Fundamenty DOM, funkcje strzałkowe, zdarzenia, warunki i pętle</li><li class="lesson-item lesson" data-path="Moduł 0/Drzewo DOM i document.querySelector"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Drzewo DOM i document.querySelector</a></li><li class="lesson-item lesson" data-path="Moduł 0/Funkcje jako wartości i funkcje strzałkowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Funkcje jako wartości i funkcje strzałkowe</a></li><li class="lesson-item lesson" data-path="Moduł 0/Zdarzenia i addEventListener w drzewie DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zdarzenia i addEventListener w drzewie DOM</a></li><li class="lesson-item lesson" data-path="Moduł 0/Instrukcje warunkowe - if, else i switch"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Instrukcje warunkowe - if, else i switch</a></li><li class="lesson-item lesson" data-path="Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kolekcje elementów - querySelectorAll i pętla forEach</a></li><li class="lesson-item lesson" data-path="Moduł 0/Synteza - querySelectorAll, forEach i addEventListener"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Synteza - querySelectorAll, forEach i addEventListener</a></li><li class="module">Moduł 1: Matematyka, typy i komponenty zegarowe</li><li class="lesson-item lesson" data-path="Moduł 1/Kalkulator kosztów i rzutowanie typów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kalkulator kosztów i rzutowanie typów</a></li><li class="lesson-item lesson" data-path="Moduł 1/Zużycie materiałów i zaokrąglanie liczb"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zużycie materiałów i zaokrąglanie liczb</a></li><li class="lesson-item lesson" data-path="Moduł 1/Reszta z dzielenia i zegar cyfrowy HH-MM-SS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Reszta%20z%20dzielenia%20i%20zegar%20cyfrowy%20HH-MM-SS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Reszta z dzielenia i zegar cyfrowy HH-MM-SS</a></li><li class="lesson-item lesson" data-path="Moduł 1/Kąty, radiany i zegar tarczowy ze wskazówkami"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/K%C4%85ty%2C%20radiany%20i%20zegar%20tarczowy%20ze%20wskaz%C3%B3wkami.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kąty, radiany i zegar tarczowy ze wskazówkami</a></li><li class="module">Moduł 2: Logika warunkowa, checkboxy i przyciski opcji</li><li class="lesson-item lesson" data-path="Moduł 2/Grupy opcji radio i cenniki wariantowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Grupy opcji radio i cenniki wariantowe</a></li><li class="lesson-item lesson" data-path="Moduł 2/Wielokrotny wybór i akumulatory sumujące"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Wielokrotny wybór i akumulatory sumujące</a></li><li class="module">Moduł 3: Dynamiczne style i walidacja danych</li><li class="lesson-item lesson" data-path="Moduł 3/Analiza tekstu i dynamiczne style CSS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Analiza tekstu i dynamiczne style CSS</a></li><li class="lesson-item lesson" data-path="Moduł 3/Paski postępu i zdarzenia formularzy"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Paski postępu i zdarzenia formularzy</a></li><li class="lesson-item lesson" data-path="Moduł 3/Dynamiczne filtry graficzne CSS i suwaki"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne filtry graficzne CSS i suwaki</a></li><li class="module">Moduł 4: Tablice i komponenty multimedialne</li><li class="lesson-item lesson" data-path="Moduł 4/Karuzela zdjęć i cykliczne indeksowanie"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Karuzela zdjęć i cykliczne indeksowanie</a></li><li class="module">Moduł 5: Interaktywne drzewo DOM i stan aplikacji</li><li class="lesson-item lesson" data-path="Moduł 5/Dynamiczne listy i manipulacja drzewem DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne listy i manipulacja drzewem DOM</a></li><li class="lesson-item lesson" data-path="Moduł 5/Pamięć podręczna localStorage i trwałość danych"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Pamięć podręczna localStorage i trwałość danych</a></li><li class="module">Moduł 6: Maszyny stanów i gry turowe</li><li class="lesson-item lesson" data-path="Moduł 6/Plansza do gry i maszyna stanów tury"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Plansza do gry i maszyna stanów tury</a></li><li class="module">Moduł 7: Zaawansowane interakcje i przeciąganie elementów</li><li class="lesson-item lesson" data-path="Moduł 7/Techniki Drag and Drop i przeciąganie elementów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Techniki Drag and Drop i przeciąganie elementów</a></li></ul></nav>
+        </aside>
+        
+        <article id="course-lesson-content">
+            <h1>Kolekcje elementów: querySelectorAll i pętla forEach</h1>
+<p>Na stronie sklepu wyświetlasz 24 karty produktów, a każda z nich ma klasę <code>.karta</code>. Chcesz dodać przycisk „Zaznacz wszystkie”, który podświetli całą listę jednym kliknięciem.</p>
+<p>Poznane wcześniej <code>document.querySelector(".karta")</code> tutaj nie wystarczy. Podświetli tylko pierwszą kartę od góry, a pozostałe 23 zignoruje, bo kończy szukanie od razu po znalezieniu pierwszego pasującego elementu.</p>
+<p>Ręczne dopisywanie osobnych identyfikatorów (<code>#karta-1</code>, <code>#karta-2</code> aż do <code>#karta-24</code>) też prowadzi donikąd. Wystarczy, że jutro dojdą dwa nowe produkty w HTML, a kod przestanie łapać całą listę. Potrzebujesz więc metody, która pobierze wszystkie pasujące elementy naraz, oraz pętli, która przejdzie po każdym z nich po kolei.</p>
+<hr>
+<section class="lesson-section" data-lesson-section="true"><h2>📦 Pojedynczy element kontra kolekcja <code>NodeList</code></h2>
+<p>Metoda <code>document.querySelector</code> zachowuje się jak szczypce: chwyta jeden konkretny element z drzewa DOM. Jeśli żaden znacznik nie pasuje do selektora, zwraca wartość <code>null</code>.</p>
+<p>Metoda <span class="color-green"><code>document.querySelectorAll</code></span> działa inaczej. Przeszukuje całe drzewo dokumentu i zbiera każdy pasujący znacznik do jednego kontenera nazywanego <span class="color-green"><code>NodeList</code></span>.</p>
+<p>Pomyśl o tej różnicy jak o magazynie. <code>querySelector</code> podaje Ci do ręki pojedynczy produkt. <code>querySelectorAll</code> stawia przed Tobą <span class="color-gold">„karton”</span> z ponumerowanymi przegródkami: <code>0</code>, <code>1</code>, <code>2</code> i tak dalej.</p>
+<pre><code class="language-javascript">const pierwszaKarta = document.querySelector(".karta");
+const wszystkieKarty = document.querySelectorAll(".karta");
+
+console.log(pierwszaKarta);          // &lt;div class="karta"&gt;...&lt;/div&gt; (lub null)
+console.log(wszystkieKarty);         // NodeList(24) [div.karta, div.karta, ...]
+console.log(wszystkieKarty.length);  // 24
+</code></pre>
+<img src="https://raw.githubusercontent.com/Edu-Koala-V/Courses/main/Courses/javascript/Images/konsola-query-selector-vs-queryselectorAll.webp" alt="" width="820" height="648" class="lazy-image" loading="lazy" decoding="async">
+
+
+
+<p><span class="color-gold">„Karton”</span> ma jedną ważną cechę: <span class="color-green">zawsze istnieje jako obiekt</span>, nawet gdy w środku nic nie ma. Jeśli na stronie nie ma ani jednego elementu z klasą <code>.karta</code>, <code>querySelectorAll(".karta")</code> nie zwraca <code>null</code>. Zwraca pustą kolekcję <code>NodeList</code>, której właściwość <code>length</code> wynosi <code>0</code>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Cecha</th>
+<th align="left"><code>document.querySelector(selektor)</code></th>
+<th align="left"><code>document.querySelectorAll(selektor)</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Co zwraca przy trafieniu</td>
+<td align="left">Pierwszy pasujący obiekt <code>Element</code></td>
+<td align="left">Kolekcję <code>NodeList</code> ze wszystkimi trafieniami</td>
+</tr>
+<tr>
+<td align="left">Co zwraca, gdy brak trafień</td>
+<td align="left"><code>null</code></td>
+<td align="left">Pustą kolekcję <code>NodeList</code> (<code>.length === 0</code>)</td>
+</tr>
+<tr>
+<td align="left">Czy ma właściwość <code>.classList</code></td>
+<td align="left">Tak (bezpośrednio na elemencie)</td>
+<td align="left">Nie (<code>.classList</code> mają dopiero elementy w środku)</td>
+</tr>
+<tr>
+<td align="left">Czy ma właściwość <code>.length</code></td>
+<td align="left">Nie</td>
+<td align="left">Tak (zwraca liczbę znalezionych elementów)</td>
+</tr>
+</tbody></table>
+<div class="markdown-alert markdown-alert--important">
+<p class="markdown-alert-title">
+<span class="alert-icon">📌</span> Ważny punkt
+</p>
+<div class="markdown-alert-content">
+<p><span class="color-green">Kluczowa zasada typów:</span> <code>querySelectorAll</code> nigdy nie zwraca <code>null</code>. Zawsze dostajesz obiekt <code>NodeList</code>, więc możesz bezpiecznie odczytać <code>lista.length</code> nawet wtedy, gdy selektor nic nie znalazł.</p>
+
+</div>
+</div><img src="https://raw.githubusercontent.com/Edu-Koala-V/Courses/main/Courses/javascript/Images/konsola-query-selector-vs-queryselectorAll-zla-kalsa.webp" alt="" width="820" height="560" class="lazy-image" loading="lazy" decoding="async">
+
+
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🔍 Dostęp do elementu w <code>NodeList</code>: indeks i przesunięcie (offset)</h2>
+<p>Porównaj dwa bardzo podobne zapisy. Pierwszy wywołuje <code>classList.add</code> na wyniku z <code>querySelector</code>, a drugi na wyniku z <code>querySelectorAll</code>:</p>
+<pre><code class="language-javascript">// 1. Działa: querySelector zwraca pojedynczy element DOM
+const pierwszaKarta = document.querySelector(".karta");
+pierwszaKarta.classList.add("aktywna");
+
+// 2. BŁĄD: querySelectorAll zwraca kolekcję NodeList, nie pojedynczy element
+const karty = document.querySelectorAll(".karta");
+karty.classList.add("aktywna");
+</code></pre>
+<p>Drugi przypadek zatrzymuje działanie skryptu wyjątkiem:</p>
+<pre><code class="language-text" style="color: var(--task-bold-italic-color);">Uncaught TypeError: can't access property "add", wszystkieKarty.classList is undefined
+</code></pre>
+
+<p>Obiekt <code>NodeList</code> jest kontenerem i sam nie posiada właściwości <code>classList</code> (<code>karty.classList</code> zwraca <code>undefined</code>, a wywołanie <code>.add()</code> na <code>undefined</code> rzuca <code>TypeError</code>).</p>
+<p>Kolekcję <code>NodeList</code> możesz jednak traktować tak jak <span class="color-green">tablicę</span>. Aby wyciągnąć ze środka konkretny element, wpisujesz w nawiasach kwadratowych <code>[ ]</code> jego <span class="color-green">indeks</span>, czyli <span class="color-green">offset</span> (przesunięcie względem pozycji startowej):</p>
+<ul>
+<li><code>karty[0]</code> to przesunięcie <code>+0</code> (pierwszy element na samym początku kolekcji),</li>
+<li><code>karty[1]</code> to przesunięcie <code>+1</code> (jeden krok w prawo od startu),</li>
+<li><code>karty[2]</code> to przesunięcie <code>+2</code> (dwa kroki od startu).</li>
+</ul>
+<p><data-collection-index var-name="karty" collection-type="NodeList" items="Klawiatura, Mysz, Monitor, Słuchawki" action=".classList.add(&quot;aktywna&quot;)"></data-collection-index></p>
+<div class="markdown-alert markdown-alert--warning">
+<p class="markdown-alert-title">
+<span class="alert-icon">🚧</span> Uwaga
+</p>
+<div class="markdown-alert-content">
+<p><span class="color-green">Diagnostyka błędu:</span> Gdy widzisz w konsoli komunikat <span class="color-red"><code>Cannot read properties of undefined (reading 'add')</code></span> przy operacji na <code>classList</code>, spójrz na zmienną przed kropką. Prawie zawsze próbujesz modyfikować całą kolekcję z <code>querySelectorAll</code> zamiast pojedynczego elementu wyjętego przez indeks <code>[i]</code> albo w pętli.</p>
+
+</div>
+</div><hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>⚙️ Iteracja po kolekcji: pętle <code>for</code>, <code>while</code>, <code>do...while</code> oraz metoda <code>forEach</code></h2>
+<p>Skoro wiesz już, jak sięgnąć po pojedynczy element przez <code>karty[i]</code>, pojawia się praktyczne zadanie: jak wykonać ten sam zestaw instrukcji na <span class="color-green">każdym</span> elemencie kolekcji <code>NodeList</code>, bez ręcznego wypisywania <code>karty[0]</code>, <code>karty[1]</code>, aż do <code>karty[23]</code>?</p>
+<p>W JavaScript możesz przejść po indeksach od <code>0</code> do <code>karty.length - 1</code> za pomocą klasycznych pętli. Każda z nich realizuje tę samą pracę, ale inaczej pilnuje licznika i warunku zakończenia:</p>
+<h3>1. Pętla <code>for</code></h3>
+<p>Najpopularniejsza pętla z licznikiem. Zbiera w jednym nagłówku trzy oddzielone średnikami części:</p>
+<ul>
+<li><span class="color-green">inicjalizację zmiennej iteratora</span> (<code>let i = 0</code>),</li>
+<li><span class="color-green">warunek kontynuacji</span> (<code>i &lt; elementy.length</code>)</li>
+<li><span class="color-green">zmianę iteratora</span> po każdym obiegu (najczęściej inkrementację <code>i++</code>, a przy liczeniu wstecz dekrementację <code>i--</code>).</li>
+</ul>
+<p>Przeklikaj kolejne kroki poniżej i zobacz, jak podświetlają się poszczególne części nagłówka <code>for</code> oraz jak przeglądarka na bieżąco renderuje listę <code>&lt;ul&gt;</code> po każdym <code>remove()</code>:</p>
+<p><data-loop-anatomy loop="for"></data-loop-anatomy></p>
+<h3>2. Pętla <code>while</code></h3>
+<p>Sprawdza warunek kontynuacji <span class="color-green">przed</span> każdym wejściem do ciała. Zmienną iteratora (<code>let i = 0</code>) deklarujesz przed pętlą, a zmianę iteratora (<code>i++</code>) dopisujesz samodzielnie na końcu ciała (bez niej pętla nigdy się nie skończy i zawiesi kartę przeglądarki).</p>
+<p><data-loop-anatomy loop="while"></data-loop-anatomy></p>
+<h3>3. Pętla <code>do...while</code></h3>
+<p>Działa odwrotnie niż <code>while</code>: <span class="color-green">najpierw</span> wykonuje ciało pętli, a dopiero na końcu sprawdza warunek kontynuacji. Gwarantuje co najmniej jedno wykonanie. Przy pracy z kolekcjami DOM niesie to pułapkę: jeśli <code>elementy</code> będzie puste (<code>elementy.length === 0</code>), <code>do...while</code> i tak wejdzie do środka dla <code>i = 0</code> i rzuci <span class="color-red"><code>TypeError</code></span> na <code>elementy[0]</code>.</p>
+<p><data-loop-anatomy loop="do-while"></data-loop-anatomy></p>
+<h3>4. Dedykowana metoda <code>forEach</code></h3>
+<p>Każda kolekcja <code>NodeList</code> udostępnia własną, dedykowaną metodę <span class="color-green"><code>forEach</code></span>, stworzoną specjalnie do iterowania po wszystkich jej elementach. Zamiast ręcznie pilnować zmiennej <code>i</code>, warunku <code>&lt; elementy.length</code> oraz <code>i++</code>, przekazujesz funkcję strzałkową, którą silnik wywołuje automatycznie dla każdego kolejnego elementu:</p>
+<p><data-loop-anatomy loop="foreach"></data-loop-anatomy></p>
+<h3>Nazwy parametrów i pusta kolekcja w <code>forEach</code></h3>
+<p>Nazwy <code>karta</code> oraz <code>indeks</code> w <code>forEach</code> wybierasz samodzielnie (równie dobrze zadziałają <code>(el, i)</code> albo <code>(produkt, numer)</code>). Dla silnika JavaScript liczy się wyłącznie <span class="color-green">kolejność parametrów</span>:</p>
+<ul>
+<li><span class="color-green">pierwszy parametr</span> zawsze otrzymuje bieżący element HTML z kolekcji,</li>
+<li><span class="color-green">drugi parametr</span> jest opcjonalny i zawsze otrzymuje indeks tej iteracji liczony od zera (<code>0</code>, <code>1</code>, <code>2</code>, ...).</li>
+</ul>
+<p>Jeśli nie potrzebujesz numeru iteracji, pomijasz drugi parametr i piszesz po prostu <code>karty.forEach((karta) =&gt; { ... })</code>. Co ważne, gdy <code>querySelectorAll</code> zwróci pustą kolekcję (<code>length === 0</code>), metoda <code>forEach</code> wykona zero obiegów i zakończy się bez żadnego błędu (inaczej niż niezabezpieczona pętla <code>do...while</code>).</p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 1: Numerowanie i podświetlanie listy kontrolnej</h2>
+<p>Zanim uzupełnisz pętlę, zwróć uwagę na dwa krótkie zapisy łączenia tekstu, z których skorzystasz w obu warsztatach:</p>
+<pre><code class="language-javascript">// Nawiasy przy (indeks + 1) gwarantują dodawanie liczb przed sklejeniem z tekstem:
+element.textContent = (indeks + 1) + ". " + element.textContent;
+
+// Operator += dopisuje nowy fragment na końcu istniejącego napisu:
+element.textContent += " (-20%)";
+</code></pre>
+<p>Masz gotową listę 4 zadań administracyjnych w HTML. Każde zadanie ma klasę <code>.zadanie</code>. Uzupełnij pętlę <code>forEach</code> tak, aby:</p>
+<ol>
+<li>dodać każdemu zadaniu klasę <code>gotowe</code> przez <code>classList.add("gotowe")</code>,</li>
+<li>dopisać na początku tekstu każdego zadania jego numer liczony od 1 (<code>indeks + 1</code>, np. <code>1. Sprawdzić kopię zapasową bazy</code>),</li>
+<li>wypisać łączną liczbę zadań w elemencie <code>#licznik</code>, korzystając z właściwości <code>zadania.length</code>.</li>
+</ol>
+<data-gate>
+<data-code-runner language="javascript" sandbox="dom" title="Lista kontrolna serwera: numerowanie i klasa gotowe" data-code="Y29uc3QgemFkYW5pYSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoIi56YWRhbmllIik7CmNvbnN0IGxpY3puaWsgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjbGljem5payIpOwoKemFkYW5pYS5mb3JFYWNoKCh6YWRhbmllLCBpbmRla3MpID0+IHsKICAvLyAxLiBEb2RhaiBrbGFzxJkgImdvdG93ZSIgZG8gYmllxbzEhWNlZ28gZWxlbWVudHUgemFkYW5pZQoKICAvLyAyLiBabWllxYQgemFkYW5pZS50ZXh0Q29udGVudCwgZG9waXN1asSFYyBudW1lciAoaW5kZWtzICsgMSkgcHJ6ZWQgb2JlY255bSB0ZWtzdGVtCgp9KTsKCi8vIDMuIFdwaXN6IGRvIGxpY3puaWsudGV4dENvbnRlbnQgdGVrc3QgemF3aWVyYWrEhWN5IHphZGFuaWEubGVuZ3Ro" data-requirements="WwogIHsKICAgICJpZCI6ICJkb20tYWxsLWNsYXNzZXMiLAogICAgInRleHQiOiAiV3N6eXN0a2llIDQgemFkYW5pYSBvdHJ6eW11asSFIGtsYXPEmSBnb3Rvd2UgdyBkcnpld2llIERPTSIsCiAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAiYXNzZXJ0aW9ucyI6IFsKICAgICAgeyAic2VsZWN0b3IiOiAiLnphZGFuaWU6bnRoLWNoaWxkKDEpIiwgImNsYXNzQ29udGFpbnMiOiAiZ290b3dlIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIuemFkYW5pZTpudGgtY2hpbGQoMikiLCAiY2xhc3NDb250YWlucyI6ICJnb3Rvd2UiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIi56YWRhbmllOm50aC1jaGlsZCgzKSIsICJjbGFzc0NvbnRhaW5zIjogImdvdG93ZSIgfSwKICAgICAgeyAic2VsZWN0b3IiOiAiLnphZGFuaWU6bnRoLWNoaWxkKDQpIiwgImNsYXNzQ29udGFpbnMiOiAiZ290b3dlIiB9CiAgICBdCiAgfSwKICB7CiAgICAiaWQiOiAiZG9tLW51bWJlcmluZyIsCiAgICAidGV4dCI6ICJLYcW8ZGUgemFkYW5pZSBtYSBudW1lciBvZCAxIGRvIDQgZG9waXNhbnkgcHJ6ZWQgb3J5Z2luYWxuxIUgdHJlxZtjacSFIiwKICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICJhc3NlcnRpb25zIjogWwogICAgICB7ICJzZWxlY3RvciI6ICIuemFkYW5pZTpudGgtY2hpbGQoMSkiLCAidGV4dFJlZ2V4IjogIl4xXFwuXFxzK1NwcmF3ZHppxIcga29wacSZIHphcGFzb3fEhSBiYXp5JCIgfSwKICAgICAgeyAic2VsZWN0b3IiOiAiLnphZGFuaWU6bnRoLWNoaWxkKDIpIiwgInRleHRSZWdleCI6ICJeMlxcLlxccytaYWt0dWFsaXpvd2HEhyBjZXJ0eWZpa2F0IFNTTCQiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIi56YWRhbmllOm50aC1jaGlsZCgzKSIsICJ0ZXh0UmVnZXgiOiAiXjNcXC5cXHMrT2N6ecWbY2nEhyBzdGFyZSBsb2dpIGFwbGlrYWNqaSQiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIi56YWRhbmllOm50aC1jaGlsZCg0KSIsICJ0ZXh0UmVnZXgiOiAiXjRcXC5cXHMrWndlcnlmaWtvd2HEhyB3b2xuZSBtaWVqc2NlIG5hIGR5c2t1JCIgfQogICAgXQogIH0sCiAgewogICAgImlkIjogImRvbS1jb3VudGVyIiwKICAgICJ0ZXh0IjogIkVsZW1lbnQgI2xpY3puaWsgd3nFm3dpZXRsYSBsaWN6YsSZIDQgb2Rjenl0YW7EhSB6IGtvbGVrY2ppIiwKICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICJhc3NlcnRpb25zIjogWwogICAgICB7ICJzZWxlY3RvciI6ICIjbGljem5payIsICJ0ZXh0SW5jbHVkZXMiOiAiNCIgfQogICAgXQogIH0sCiAgewogICAgImlkIjogInVzZS1sZW5ndGgiLAogICAgInRleHQiOiAiS29kIG9kY3p5dHVqZSByb3ptaWFyIGtvbGVrY2ppIHByemV6IC5sZW5ndGggKHphbWlhc3Qgd3Bpc3l3YcSHIDQgbmEgc3p0eXdubykiLAogICAgInR5cGUiOiAiY29udGFpbnMiLAogICAgInBhdHRlcm4iOiAiLmxlbmd0aCIKICB9LAogIHsKICAgICJpZCI6ICJuby1pbm5lcmh0bWwiLAogICAgInRleHQiOiAiTmllIHXFvHl3YSBuaWViZXpwaWVjem5lZ28gaW5uZXJIVE1MIiwKICAgICJ0eXBlIjogIm5vdC1jb250YWlucyIsCiAgICAicGF0dGVybiI6ICJpbm5lckhUTUwiCiAgfQpd" data-html="PHN0eWxlPgogIC56YWRhbmlhLXBhbmVsIHsKICAgIGZvbnQtZmFtaWx5OiBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWY7CiAgICBwYWRkaW5nOiAxOHB4OwogICAgYmFja2dyb3VuZDogIzFlMjkzYjsKICAgIGNvbG9yOiAjZjhmYWZjOwogICAgYm9yZGVyLXJhZGl1czogMTJweDsKICAgIGJvcmRlcjogMXB4IHNvbGlkICMzMzQxNTU7CiAgfQoKICAuemFkYW5pYS1wYW5lbCBoMyB7CiAgICBtYXJnaW46IDAgMCAxMnB4IDA7CiAgICBmb250LXNpemU6IDFyZW07CiAgICBjb2xvcjogIzkzYzVmZDsKICB9CgogIC56YWRhbmlhLWxpc3RhIHsKICAgIGxpc3Qtc3R5bGU6IG5vbmU7CiAgICBwYWRkaW5nOiAwOwogICAgbWFyZ2luOiAwIDAgMTRweCAwOwogICAgZGlzcGxheTogZ3JpZDsKICAgIGdhcDogOHB4OwogIH0KCiAgLnphZGFuaWUgewogICAgcGFkZGluZzogMTBweCAxNHB4OwogICAgYmFja2dyb3VuZDogIzMzNDE1NTsKICAgIGJvcmRlci1sZWZ0OiA0cHggc29saWQgIzY0NzQ4YjsKICAgIGJvcmRlci1yYWRpdXM6IDhweDsKICAgIGZvbnQtc2l6ZTogMC45MnJlbTsKICAgIHRyYW5zaXRpb246IGJhY2tncm91bmQtY29sb3IgMC4ycywgYm9yZGVyLWNvbG9yIDAuMnMsIGNvbG9yIDAuMnM7CiAgfQoKICAuemFkYW5pZS5nb3Rvd2UgewogICAgYmFja2dyb3VuZDogIzE0NTMyZDsKICAgIGJvcmRlci1sZWZ0LWNvbG9yOiAjMjJjNTVlOwogICAgY29sb3I6ICNkY2ZjZTc7CiAgfQoKICAjbGljem5payB7CiAgICBtYXJnaW46IDA7CiAgICBmb250LXNpemU6IDAuODhyZW07CiAgICBmb250LXdlaWdodDogNjAwOwogICAgY29sb3I6ICNmY2QzNGQ7CiAgfQo8L3N0eWxlPgo8ZGl2IGNsYXNzPSJ6YWRhbmlhLXBhbmVsIj4KICA8aDM+TGlzdGEga29udHJvbG5hIHNlcndlcmE8L2gzPgogIDx1bCBjbGFzcz0iemFkYW5pYS1saXN0YSI+CiAgICA8bGkgY2xhc3M9InphZGFuaWUiPlNwcmF3ZHppxIcga29wacSZIHphcGFzb3fEhSBiYXp5PC9saT4KICAgIDxsaSBjbGFzcz0iemFkYW5pZSI+WmFrdHVhbGl6b3dhxIcgY2VydHlmaWthdCBTU0w8L2xpPgogICAgPGxpIGNsYXNzPSJ6YWRhbmllIj5PY3p5xZtjacSHIHN0YXJlIGxvZ2kgYXBsaWthY2ppPC9saT4KICAgIDxsaSBjbGFzcz0iemFkYW5pZSI+WndlcnlmaWtvd2HEhyB3b2xuZSBtaWVqc2NlIG5hIGR5c2t1PC9saT4KICA8L3VsPgogIDxwIGlkPSJsaWN6bmlrIj5MaWN6YmEgemFkYcWEOiA/PC9wPgo8L2Rpdj4="></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>⚠️ Typowe błędy podczas pracy z kolekcjami</h2>
+<p>Zanim przejdziesz do samodzielnego zadania, poznaj trzy pomyłki, które najczęściej blokują kod początkujących. Każda z nich daje inny objaw w przeglądarce.</p>
+<h3>1. Pętla <code>forEach</code> wywołana na <code>querySelector</code></h3>
+<p>Jeśli przez nieuwagę napiszesz <code>document.querySelector(".produkt")</code> zamiast <code>querySelectorAll</code>, otrzymasz pojedynczy element HTML. Pojedynczy element nie ma metody <code>forEach</code>, więc konsola wyrzuci błąd <code>TypeError: produkty.forEach is not a function</code>.</p>
+<h3>2. Brak kropki przed nazwą klasy</h3>
+<p>Zapis <code>document.querySelectorAll("produkt")</code> bez kropki na początku nie zgłasza żadnego błędu składni. Przeglądarka grzecznie szuka nieistniejącego znacznika <code>&lt;produkt&gt;</code>, znajduje zero wyników i zwraca pustą <code>NodeList</code>. Pętla <code>forEach</code> wykonuje wtedy zero iteracji, a strona wygląda tak, jakby kod w ogóle nie zadziałał.</p>
+<div class="markdown-alert markdown-alert--tip">
+<p class="markdown-alert-title">
+<span class="alert-icon">✨</span> Wskazówka
+</p>
+<div class="markdown-alert-content">
+<p><span class="color-green">Szybki test diagnostyczny:</span> Jeśli pętla <code>forEach</code> „nic nie robi” i w konsoli nie ma błędu, wpisz nad pętlą <code>console.log(produkty.length)</code>. Wartość <code>0</code> natychmiast wskazuje na literówkę w selektorze albo brak kropki przed nazwą klasy.</p>
+
+</div>
+</div><h3>3. Wyświetlanie surowego indeksu użytkownikowi</h3>
+<p>Komputer liczy pozycje od <code>0</code>, bo indeks oznacza przesunięcie od początku kolekcji. Użytkownik spodziewa się listy zaczynającej się od <code>1</code>. Zawsze dodawaj <code>+ 1</code> w tekście wyświetlanym na ekranie, ale nigdy nie zmieniaj samej zmiennej sterującej.</p>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat 2: Masowa akcja „Wyprzedaż -20%”</h2>
+<p>Zbuduj obsługę przycisku przeceny w panelu sklepu. Na stronie znajduje się przycisk <code>#btn-promocja</code>, cztery karty z klasą <code>.produkt</code> oraz pole informacyjne <code>#liczba-produktow</code>.</p>
+<p>Napisz od zera skrypt, który <span class="color-green">dopiero po kliknięciu</span> przycisku <code>#btn-promocja</code>:</p>
+<ol>
+<li>pobierze wszystkie karty <code>.produkt</code> metodą <code>document.querySelectorAll(".produkt")</code>,</li>
+<li>przejdzie po nich pętlą <code>.forEach</code> z funkcją strzałkową,</li>
+<li>każdej karcie doda klasę <code>przecena</code> za pomocą <code>classList.add("przecena")</code> oraz dopisze do jej tekstu etykietę <code>-20%</code> (na przykład <code>produkt.textContent += " (-20%)"</code>),</li>
+<li>w elemencie <code>#liczba-produktow</code> wypisze komunikat zawierający liczbę przecenionych kart odczytaną przez <code>.length</code>.</li>
+</ol>
+<p>Po uruchomieniu kodu kliknij przycisk w zakładce <span class="color-green">Interaktywny Podgląd DOM</span> i sprawdź, czy wszystkie cztery produkty zmieniły wygląd i otrzymały etykietę.</p>
+<data-gate>
+<data-code-runner language="javascript" sandbox="dom" title="Masowa akcja: Wyprzedaż -20%" data-code="Ly8gMS4gUG9iaWVyeiBwcnp5Y2lzayAjYnRuLXByb21vY2phIG9yYXogYWthcGl0ICNsaWN6YmEtcHJvZHVrdG93CgovLyAyLiBQb2RlcG5paiB6ZGFyemVuaWUgImNsaWNrIiBkbyBwcnp5Y2lza3UKCi8vIDMuIFdld27EhXRyeiBvYnPFgnVnaSBrbGlrbmnEmWNpYSBwb2JpZXJ6IHdzenlzdGtpZSAucHJvZHVrdCBwcnpleiBxdWVyeVNlbGVjdG9yQWxsLAovLyAgICBwcnplamTFuiBwbyBuaWNoIHDEmXRsxIUgZm9yRWFjaCAoZG9kYWoga2xhc8SZICJwcnplY2VuYSIgaSBkb3Bpc3ogIi0yMCUiKSwKLy8gICAgYSBuYSBrb8WEY3Ugd3lwaXN6IGxpY3pixJkgcHJvZHVrdMOzdyAoLmxlbmd0aCkgdyAjbGljemJhLXByb2R1a3Rvdw==" data-requirements="WwogIHsKICAgICJpZCI6ICJkb20tYmVmb3JlLWNsaWNrIiwKICAgICJ0ZXh0IjogIlByemVkIGtsaWtuacSZY2llbSBwcnp5Y2lza3UgcHJvZHVrdHkgbmllIHPEhSBqZXN6Y3plIHByemVjZW5pb25lIiwKICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICJhc3NlcnRpb25zIjogWwogICAgICB7ICJzZWxlY3RvciI6ICIucHJvZHVrdDpudGgtY2hpbGQoMSkiLCAiY2xhc3NOb3RDb250YWlucyI6ICJwcnplY2VuYSIgfSwKICAgICAgeyAic2VsZWN0b3IiOiAiLnByb2R1a3Q6bnRoLWNoaWxkKDQpIiwgImNsYXNzTm90Q29udGFpbnMiOiAicHJ6ZWNlbmEiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIiNsaWN6YmEtcHJvZHVrdG93IiwgInRleHRJbmNsdWRlcyI6ICJCcmFrIGFrdHl3bmVqIHByb21vY2ppIiB9CiAgICBdCiAgfSwKICB7CiAgICAiaWQiOiAiZG9tLWFmdGVyLWNsaWNrLWNsYXNzZXMiLAogICAgInRleHQiOiAiUG8ga2xpa25pxJljaXUgI2J0bi1wcm9tb2NqYSB3c3p5c3RraWUgNCBwcm9kdWt0eSBkb3N0YWrEhSBrbGFzxJkgcHJ6ZWNlbmEiLAogICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgImFjdGlvbnMiOiBbCiAgICAgIHsgInR5cGUiOiAiY2xpY2siLCAic2VsZWN0b3IiOiAiI2J0bi1wcm9tb2NqYSIgfQogICAgXSwKICAgICJhc3NlcnRpb25zIjogWwogICAgICB7ICJzZWxlY3RvciI6ICIucHJvZHVrdDpudGgtY2hpbGQoMSkiLCAiY2xhc3NDb250YWlucyI6ICJwcnplY2VuYSIgfSwKICAgICAgeyAic2VsZWN0b3IiOiAiLnByb2R1a3Q6bnRoLWNoaWxkKDIpIiwgImNsYXNzQ29udGFpbnMiOiAicHJ6ZWNlbmEiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIi5wcm9kdWt0Om50aC1jaGlsZCgzKSIsICJjbGFzc0NvbnRhaW5zIjogInByemVjZW5hIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIucHJvZHVrdDpudGgtY2hpbGQoNCkiLCAiY2xhc3NDb250YWlucyI6ICJwcnplY2VuYSIgfQogICAgXQogIH0sCiAgewogICAgImlkIjogImRvbS1hZnRlci1jbGljay1sYWJlbHMiLAogICAgInRleHQiOiAiUG8ga2xpa25pxJljaXUga2HFvGR5IHByb2R1a3QgemFjaG93dWplIHN3b2rEhSBuYXp3xJkgaSB6eXNrdWplIGV0eWtpZXTEmSAtMjAlIiwKICAgICJ0eXBlIjogImRvbS10ZXN0IiwKICAgICJhY3Rpb25zIjogWwogICAgICB7ICJ0eXBlIjogImNsaWNrIiwgInNlbGVjdG9yIjogIiNidG4tcHJvbW9jamEiIH0KICAgIF0sCiAgICAiYXNzZXJ0aW9ucyI6IFsKICAgICAgeyAic2VsZWN0b3IiOiAiLnByb2R1a3Q6bnRoLWNoaWxkKDEpIiwgInRleHRJbmNsdWRlcyI6ICJLbGF3aWF0dXJhIG1lY2hhbmljem5hIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIucHJvZHVrdDpudGgtY2hpbGQoMSkiLCAidGV4dEluY2x1ZGVzIjogIi0yMCUiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIi5wcm9kdWt0Om50aC1jaGlsZCgyKSIsICJ0ZXh0SW5jbHVkZXMiOiAiTXlzeiBiZXpwcnpld29kb3dhIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIucHJvZHVrdDpudGgtY2hpbGQoMikiLCAidGV4dEluY2x1ZGVzIjogIi0yMCUiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIi5wcm9kdWt0Om50aC1jaGlsZCgzKSIsICJ0ZXh0SW5jbHVkZXMiOiAiU8WCdWNoYXdraSBzdHVkeWpuZSIgfSwKICAgICAgeyAic2VsZWN0b3IiOiAiLnByb2R1a3Q6bnRoLWNoaWxkKDMpIiwgInRleHRJbmNsdWRlcyI6ICItMjAlIiB9LAogICAgICB7ICJzZWxlY3RvciI6ICIucHJvZHVrdDpudGgtY2hpbGQoNCkiLCAidGV4dEluY2x1ZGVzIjogIlBvZGvFgmFka2EgWEwiIH0sCiAgICAgIHsgInNlbGVjdG9yIjogIi5wcm9kdWt0Om50aC1jaGlsZCg0KSIsICJ0ZXh0SW5jbHVkZXMiOiAiLTIwJSIgfQogICAgXQogIH0sCiAgewogICAgImlkIjogImRvbS1hZnRlci1jbGljay1jb3VudCIsCiAgICAidGV4dCI6ICJQbyBrbGlrbmnEmWNpdSAjbGljemJhLXByb2R1a3RvdyB3ecWbd2lldGxhIGxpY3pixJkgNCIsCiAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAiYWN0aW9ucyI6IFsKICAgICAgeyAidHlwZSI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjYnRuLXByb21vY2phIiB9CiAgICBdLAogICAgImFzc2VydGlvbnMiOiBbCiAgICAgIHsgInNlbGVjdG9yIjogIiNsaWN6YmEtcHJvZHVrdG93IiwgInRleHRJbmNsdWRlcyI6ICI0IiB9CiAgICBdCiAgfSwKICB7CiAgICAiaWQiOiAidXNlLXFzYS1mb3JlYWNoLWxlbmd0aCIsCiAgICAidGV4dCI6ICJTa3J5cHQga29yenlzdGEgeiBxdWVyeVNlbGVjdG9yQWxsLCBmb3JFYWNoIG9yYXogLmxlbmd0aCIsCiAgICAidHlwZSI6ICJyZWdleCIsCiAgICAicGF0dGVybiI6ICJxdWVyeVNlbGVjdG9yQWxsW1xcc1xcU10qXFwuZm9yRWFjaFtcXHNcXFNdKlxcLmxlbmd0aCIKICB9LAogIHsKICAgICJpZCI6ICJuby1pbm5lcmh0bWwiLAogICAgInRleHQiOiAiTmllIHXFvHl3YSBuaWViZXpwaWVjem5lZ28gaW5uZXJIVE1MIiwKICAgICJ0eXBlIjogIm5vdC1jb250YWlucyIsCiAgICAicGF0dGVybiI6ICJpbm5lckhUTUwiCiAgfQpd" data-html="PHN0eWxlPgogIC5za2xlcCB7CiAgICBmb250LWZhbWlseTogc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmOwogICAgcGFkZGluZzogMThweDsKICAgIGJhY2tncm91bmQ6ICMwZjE3MmE7CiAgICBjb2xvcjogI2Y4ZmFmYzsKICAgIGJvcmRlci1yYWRpdXM6IDEycHg7CiAgICBib3JkZXI6IDFweCBzb2xpZCAjMWUyOTNiOwogIH0KCiAgLnNrbGVwLWJhciB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOwogICAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICAgIGdhcDogMTJweDsKICAgIG1hcmdpbi1ib3R0b206IDE0cHg7CiAgICBmbGV4LXdyYXA6IHdyYXA7CiAgfQoKICAjYnRuLXByb21vY2phIHsKICAgIHBhZGRpbmc6IDlweCAxNnB4OwogICAgYmFja2dyb3VuZDogI2VhNTgwYzsKICAgIGNvbG9yOiAjZmZmZmZmOwogICAgYm9yZGVyOiBub25lOwogICAgYm9yZGVyLXJhZGl1czogOHB4OwogICAgZm9udC13ZWlnaHQ6IDcwMDsKICAgIGZvbnQtc2l6ZTogMC45cmVtOwogICAgY3Vyc29yOiBwb2ludGVyOwogICAgdHJhbnNpdGlvbjogYmFja2dyb3VuZC1jb2xvciAwLjJzLCB0cmFuc2Zvcm0gMC4xczsKICB9CgogICNidG4tcHJvbW9jamE6aG92ZXIgewogICAgYmFja2dyb3VuZDogI2MyNDEwYzsKICB9CgogICNidG4tcHJvbW9jamE6YWN0aXZlIHsKICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgxcHgpOwogIH0KCiAgI2xpY3piYS1wcm9kdWt0b3cgewogICAgZm9udC1zaXplOiAwLjg2cmVtOwogICAgY29sb3I6ICNjYmQ1ZTE7CiAgICBtYXJnaW46IDA7CiAgfQoKICAuc2lhdGthIHsKICAgIGRpc3BsYXk6IGdyaWQ7CiAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdCgyLCBtaW5tYXgoMCwgMWZyKSk7CiAgICBnYXA6IDEwcHg7CiAgfQoKICAucHJvZHVrdCB7CiAgICBwYWRkaW5nOiAxMnB4IDE0cHg7CiAgICBiYWNrZ3JvdW5kOiAjMWUyOTNiOwogICAgYm9yZGVyOiAxcHggc29saWQgIzMzNDE1NTsKICAgIGJvcmRlci1yYWRpdXM6IDhweDsKICAgIGZvbnQtc2l6ZTogMC45cmVtOwogICAgdHJhbnNpdGlvbjogYmFja2dyb3VuZC1jb2xvciAwLjJzLCBib3JkZXItY29sb3IgMC4ycywgY29sb3IgMC4yczsKICB9CgogIC5wcm9kdWt0LnByemVjZW5hIHsKICAgIGJhY2tncm91bmQ6ICM0MzE0MDc7CiAgICBib3JkZXItY29sb3I6ICNmOTczMTY7CiAgICBjb2xvcjogI2ZmZWRkNTsKICAgIGZvbnQtd2VpZ2h0OiA2MDA7CiAgfQo8L3N0eWxlPgo8ZGl2IGNsYXNzPSJza2xlcCI+CiAgPGRpdiBjbGFzcz0ic2tsZXAtYmFyIj4KICAgIDxidXR0b24gaWQ9ImJ0bi1wcm9tb2NqYSIgdHlwZT0iYnV0dG9uIj5Ba3R5d3VqIHd5cHJ6ZWRhxbwgLTIwJTwvYnV0dG9uPgogICAgPHAgaWQ9ImxpY3piYS1wcm9kdWt0b3ciPkJyYWsgYWt0eXduZWogcHJvbW9jamk8L3A+CiAgPC9kaXY+CiAgPGRpdiBjbGFzcz0ic2lhdGthIj4KICAgIDxkaXYgY2xhc3M9InByb2R1a3QiPktsYXdpYXR1cmEgbWVjaGFuaWN6bmE8L2Rpdj4KICAgIDxkaXYgY2xhc3M9InByb2R1a3QiPk15c3ogYmV6cHJ6ZXdvZG93YTwvZGl2PgogICAgPGRpdiBjbGFzcz0icHJvZHVrdCI+U8WCdWNoYXdraSBzdHVkeWpuZTwvZGl2PgogICAgPGRpdiBjbGFzcz0icHJvZHVrdCI+UG9ka8WCYWRrYSBYTDwvZGl2PgogIDwvZGl2Pgo8L2Rpdj4="></data-code-runner>
+</data-gate>
+
+<hr>
+<details class="deep-dive">
+<summary>
+<span class="deep-dive-title">🔬 Pod maską: statyczny snapshot <code>NodeList</code> kontra żywa <code>HTMLCollection</code>, prototypy i koszt pętli</span>
+<span class="deep-dive-badge">SILNIK DOM</span>
+</summary>
+<div class="deep-dive-content">
+
+<h3>Architektura pamięci: statyczny snapshot (<code>NodeList</code>) kontra żywy widok (<code>HTMLCollection</code>)</h3>
+<p>W specyfikacji WHATWG DOM istnieją dwa zupełnie różne modele kolekcji węzłów:</p>
+<ul>
+<li><span class="color-green">Statyczna <code>NodeList</code></span> (zwracana przez <code>querySelectorAll</code>): w chwili wywołania silnik C++ przechodzi drzewo DOM, alokuje wektor wskaźników do pasujących węzłów (np. <code>HeapVector&lt;Member&lt;Node&gt;&gt;</code> w silniku Blink) i zwraca zamrożoną migawkę (<span class="color-blue">snapshot</span>). Późniejsze dodanie lub usunięcie elementów ze strony nie zmienia zawartości ani właściwości <code>.length</code> tej kolekcji.</li>
+<li><span class="color-green">Żywa <code>HTMLCollection</code></span> (zwracana przez starsze metody <code>getElementsByClassName</code>, <code>getElementsByTagName</code> czy właściwość <code>el.children</code>) oraz żywa <code>NodeList</code> (z <code>el.childNodes</code>): nie kopiują wskaźników podczas wywołania. Tworzą leniwy widok powiązany z licznikiem wersji drzewa DOM. Przy każdym odczycie <code>kolekcja.length</code> lub <code>kolekcja[i]</code> silnik sprawdza, czy poddrzewo DOM uległo zmianie; jeśli tak, przelicza kolekcję od nowa.</li>
+</ul>
+<p>Żywe kolekcje powodują klasyczny błąd logiczny podczas usuwania elementów w pętli <code>for</code>:</p>
+<pre><code class="language-javascript">// PUŁAPKA: getElementsByClassName zwraca ŻYWĄ HTMLCollection!
+const elementy = document.getElementsByClassName("stary"); // [A, B, C, D]
+
+for (let i = 0; i &lt; elementy.length; i++) {
+  elementy[i].remove();
+}
+// i = 0: usuwa A -&gt; żywa kolekcja natychmiast kurczy się do [B, C, D]
+// i = 1: usuwa C (bo B wskoczyło na indeks 0!) -&gt; zostaje [B, D]
+// i = 2: warunek 2 &lt; 2 jest fałszywy -&gt; pętla kończy się, a B i D przeżyły!
+</code></pre>
+<p>Statyczny snapshot z <code>querySelectorAll(".stary")</code> jest całkowicie odporny na ten błąd, ponieważ tablica wskaźników nie przesuwa się w trakcie usuwania węzłów z drzewa DOM.</p>
+<h3>Łańcuch prototypów: dlaczego <code>NodeList</code> ma <code>forEach</code>, ale nie ma <code>map</code> ani <code>filter</code></h3>
+<p>W konsoli deweloperskiej <code>NodeList</code> wygląda jak tablica, ale jej łańcuch prototypów to <code>NodeList.prototype -&gt; Object.prototype</code>, bez udziału <code>Array.prototype</code>. W specyfikacji WebIDL interfejs <code>NodeList</code> jest oznaczony dyrektywą <code>iterable&lt;Node&gt;</code>, która automatycznie generuje na <code>NodeList.prototype</code> pięć metod: <code>forEach()</code>, <code>entries()</code>, <code>keys()</code>, <code>values()</code> oraz iterator <code>[Symbol.iterator]()</code>.</p>
+<p>Brak <code>Array.prototype</code> oznacza, że bezpośrednie wywołanie metod tablicowych (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>find</code>) rzuca <code>TypeError</code>. Obecność <code>[Symbol.iterator]</code> pozwala jednak w jednej linii skopiować referencje do natywnej tablicy JS (<code>JSArray</code> w V8):</p>
+<pre><code class="language-javascript">const karty = document.querySelectorAll(".karta");
+
+// karty.filter(...) -&gt; TypeError: karty.filter is not a function
+
+// Sposób 1: operator rozwinięcia (spread) tworzy prawdziwą tablicę
+const aktywne = [...karty].filter((karta) =&gt; karta.classList.contains("aktywna"));
+
+// Sposób 2: Array.from pozwala od razu mapować w locie (bez tablicy pośredniej)
+const tytuly = Array.from(karty, (karta) =&gt; karta.textContent);
+</code></pre>
+<h3>Sterowanie pętlą w <code>forEach</code> kontra <code>for...of</code> oraz koszt mutacji DOM</h3>
+<p>Metoda <code>lista.forEach(callback)</code> wywołuje osobną funkcję zwrotną dla każdego elementu. Z tego powodu wewnątrz <code>forEach</code> nie wolno użyć instrukcji <code>break</code> ani <code>continue</code>. Słowo <code>return</code> w środku callbacku kończy wyłącznie bieżącą iterację (działa więc jak <code>continue</code>), a nie całą pętlę. Jeśli chcesz przerwać przeszukiwanie kolekcji natychmiast po znalezieniu szukanego elementu, użyj pętli <code>for...of</code>, która korzysta z <code>[Symbol.iterator]</code>:</p>
+<pre><code class="language-javascript">for (const karta of karty) {
+  if (karta.textContent.includes("Promocja")) {
+    karta.classList.add("wyrozniona");
+    break; // przerywa całą pętlę natychmiast
+  }
+}
+</code></pre>
+<p>Przy masowych operacjach liczy się także koszt przeliczania układu strony (<span class="color-blue">Reflow</span>). Sama zmiana klasy lub tekstu na kilkudziesięciu elementach w <code>forEach</code> jest bardzo szybka, bo przeglądarka jedynie oznacza węzły flagą <code>NeedsStyleRecalc</code> i przelicza układ raz, po zakończeniu Twojego kodu JS. Jeśli jednak w każdej iteracji przeplatasz modyfikację DOM z odczytem geometrii (np. <code>karta.offsetHeight</code>), wymuszasz synchroniczne przeliczenie całego układu w każdym kroku pętli (<span class="color-blue">Layout Thrashing</span>). Gdy natomiast dodajesz do strony setki zupełnie nowych węzłów, buduj je najpierw w pamięci w kontenerze <code>document.createDocumentFragment()</code> i podepnij do DOM jednym wywołaniem <code>rodzic.append(fragment)</code>.</p>
+</div>
+</details>
+
+<hr>
+<h3><span class="header-koala"><span>🦾</span><span>🐨</span><span>🦾</span></span> Co masz wynieść z tej lekcji:</h3>
+<ul>
+<li><span class="color-green">Pojedynczy element kontra kolekcja:</span> gdy potrzebujesz jednego konkretnego znacznika, użyj <code>document.querySelector</code> (może zwrócić <code>null</code>). Gdy operujesz na grupie elementów, użyj <code>document.querySelectorAll</code>, które zawsze zwraca kolekcję <code>NodeList</code> z właściwością <code>.length</code>.</li>
+<li><span class="color-green">Zakaz operacji bezpośrednio na kolekcji:</span> nigdy nie wywołuj <code>.classList</code> ani <code>.textContent</code> bezpośrednio na wyniku <code>querySelectorAll</code>. Kolekcja to kontener, więc taka operacja zawsze rzuci <code>TypeError</code>.</li>
+<li><span class="color-green">Pętla <code>forEach</code>:</span> używaj <code>lista.forEach((element, indeks) =&gt; { ... })</code>. Pierwszy parametr to bieżący element HTML, a drugi (opcjonalny) to jego indeks liczony od zera.</li>
+<li><span class="color-green">Szybka diagnostyka:</span> jeśli pętla <code>forEach</code> nie przynosi efektu i nie pokazuje błędu, sprawdź <code>lista.length</code> w konsoli: wartość <code>0</code> najczęściej oznacza brak kropki przed nazwą klasy lub literówkę w selektorze.</li>
+</ul>
+<div class="markdown-alert markdown-alert--tip">
+<p class="markdown-alert-title">
+<span class="alert-icon">✨</span> Wskazówka
+</p>
+<div class="markdown-alert-content">
+<p>Chcesz przećwiczyć <code>querySelectorAll</code> i masowe operacje na DOM na rozbudowanych arkuszach z gotowym HTML i CSS? Zobacz <a href="/arkusze/?qual=INF.03&amp;tag=JS">Katalog zadań praktycznych</a>.</p>
+
+</div>
+</div></section>
+        </article>
+
+        <!-- Puste miejsce na nawigację po nagłówkach -->
+        <section id="course-lesson-content-nav" class="drawer-right" aria-label="Spis treści lekcji"></section>
+    </main>
+
+    <footer>
+      <p>
+        <button class="important-font scroll-to-top-btn" aria-label="Wróć na górę" title="Wróć na górę">
+          <span style="font-size: 28px;position: absolute;top: 0;left: 16px;">⬆</span>
+        </button>
+        <span class="important-font">©</span> 2026 Koala-V
+      </p>
+      <p>kamil.zbrzezniak@teb.edu.pl</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <script>
+      (function () {
+        try {
+          var c = document.cookie.split('; ').find(row => row.startsWith('theme='));
+          var t = c ? c.split('=')[1] : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') {
+            document.write('<style>html, body { background-color: #0b0f19; color: #e1e1e1; }</style>');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupy opcji radio i cenniki wariantowe - Koala-V</title>
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/course-style.css" />
+    <script type="module" src="/js/course-app.js"></script>
+</head>
+<body class="browser-firefox">
+    <a class="skip-link" href="#course-lesson-content">Przejdź do treści lekcji</a>
+    <div id="course-slug" style="display:none;">javascript</div>
+    <header>
+        <p class="site-logo medievalsharp-regular">
+            <a href="/" aria-label="Koala-V — strona główna">
+                <img src="/main-logo.svg" alt="" height="80" width="80" class="lazy-image lazy-image--loaded">
+                <span class="logo-text">Koala-V</span>
+            </a>
+        </p>
+        <div class="header-actions" id="header-actions">
+           <!-- Zdublowany theme-switcher z html zostal usuniety. js zajmie sie dodaniem jednego! -->
+        </div>
+
+        <div class="course-mobile-header">
+            <div class="header-left">
+                <button class="btn btn-icon btn-drawer btn-modules" aria-label="Moduły" title="Moduły" aria-expanded="false" aria-controls="course-lesson-content-nav-inner">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon btn-drawer btn-toc" aria-label="Spis Treści" title="Spis Treści" aria-expanded="false" aria-controls="course-lesson-content-nav">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="drawer-backdrop"></div>
+
+    <main class="course-page fade-in" id="course-page-shell">
+        <aside class="course-sidebar" id="course-lesson-content-nav-inner" aria-label="Nawigacja po modułach i lekcjach">
+            <nav class="module-menu drawer-left"><ul><li class="module">Moduł 0: Fundamenty DOM, funkcje strzałkowe, zdarzenia, warunki i pętle</li><li class="lesson-item lesson" data-path="Moduł 0/Drzewo DOM i document.querySelector"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Drzewo DOM i document.querySelector</a></li><li class="lesson-item lesson" data-path="Moduł 0/Funkcje jako wartości i funkcje strzałkowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Funkcje jako wartości i funkcje strzałkowe</a></li><li class="lesson-item lesson" data-path="Moduł 0/Zdarzenia i addEventListener w drzewie DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zdarzenia i addEventListener w drzewie DOM</a></li><li class="lesson-item lesson" data-path="Moduł 0/Instrukcje warunkowe - if, else i switch"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Instrukcje warunkowe - if, else i switch</a></li><li class="lesson-item lesson" data-path="Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kolekcje elementów - querySelectorAll i pętla forEach</a></li><li class="lesson-item lesson" data-path="Moduł 0/Synteza - querySelectorAll, forEach i addEventListener"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Synteza - querySelectorAll, forEach i addEventListener</a></li><li class="module">Moduł 1: Matematyka, typy i komponenty zegarowe</li><li class="lesson-item lesson" data-path="Moduł 1/Kalkulator kosztów i rzutowanie typów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kalkulator kosztów i rzutowanie typów</a></li><li class="lesson-item lesson" data-path="Moduł 1/Zużycie materiałów i zaokrąglanie liczb"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zużycie materiałów i zaokrąglanie liczb</a></li><li class="lesson-item lesson" data-path="Moduł 1/Reszta z dzielenia i zegar cyfrowy HH-MM-SS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Reszta%20z%20dzielenia%20i%20zegar%20cyfrowy%20HH-MM-SS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Reszta z dzielenia i zegar cyfrowy HH-MM-SS</a></li><li class="lesson-item lesson" data-path="Moduł 1/Kąty, radiany i zegar tarczowy ze wskazówkami"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/K%C4%85ty%2C%20radiany%20i%20zegar%20tarczowy%20ze%20wskaz%C3%B3wkami.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kąty, radiany i zegar tarczowy ze wskazówkami</a></li><li class="module">Moduł 2: Logika warunkowa, checkboxy i przyciski opcji</li><li class="lesson-item lesson" data-path="Moduł 2/Grupy opcji radio i cenniki wariantowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Grupy opcji radio i cenniki wariantowe</a></li><li class="lesson-item lesson" data-path="Moduł 2/Wielokrotny wybór i akumulatory sumujące"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Wielokrotny wybór i akumulatory sumujące</a></li><li class="module">Moduł 3: Dynamiczne style i walidacja danych</li><li class="lesson-item lesson" data-path="Moduł 3/Analiza tekstu i dynamiczne style CSS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Analiza tekstu i dynamiczne style CSS</a></li><li class="lesson-item lesson" data-path="Moduł 3/Paski postępu i zdarzenia formularzy"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Paski postępu i zdarzenia formularzy</a></li><li class="lesson-item lesson" data-path="Moduł 3/Dynamiczne filtry graficzne CSS i suwaki"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne filtry graficzne CSS i suwaki</a></li><li class="module">Moduł 4: Tablice i komponenty multimedialne</li><li class="lesson-item lesson" data-path="Moduł 4/Karuzela zdjęć i cykliczne indeksowanie"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Karuzela zdjęć i cykliczne indeksowanie</a></li><li class="module">Moduł 5: Interaktywne drzewo DOM i stan aplikacji</li><li class="lesson-item lesson" data-path="Moduł 5/Dynamiczne listy i manipulacja drzewem DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne listy i manipulacja drzewem DOM</a></li><li class="lesson-item lesson" data-path="Moduł 5/Pamięć podręczna localStorage i trwałość danych"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Pamięć podręczna localStorage i trwałość danych</a></li><li class="module">Moduł 6: Maszyny stanów i gry turowe</li><li class="lesson-item lesson" data-path="Moduł 6/Plansza do gry i maszyna stanów tury"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Plansza do gry i maszyna stanów tury</a></li><li class="module">Moduł 7: Zaawansowane interakcje i przeciąganie elementów</li><li class="lesson-item lesson" data-path="Moduł 7/Techniki Drag and Drop i przeciąganie elementów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Techniki Drag and Drop i przeciąganie elementów</a></li></ul></nav>
+        </aside>
+        
+        <article id="course-lesson-content">
+            <h1>Grupy opcji radio i cenniki wariantowe</h1>
+<p>Wielu procesów w aplikacjach webowych nie da się obsłużyć zwykłym polem tekstowym. Gdy użytkownik wybiera taryfę abonamentu, metodę dostawy kurierskiej czy długość strzyżenia w salonie fryzjerskim, system musi wymusić wybór <span class="color-green">dokładnie jednej opcji z zamkniętej listy</span>. Służą do tego przyciski radiowe (<code>&lt;input type="radio"&gt;</code>).</p>
+<p>W tej lekcji zaczniemy od formularza wyboru usługi w salonie, zbadamy działanie grup opcji w drzewie DOM, opanujemy instrukcję <code>switch</code> bez błędów w sterowaniu przepływem, rozwiążemy wyzwanie w edytorze kodu na przykładzie systemu biletowego, a na koniec samodzielnie zaprogramujemy logikę cennika promocyjnego.</p>
+<hr>
+<section class="lesson-section" data-lesson-section="true"><h2>🏗️ Punkt wyjścia: Formularz wariantów usług</h2>
+<p>Oto kod HTML formularza wyceny usługi fryzjerskiej:</p>
+<pre><code class="language-html">&lt;form id="form-usluga"&gt;
+  &lt;h2&gt;Wybór długości włosów&lt;/h2&gt;
+  
+  &lt;label&gt;&lt;input type="radio" name="fryzura" value="krotkie"&gt; Krótkie (25 zł)&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;&lt;input type="radio" name="fryzura" value="srednie"&gt; Średnie (30 zł)&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;&lt;input type="radio" name="fryzura" value="poldlugie"&gt; Półdługie (40 zł)&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;&lt;input type="radio" name="fryzura" value="dlugie"&gt; Długie (50 zł)&lt;/label&gt;&lt;br&gt;
+  
+  &lt;button type="button" id="btn-promocja"&gt;Odkryj promocję&lt;/button&gt;
+  &lt;p id="wynik-promocji"&gt;&lt;/p&gt;
+&lt;/form&gt;
+</code></pre>
+<p>Wymagania biznesowe:</p>
+<ul>
+<li>W danym momencie tylko jeden przycisk może być zaznaczony.</li>
+<li>Kliknięcie przycisku „Odkryj promocję” ma pobrać wybraną długość i naliczyć rabat promocyjny w wysokości 10 zł od ceny bazowej.</li>
+<li>Wynik ma pojawić się pod przyciskiem w formacie: <code>cena promocyjna: XX</code>.</li>
+</ul>
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🔘 Jak działają przyciski radiowe w przeglądarce</h2>
+<p>W HTML przyciski radiowe tworzą logiczną grupę tylko wtedy, gdy dzielą identyczny atrybut <span class="color-green"><code>name</code></span> (w naszym przykładzie <code>name="fryzura"</code>). Przeglądarka pilnuje wtedy wzajemnego wykluczania: zaznaczenie jednej opcji natychmiast odznacza pozostałe.</p>
+<p>Wartość przypisana do wybranej opcji zapisana jest w atrybucie <code>value</code>. Jednak w przeciwieństwie do pól tekstowych, odpytanie zwykłego selektora <code>document.querySelector('input[type="radio"]')</code> pobrałoby zawsze pierwszy przycisk z brzegu, niezależnie od tego czy jest zaznaczony!</p>
+<p>Aby namierzyć przycisk, który użytkownik faktycznie zaznaczył, stosujemy pseudoklasę CSS <span class="color-green"><code>:checked</code></span>:</p>
+<pre><code class="language-javascript">const zaznaczonaOpcja = document.querySelector('input[name="fryzura"]:checked');
+</code></pre>
+<h3>⚠️ Pułapka braku wyboru: obiekt null</h3>
+<p>Co się stanie, gdy użytkownik kliknie przycisk, zanim zaznaczy jakąkolwiek opcję?<br>Selektor nie znajdzie żadnego pasującego elementu i zwróci wartość <span class="color-green"><code>null</code></span>.</p>
+<pre><code class="language-javascript">// ❌ KATASTROFALNY BŁĄD:
+const wybranyWariant = document.querySelector('input[name="fryzura"]:checked').value;
+// TypeError: Cannot read properties of null (reading 'value') - aplikacja przestaje działać!
+</code></pre>
+<p>Przed odczytaniem właściwości <code>.value</code> musimy bezwzględnie sprawdzić, czy element istnieje:</p>
+<pre><code class="language-javascript">// ✅ PRAWIDŁOWO:
+const zaznaczone = document.querySelector('input[name="fryzura"]:checked');
+
+if (zaznaczone === null) {
+  console.log("Użytkownik nie wybrał żadnej opcji!");
+  return;
+}
+
+const wariant = zaznaczone.value; // Bezpieczny odczyt: np. "srednie"
+</code></pre>
+<data-gate>
+  <data-quiz>
+    <question>Co zwróci document.querySelector('input[name="fryzura"]:checked'), jeśli użytkownik nie zaznaczył żadnego przycisku?</question>
+    <options>
+      <option correct="">Zwróci wartość null, ponieważ żaden element nie spełnia warunku selektora</option>
+      <option>Zwróci pusty ciąg tekstowy "", oznaczający brak wpisanej treści w polu</option>
+      <option>Zgłosi błąd TypeError z informacją o braku aktywnej kontrolki w formularzu</option>
+      <option>Zwróci pierwszy element z grupy jako domyślnie zaznaczony przycisk radiowy</option>
+    </options>
+    <div data-hint="error"><p>Pamiętaj o tym, jak zachowuje się metoda querySelector: gdy w dokumencie nie ma elementu spełniającego podane kryteria, metoda zawsze zwraca pustą referencję null.</p>
+</div>
+    <div data-hint="success"><p>Dokładnie! querySelector zwraca null, gdy nic nie pasuje do selektora. Dlatego próba odczytania .value bez sprawdzenia warunkiem if spowodowałaby błąd wykonania skryptu.</p>
+</div>
+  </data-quiz>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🔀 Instrukcja switch: elegancka drabinka wariantów</h2>
+<p>Gdy mamy do czynienia z wieloma wartościami tej samej zmiennej, instrukcja <code>switch</code> jest znacznie czytelniejsza od długiego łańcucha <code>if ... else if ... else if</code>:</p>
+<pre><code class="language-javascript">let cenaBazowa = 0;
+
+switch (wariant) {
+  case "krotkie":
+    cenaBazowa = 25;
+    break;
+  case "srednie":
+    cenaBazowa = 30;
+    break;
+  case "poldlugie":
+    cenaBazowa = 40;
+    break;
+  case "dlugie":
+    cenaBazowa = 50;
+    break;
+  default:
+    cenaBazowa = 0; // Bezpiecznik na wypadek nieznanej wartości
+}
+</code></pre>
+<h3>⚡ Rola instrukcji break</h3>
+<p>Słowo kluczowe <code>break</code> nakazuje silnikowi JavaScript natychmiastowe opuszczenie bloku <code>switch</code>. Gdybyś pominął <code>break</code>, silnik przeszedłby do kolejnego <code>case</code> niezależnie od warunku (tzw. zjawisko <span class="color-blue">fall‑through</span>), nadpisując wyliczoną cenę kolejną wartością!</p>
+<p>Klauzula <code>default:</code> działa jak końcowe <code>else</code> - wykonuje się wtedy, gdy żaden z wcześniejszych przypadków nie pasował.</p>
+<data-gate>
+  <data-connection-matcher title="Elementy składowe instrukcji switch">
+    <div class="cmw-item" data-left="case 'wariant':" data-right="Definiuje punkt wejścia dla konkretnej dopasowanej wartości"></div>
+    <div class="cmw-item" data-left="break;" data-right="Przerywa wykonywanie bloku switch i zapobiega fall-through"></div>
+    <div class="cmw-item" data-left="default:" data-right="Wykonuje się awaryjnie, gdy żaden case nie został dopasowany"></div>
+    <div class="cmw-item" data-left="Pominięcie break" data-right="Powoduje bezwarunkowe wykonanie kodu w kolejnych gałęziach case"></div>
+  </data-connection-matcher>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🧪 Wyzwanie w edytorze: System biletowy teatru</h2>
+<p>Zastosujmy poznane techniki na niezależnym problemie biznesowym: systemie wyliczania ceny biletów do teatru.</p>
+<p>Klient wybiera strefę widowni, a system może naliczyć zniżkę studencką.</p>
+<p>Twoim celem jest oprogramowanie funkcji <code>obliczCeneBiletu</code>.</p>
+<p>Zasady cennika:</p>
+<ul>
+<li>Parametr <code>strefaStr</code> (ciąg znaków):<ul>
+<li><code>"parter"</code> $\to$ stawka bazowa 80 zł.</li>
+<li><code>"balkon"</code> $\to$ stawka bazowa 60 zł.</li>
+<li><code>"loza"</code> $\to$ stawka bazowa 120 zł.</li>
+<li>Wszelkie inne wartości $\to$ funkcja zwraca <code>0</code>.</li>
+</ul>
+</li>
+<li>Parametr <code>czyUlgowy</code> (wartość typu <code>boolean</code>):<ul>
+<li>Jeśli <code>true</code>, naliczany jest rabat 25% (cena wynosi $75\%$ ceny bazowej).</li>
+<li>Jeśli <code>false</code>, obowiązuje pełna cena bazowa.</li>
+</ul>
+</li>
+<li>Zwracana wartość: liczba reprezentująca ostateczną cenę biletu zaokrąglona do 2 miejsc po przecinku: <code>Math.round(cena * 100) / 100</code>.</li>
+</ul>
+<data-gate>
+  <data-code-runner language="javascript" title="Kalkulator biletów teatralnych" data-code="ZnVuY3Rpb24gb2JsaWN6Q2VuZUJpbGV0dShzdHJlZmFTdHIsIGN6eVVsZ293eSkgew0KICAvLyBUT0RPOiBVxbx5aiBpbnN0cnVrY2ppIHN3aXRjaCBkbyB1c3RhbGVuaWEgY2VueSBiYXpvd2VqIGkgbmFsaWN6IHpuacW8a8SZLg0KICAvLyBQYW1pxJl0YWo6IGRsYSBuaWV6bmFuZWogc3RyZWZ5IGZ1bmtjamEgcG93aW5uYSB6d3LDs2NpxIcgMCENCiAgDQogIHJldHVybiBudWxsOw0KfQ==" data-requirements="Ww0KICAgICAgICB7DQogICAgICAgICAgImlkIjogInRlc3QtcGFydGVyLW5vcm1hbG55IiwNCiAgICAgICAgICAidGV4dCI6ICJTdHJlZmEgJ3BhcnRlcicgYmV6IHVsZ2kga29zenR1amUgODAgesWCIiwNCiAgICAgICAgICAidHlwZSI6ICJ0ZXN0LWNhc2UiLA0KICAgICAgICAgICJmdW5jdGlvbk5hbWUiOiAib2JsaWN6Q2VuZUJpbGV0dSIsDQogICAgICAgICAgImlucHV0IjogWyJwYXJ0ZXIiLCBmYWxzZV0sDQogICAgICAgICAgImV4cGVjdGVkIjogODANCiAgICAgICAgfSwNCiAgICAgICAgew0KICAgICAgICAgICJpZCI6ICJ0ZXN0LXBhcnRlci11bGdvd3kiLA0KICAgICAgICAgICJ0ZXh0IjogIlN0cmVmYSAncGFydGVyJyB6IHVsZ8SFIDI1JSBrb3N6dHVqZSA2MCB6xYIgKDgwICogMC43NSkiLA0KICAgICAgICAgICJ0eXBlIjogInRlc3QtY2FzZSIsDQogICAgICAgICAgImZ1bmN0aW9uTmFtZSI6ICJvYmxpY3pDZW5lQmlsZXR1IiwNCiAgICAgICAgICAiaW5wdXQiOiBbInBhcnRlciIsIHRydWVdLA0KICAgICAgICAgICJleHBlY3RlZCI6IDYwDQogICAgICAgIH0sDQogICAgICAgIHsNCiAgICAgICAgICAiaWQiOiAidGVzdC1iYWxrb24tdWxnb3d5IiwNCiAgICAgICAgICAidGV4dCI6ICJTdHJlZmEgJ2JhbGtvbicgeiB1bGfEhSAyNSUga29zenR1amUgNDUgesWCICg2MCAqIDAuNzUpIiwNCiAgICAgICAgICAidHlwZSI6ICJ0ZXN0LWNhc2UiLA0KICAgICAgICAgICJmdW5jdGlvbk5hbWUiOiAib2JsaWN6Q2VuZUJpbGV0dSIsDQogICAgICAgICAgImlucHV0IjogWyJiYWxrb24iLCB0cnVlXSwNCiAgICAgICAgICAiZXhwZWN0ZWQiOiA0NQ0KICAgICAgICB9LA0KICAgICAgICB7DQogICAgICAgICAgImlkIjogInRlc3QtbG96YS1ub3JtYWxuYSIsDQogICAgICAgICAgInRleHQiOiAiU3RyZWZhICdsb3phJyBiZXogdWxnaSBrb3N6dHVqZSAxMjAgesWCIiwNCiAgICAgICAgICAidHlwZSI6ICJ0ZXN0LWNhc2UiLA0KICAgICAgICAgICJmdW5jdGlvbk5hbWUiOiAib2JsaWN6Q2VuZUJpbGV0dSIsDQogICAgICAgICAgImlucHV0IjogWyJsb3phIiwgZmFsc2VdLA0KICAgICAgICAgICJleHBlY3RlZCI6IDEyMA0KICAgICAgICB9LA0KICAgICAgICB7DQogICAgICAgICAgImlkIjogInRlc3Qtbmllem5hbmEtc3RyZWZhIiwNCiAgICAgICAgICAidGV4dCI6ICJOaWV6bmFuYSBzdHJlZmEgKCdzY2VuYScpIHp3cmFjYSAwIHrFgiIsDQogICAgICAgICAgInR5cGUiOiAidGVzdC1jYXNlIiwNCiAgICAgICAgICAiZnVuY3Rpb25OYW1lIjogIm9ibGljekNlbmVCaWxldHUiLA0KICAgICAgICAgICJpbnB1dCI6IFsic2NlbmEiLCBmYWxzZV0sDQogICAgICAgICAgImV4cGVjdGVkIjogMA0KICAgICAgICB9DQogICAgICBd"></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>✂️ Projekt końcowy: Ożywiamy cennik salonu fryzjerskiego</h2>
+<p>Wracamy do naszego formularza wyboru fryzury z początku lekcji:</p>
+<pre><code class="language-html">&lt;label&gt;&lt;input type="radio" name="fryzura" value="krotkie"&gt; Krótkie (25 zł)&lt;/label&gt;&lt;br&gt;
+&lt;label&gt;&lt;input type="radio" name="fryzura" value="srednie"&gt; Średnie (30 zł)&lt;/label&gt;&lt;br&gt;
+&lt;label&gt;&lt;input type="radio" name="fryzura" value="poldlugie"&gt; Półdługie (40 zł)&lt;/label&gt;&lt;br&gt;
+&lt;label&gt;&lt;input type="radio" name="fryzura" value="dlugie"&gt; Długie (50 zł)&lt;/label&gt;&lt;br&gt;
+
+&lt;button type="button" id="btn-promocja"&gt;Odkryj promocję&lt;/button&gt;
+&lt;p id="wynik-promocji"&gt;&lt;/p&gt;
+</code></pre>
+<p>Cennik bazowy:</p>
+<ul>
+<li>Krótkie: 25 zł (promocja: 15 zł).</li>
+<li>Średnie: 30 zł (promocja: 20 zł).</li>
+<li>Półdługie: 40 zł (promocja: 30 zł).</li>
+<li>Długie: 50 zł (promocja: 40 zł).</li>
+<li>Format wyjścia pod przyciskiem: <code>cena promocyjna: XX</code>.</li>
+</ul>
+<h3>📋 Lista kroków do samodzielnego wykonania:</h3>
+<ol>
+<li>Pobierz referencję do przycisku <code>#btn-promocja</code> oraz akapitu <code>#wynik-promocji</code>.</li>
+<li>Zarejestruj nasłuchiwanie kliknięcia na przycisku.</li>
+<li>Wewnątrz funkcji odpytaj selektor <code>input[name="fryzura"]:checked</code>.</li>
+<li>Sprawdź, czy użytkownik dokonał wyboru (czy zmienna nie jest równa <code>null</code>). Jeśli jest pusta, wyświetl komunikat o konieczności wyboru i zakończ funkcję.</li>
+<li>Użyj instrukcji <code>switch</code> lub <code>if</code>, aby na podstawie wartości <code>.value</code> przypisać cenę bazową.</li>
+<li>Odejmij rabat promocyjny (10 zł) i wpisz sformatowany tekst do właściwości <code>textContent</code> akapitu.</li>
+</ol>
+<p>Spróbuj zaimplementować ten kod samodzielnie. Po zakończeniu pracy sprawdź wzorcowe rozwiązanie poniżej.</p>
+<details>
+<summary>Pokaż przykładowy kod rozwiązania</summary>
+
+<pre><code class="language-javascript">// 1. Pobieramy elementy interfejsu
+const btnPromocja = document.querySelector("#btn-promocja");
+const wynikAkapit = document.querySelector("#wynik-promocji");
+
+// Stała określająca wysokość rabatu promocyjnego
+const RABAT_PROMOCYJNY = 10;
+
+// 2. Podpinamy zdarzenie click
+btnPromocja.addEventListener("click", () =&gt; {
+  // 3. Pobieramy aktualnie zaznaczony przycisk radiowy
+  const zaznaczonyRadio = document.querySelector('input[name="fryzura"]:checked');
+
+  // 4. Zabezpieczenie przed brakiem zaznaczenia (Guard Clause)
+  if (!zaznaczonyRadio) {
+    wynikAkapit.textContent = "Proszę zaznaczyć jedną z opcji!";
+    return;
+  }
+
+  // 5. Ustalenie ceny bazowej w zależności od wybranego wariantu
+  let cenaBazowa = 0;
+  switch (zaznaczonyRadio.value) {
+    case "krotkie":
+      cenaBazowa = 25;
+      break;
+    case "srednie":
+      cenaBazowa = 30;
+      break;
+    case "poldlugie":
+      cenaBazowa = 40;
+      break;
+    case "dlugie":
+      cenaBazowa = 50;
+      break;
+    default:
+      cenaBazowa = 0;
+  }
+
+  // 6. Odliczenie rabatu i wyświetlenie wyniku
+  const cenaPromocyjna = Math.max(0, cenaBazowa - RABAT_PROMOCYJNY);
+  wynikAkapit.textContent = `cena promocyjna: ${cenaPromocyjna}`;
+});
+</code></pre>
+</details>
+
+<hr>
+<h3><span class="header-koala"><span>🦾</span><span>🐨</span><span>🦾</span></span> Co masz wynieść z tej lekcji:</h3>
+<ul>
+<li>Przyciski radiowe z tej samej grupy łączymy wspólnym atrybutem <code>name</code>.</li>
+<li>Aktualnie zaznaczony przycisk radiowy pobieramy selektorem <code>input[name="nazwa"]:checked</code>.</li>
+<li>Zawsze weryfikujemy, czy <code>querySelector</code> nie zwrócił wartości <code>null</code>, aby uniknąć błędu <code>TypeError</code>.</li>
+<li>W instrukcji <code>switch</code> każdą gałąź <code>case</code> kończymy instrukcją <code>break</code>, a gałąź <code>default:</code> traktujemy jako zabezpieczenie przed nieobsłużoną wartością.</li>
+</ul>
+</section>
+        </article>
+
+        <!-- Puste miejsce na nawigację po nagłówkach -->
+        <section id="course-lesson-content-nav" class="drawer-right" aria-label="Spis treści lekcji"></section>
+    </main>
+
+    <footer>
+      <p>
+        <button class="important-font scroll-to-top-btn" aria-label="Wróć na górę" title="Wróć na górę">
+          <span style="font-size: 28px;position: absolute;top: 0;left: 16px;">⬆</span>
+        </button>
+        <span class="important-font">©</span> 2026 Koala-V
+      </p>
+      <p>kamil.zbrzezniak@teb.edu.pl</p>
+    </footer>
+
+</body>
+</html>

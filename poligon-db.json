@@ -2160,254 +2160,6 @@
     "html": "<data-connection-matcher title=\"Dopasuj polecenie administracyjne do jego przeznaczenia\">\r\n  <div class=\"cmw-item\" data-left=\"`CREATE USER ... IDENTIFIED BY`\" data-right=\"Tworzy nowe konto użytkownika z przypisanym hasłem\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`GRANT SELECT, INSERT ON`\" data-right=\"Przydziela wybrane uprawnienia do określonej bazy lub tabeli\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`REVOKE DELETE ON`\" data-right=\"Odbiera użytkownikowi uprawnienie do usuwania rekordów\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`FLUSH PRIVILEGES`\" data-right=\"Przeładowuje tablice uprawnień w pamięci podręcznej serwera\"></div>\r\n</data-connection-matcher>"
   },
   {
-    "type": "data-sortable-list",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 0/Drzewo DOM i document.querySelector.md",
-    "lessonTitle": "Drzewo DOM i document.querySelector",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html",
-    "html": "<data-sortable-list title=\"Ułóż etapy od pobrania HTML do aktualizacji elementu w DOM\">\n    <item data-correct=\"3\">Skrypt wywołuje document.querySelector(\"#status\") i otrzymuje referencję do węzła (albo null)</item>\n    <item data-correct=\"1\">Przeglądarka pobiera tekstowy plik HTML z serwera</item>\n    <item data-correct=\"4\">Skrypt modyfikuje właściwość obiektu w pamięci, a przeglądarka natychmiast odrysowuje widok</item>\n    <item data-correct=\"2\">Parser HTML buduje żywe drzewo obiektów DOM w pamięci RAM</item>\n  </data-sortable-list>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 0/Drzewo DOM i document.querySelector.md",
-    "lessonTitle": "Drzewo DOM i document.querySelector",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html",
-    "html": "<data-connection-matcher title=\"Połącz operację DOM z jej rzeczywistym skutkiem\">\n    <div class=\"cmw-item\" data-left=\"document.querySelector('.cena')\" data-right=\"Zwraca pierwszy napotkany węzeł z klasą cena w drzewie DOM\"></div>\n    <div class=\"cmw-item\" data-left=\"document.querySelector('brak-hasha')\" data-right=\"Zwraca null, jeśli nie istnieje znacznik o takiej nazwie\"></div>\n    <div class=\"cmw-item\" data-left=\"el.textContent = '<b>Test</b>'\" data-right=\"Wypisuje dosłowny tekst ze znacznikami, bez parsowania HTML\"></div>\n    <div class=\"cmw-item\" data-left=\"el.classList.toggle('aktywny')\" data-right=\"Dodaje klasę aktywny, jeśli jej nie ma, lub usuwa ją, jeśli istnieje\"></div>\n    <div class=\"cmw-item\" data-left=\"przycisk.disabled = false\" data-right=\"Odblokowuje przycisk, usuwając stan nieaktywności w DOM\"></div>\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-sortable-list",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 0/Funkcje jako wartości i funkcje strzałkowe.md",
-    "lessonTitle": "Funkcje jako wartości i funkcje strzałkowe",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html",
-    "html": "<data-sortable-list title=\"Ułóż etapy przekształcania funkcji klasycznej w anonimową funkcję strzałkową\">\n    <item data-correct=\"3\">Zastąp słowo function operatorem strzałki =&gt; umieszczonym za nawiasami: const powitaj = (imie) =&gt; { ... };</item>\n    <item data-correct=\"1\">Zacznij od klasycznej deklaracji: function powitaj(imie) { ... }</item>\n    <item data-correct=\"4\">Usuń zmienną i użyj samej anonimowej funkcji strzałkowej tam, gdzie potrzebna jest wartość: (imie) =&gt; { ... }</item>\n    <item data-correct=\"2\">Przenieś nazwę do zmiennej const i zamień definicję na wyrażenie funkcyjne: const powitaj = function(imie) { ... };</item>\n  </data-sortable-list>"
-  },
-  {
-    "type": "data-sortable-list",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach.md",
-    "lessonTitle": "Kolekcje elementów - querySelectorAll i pętla forEach",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html",
-    "html": "<data-sortable-list title=\"Przepływ wykonania: od querySelectorAll do ostatniej iteracji forEach\">\n  <item data-correct=\"3\">Iteracja 1: silnik podstawia element [0] pod parametr karta i wykonuje ciało funkcji strzałkowej</item>\n  <item data-correct=\"1\">Wywołanie document.querySelectorAll(\".karta\") skanuje DOM i zwraca kolekcję NodeList (np. 3 elementy)</item>\n  <item data-correct=\"5\">Iteracja 3: silnik podstawia element [2] pod parametr karta i wykonuje ciało funkcji strzałkowej</item>\n  <item data-correct=\"2\">Wywołanie karty.forEach(...) rozpoczyna przeglądanie kolekcji od indeksu 0</item>\n  <item data-correct=\"6\">Brak kolejnych pozycji w NodeList: pętla kończy działanie i kod przechodzi do kolejnej instrukcji</item>\n  <item data-correct=\"4\">Iteracja 2: silnik podstawia element [1] pod parametr karta i wykonuje ciało funkcji strzałkowej</item>\n</data-sortable-list>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 0/Synteza - querySelectorAll, forEach i addEventListener.md",
-    "lessonTitle": "Synteza - querySelectorAll, forEach i addEventListener",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html",
-    "html": "<data-connection-matcher title=\"Dopasuj fragment kodu do jego roli i momentu wykonania\">\n  <div class=\"cmw-item\" data-left=\"document.querySelectorAll('.tab')\" data-right=\"Pobiera kolekcję NodeList ze wszystkimi zakładkami na stronie\"></div>\n  <div class=\"cmw-item\" data-left=\"Zewnętrzna funkcja w forEach\" data-right=\"Uruchamia się raz przy starcie skryptu, aby podpiąć zdarzenia do każdego elementu\"></div>\n  <div class=\"cmw-item\" data-left=\"Wewnętrzna funkcja w addEventListener\" data-right=\"Czeka w pamięci i uruchamia się dopiero po kliknięciu konkretnego elementu\"></div>\n  <div class=\"cmw-item\" data-left=\"el.dataset.opis\" data-right=\"Odczytuje wartość tekstową z atrybutu HTML data-opis klikniętego elementu\"></div>\n  <div class=\"cmw-item\" data-left=\"tabs.forEach((t) => t.classList.remove('active'))\" data-right=\"Czyści stan zaznaczenia ze wszystkich zakładek przed podświetleniem nowej\"></div>\n  <div class=\"cmw-item\" data-left=\"Number(el.dataset.cena)\" data-right=\"Konwertuje tekst z atrybutu data-cena na liczbę gotową do sumowania\"></div>\n</data-connection-matcher>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 0/Zdarzenia i addEventListener na żywym DOM.md",
-    "lessonTitle": "Zdarzenia i addEventListener na żywym DOM",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20na%20%C5%BCywym%20DOM.html",
-    "html": "<data-connection-matcher title=\"Połącz zdarzenie lub metodę z jej rolą w aplikacji\">\n    <div class=\"cmw-item\" data-left=\"Zdarzenie 'input'\" data-right=\"Uruchamia się przy każdej wpisanej lub usuniętej literze w polu\"></div>\n    <div class=\"cmw-item\" data-left=\"Zdarzenie 'submit'\" data-right=\"Rejestruje się na znaczniku form, aby obsłużyć wysłanie formularza\"></div>\n    <div class=\"cmw-item\" data-left=\"event.preventDefault()\" data-right=\"Blokuje domyślne przeładowanie strony przy wysłaniu formularza\"></div>\n    <div class=\"cmw-item\" data-left=\"event.target.value\" data-right=\"Zwraca bieżący tekst z pola wejściowego, które wywołało zdarzenie\"></div>\n    <div class=\"cmw-item\" data-left=\"btn.addEventListener('click', fn())\" data-right=\"Błąd: uruchamia fn natychmiast przy starcie i przekazuje undefined\"></div>\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 1/Kalkulator kosztów i rzutowanie typów.md",
-    "lessonTitle": "Kalkulator kosztów i rzutowanie typów",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html",
-    "html": "<data-quiz>\r\n    <question>\r\nCo się stanie, gdy zarejestrujesz zdarzenie w taki sposób: przycisk.addEventListener(\"click\", wyswietlKomunikat()); ?\r\n    </question>\r\n    <options>\r\n      <option correct>Funkcja wykona się natychmiast przy starcie, a po kliknięciu nic się nie stanie</option>\r\n      <option>Przeglądarka zgłosi błąd składniowy i natychmiast przerwie wykonywanie całego skryptu</option>\r\n      <option>Kod zadziała w pełni poprawnie, ponieważ nawiasy są wymagane po każdej nazwie funkcji</option>\r\n      <option>Funkcja zostanie zarejestrowana prawidłowo, lecz uruchomi się dopiero po resecie strony</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nZwróć uwagę na to, co robi operator nawiasów () w języku JavaScript: wywołuje funkcję w miejscu zapisu i zwraca jej wynik do metody addEventListener.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nBrawo! Nawiasy () natychmiast uruchamiają funkcję. Aby funkcja czekała na kliknięcie, musimy przekazać referencję do niej (samą nazwę bez nawiasów) lub opakować ją w funkcję strzałkową.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 1/Kalkulator kosztów i rzutowanie typów.md",
-    "lessonTitle": "Kalkulator kosztów i rzutowanie typów",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html",
-    "html": "<data-quiz>\r\n    <question>\r\nJaki wynik wyświetli w konsoli poniższa operacja: console.log(\"100\" - \"20\" + \"10\"); ?\r\n    </question>\r\n    <options>\r\n      <option correct>\"8010\" - odejmowanie daje liczbę 80, a plus dokleja tekst \"10\"</option>\r\n      <option>90 - wszystkie trzy wartości zostaną automatycznie sparsowane na liczby</option>\r\n      <option>\"100-2010\" - silnik zachowa operacje na stringach jako jeden długi tekst</option>\r\n      <option>NaN - próba odjęcia liczby od napisu natychmiast wygeneruje błąd typu</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPrzeanalizuj kolejność działań od lewej do prawej: najpierw wykonuje się (\"100\" - \"20\"), a do wyniku tego działania dodawany jest ciąg \"10\".\r\n    </div>\r\n    <div data-hint=\"success\">\r\nZnakomicie! Działania wykonują się od lewej do prawej: (\"100\" - \"20\") daje liczbę 80. Następnie 80 + \"10\" napotyka tekst i wykonuje konkatenację, tworząc napis \"8010\". To jaskrawy dowód na to, dlaczego niejawna konwersja jest niebezpieczna.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 1/Kalkulator kosztów i rzutowanie typów.md",
-    "lessonTitle": "Kalkulator kosztów i rzutowanie typów",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html",
-    "html": "<data-connection-matcher title=\"Dopasuj zachowanie metod konwersji\">\r\n    <div class=\"cmw-item\" data-left=\"Number('45.90 zł')\" data-right=\"Zwraca NaN, ponieważ wymaga czystej liczby w całym napisie\"></div>\r\n    <div class=\"cmw-item\" data-left=\"parseFloat('45.90 zł')\" data-right=\"Zwraca 45.9, czytając ułamek od lewej i ignorując jednostkę\"></div>\r\n    <div class=\"cmw-item\" data-left=\"parseInt('45.90 zł', 10)\" data-right=\"Zwraca 45, obcinając część po kropce dziesiętnej\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Number('')\" data-right=\"Zwraca 0 w przypadku pustego ciągu tekstowego\"></div>\r\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 1/Zużycie materiałów i zaokrąglanie liczb.md",
-    "lessonTitle": "Zużycie materiałów i zaokrąglanie liczb",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html",
-    "html": "<data-quiz>\r\n    <question>\r\nOrganizujesz transport dla 45 pracowników. Każdy bus mieści maksymalnie 10 osób. Które wyrażenie poprawnie wyliczy liczbę busów?\r\n    </question>\r\n    <options>\r\n      <option correct>Math.ceil(45 / 10) - da 5 busów, dzięki czemu nikt nie zostanie na przystanku</option>\r\n      <option>Math.floor(45 / 10) - da 4 busy, co w zupełności wystarczy dla większości załogi</option>\r\n      <option>Math.round(45 / 10) - da 4 busy, ponieważ ułamek 0.5 zaokrągla się w stronę zera</option>\r\n      <option>parseInt(45 / 10, 10) - da 4 busy, obcinając nadmiar osób bez wywoływania błędów</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nZastanów się: jeśli zamówisz 4 busy, zabierzesz 40 osób. Co stanie się z pozostałymi 5 pracownikami?\r\n    </div>\r\n    <div data-hint=\"success\">\r\nDoskonale! Dzielenie 45 / 10 daje 4.5. Tylko Math.ceil zaokrągli tę wartość do 5, zapewniając miejsce dla każdego pasażera.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 1/Zużycie materiałów i zaokrąglanie liczb.md",
-    "lessonTitle": "Zużycie materiałów i zaokrąglanie liczb",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html",
-    "html": "<data-connection-matcher title=\"Dopasuj funkcję Math do jej wyniku\">\r\n    <div class=\"cmw-item\" data-left=\"Math.ceil(8.01)\" data-right=\"Zwraca 9 (najmniejsza całkowita większa od ułamka)\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Math.floor(8.99)\" data-right=\"Zwraca 8 (największa całkowita mniejsza od ułamka)\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Math.ceil(8.00)\" data-right=\"Zwraca 8 (wartość całkowita pozostaje nienaruszona)\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Math.round(8.49)\" data-right=\"Zwraca 8 (część ułamkowa poniżej 0.5 ściąga w dół)\"></div>\r\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 2/Grupy opcji radio i cenniki wariantowe.md",
-    "lessonTitle": "Grupy opcji radio i cenniki wariantowe",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html",
-    "html": "<data-quiz>\r\n    <question>\r\nCo zwróci document.querySelector('input[name=\"fryzura\"]:checked'), jeśli użytkownik nie zaznaczył żadnego przycisku?\r\n    </question>\r\n    <options>\r\n      <option correct>Zwróci wartość null, ponieważ żaden element nie spełnia warunku selektora</option>\r\n      <option>Zwróci pusty ciąg tekstowy \"\", oznaczający brak wpisanej treści w polu</option>\r\n      <option>Zgłosi błąd TypeError z informacją o braku aktywnej kontrolki w formularzu</option>\r\n      <option>Zwróci pierwszy element z grupy jako domyślnie zaznaczony przycisk radiowy</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPamiętaj o tym, jak zachowuje się metoda querySelector: gdy w dokumencie nie ma elementu spełniającego podane kryteria, metoda zawsze zwraca pustą referencję null.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nDokładnie! querySelector zwraca null, gdy nic nie pasuje do selektora. Dlatego próba odczytania .value bez sprawdzenia warunkiem if spowodowałaby błąd wykonania skryptu.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 2/Grupy opcji radio i cenniki wariantowe.md",
-    "lessonTitle": "Grupy opcji radio i cenniki wariantowe",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html",
-    "html": "<data-connection-matcher title=\"Elementy składowe instrukcji switch\">\r\n    <div class=\"cmw-item\" data-left=\"case 'wariant':\" data-right=\"Definiuje punkt wejścia dla konkretnej dopasowanej wartości\"></div>\r\n    <div class=\"cmw-item\" data-left=\"break;\" data-right=\"Przerywa wykonywanie bloku switch i zapobiega fall-through\"></div>\r\n    <div class=\"cmw-item\" data-left=\"default:\" data-right=\"Wykonuje się awaryjnie, gdy żaden case nie został dopasowany\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Pominięcie break\" data-right=\"Powoduje bezwarunkowe wykonanie kodu w kolejnych gałęziach case\"></div>\r\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 2/Wielokrotny wybór i akumulatory sumujące.md",
-    "lessonTitle": "Wielokrotny wybór i akumulatory sumujące",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html",
-    "html": "<data-quiz>\r\n    <question>\r\nGdzie należy zadeklarować i wyzerować zmienną akumulatora sumującego opcje po kliknięciu przycisku?\r\n    </question>\r\n    <options>\r\n      <option correct>Wewnątrz funkcji obsługującej kliknięcie, aby każda kalkulacja startowała od zera</option>\r\n      <option>Poza funkcją w zasięgu globalnym, aby zachować wartość sumy między przeładowaniami</option>\r\n      <option>W osobnym pliku konfiguracyjnym, aby zapobiec modyfikacji wartości przez przeglądarkę</option>\r\n      <option>Bezpośrednio w atrybucie znacznika HTML, aby uniknąć tworzenia zmiennych w pamięci</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nZastanów się: co stanie się z wartością zmiennej, gdy użytkownik kliknie przycisk kilkukrotnie bez odświeżania strony?\r\n    </div>\r\n    <div data-hint=\"success\">\r\nWspaniale! Zmienna lokalna wewnątrz funkcji jest tworzona na nowo przy każdym kliknięciu. Gwarantuje to, że wielokrotne wciskanie przycisku nie będzie dublować naliczonego rachunku.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 2/Wielokrotny wybór i akumulatory sumujące.md",
-    "lessonTitle": "Wielokrotny wybór i akumulatory sumujące",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html",
-    "html": "<data-connection-matcher title=\"Właściwości pól wyboru checkbox\">\r\n    <div class=\"cmw-item\" data-left=\"checkbox.checked\" data-right=\"Zwraca wartość boolean true lub false w zależności od zaznaczenia\"></div>\r\n    <div class=\"cmw-item\" data-left=\"checkbox.value\" data-right=\"Zwraca wartość atrybutu (domyślnie 'on'), niezależnie od zaznaczenia\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Akumulator wewnątrz funkcji\" data-right=\"Gwarantuje bezpieczne zerowanie sumy przed każdym przeliczeniem\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Akumulator w zasięgu globalnym\" data-right=\"Powoduje błędne kumulowanie kwot przy wielokrotnych kliknięciach\"></div>\r\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 3/Analiza tekstu i dynamiczne style CSS.md",
-    "lessonTitle": "Analiza tekstu i dynamiczne style CSS",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html",
-    "html": "<data-quiz>\r\n    <question>\r\nJak poprawnie zmienić kolor tła elementu w JavaScript za pomocą właściwości style?\r\n    </question>\r\n    <options>\r\n      <option correct>element.style.backgroundColor = \"red\" (zapis w notacji camelCase)</option>\r\n      <option>element.style.background-color = \"red\" (zapis z tradycyjnym myślnikiem CSS)</option>\r\n      <option>element.style.background_color = \"red\" (zapis w notacji ze znakiem podkreślenia)</option>\r\n      <option>element.style[\"background color\"] = \"red\" (zapis ze spacją oddzielającą słowa)</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPamiętaj, że w JavaScript myślnik jest operatorem matematycznym odejmowania, dlatego właściwości CSS pisane z myślnikiem zastępujemy notacją camelCase z wielką literą.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nDoskonale! Notacja camelCase (np. backgroundColor, fontSize) to jedyny poprawny sposób bezpośredniego odwoływania się do wielowyrazowych stylów CSS przez obiekt style.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 3/Analiza tekstu i dynamiczne style CSS.md",
-    "lessonTitle": "Analiza tekstu i dynamiczne style CSS",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html",
-    "html": "<data-connection-matcher title=\"Właściwości i metody ciągów znaków\">\r\n    <div class=\"cmw-item\" data-left=\"tekst.length\" data-right=\"Zwraca całkowitą liczbę znaków w danym ciągu tekstowym\"></div>\r\n    <div class=\"cmw-item\" data-left=\"/\\d/.test(tekst)\" data-right=\"Sprawdza, czy w tekście znajduje się przynajmniej jedna cyfra\"></div>\r\n    <div class=\"cmw-item\" data-left=\"tekst.toUpperCase()\" data-right=\"Zwraca nową kopię napisu zapisaną wyłącznie wielkimi literami\"></div>\r\n    <div class=\"cmw-item\" data-left=\"tekst[0]\" data-right=\"Umożliwia bezpośredni odczyt pierwszego znaku w danym ciągu\"></div>\r\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 3/Dynamiczne filtry graficzne CSS i suwaki.md",
-    "lessonTitle": "Dynamiczne filtry graficzne CSS i suwaki",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html",
-    "html": "<data-quiz>\r\n  <question>\r\nKtóre zdarzenie JavaScript należy przypisać do suwaka `range`, aby filtr aktualizował się w czasie rzeczywistym podczas przeciągania?\r\n  </question>\r\n  <options>\r\n    <option correct>Zdarzenie `input`, bo jest wyzwalane natychmiast przy każdym przesunięciu</option>\r\n    <option>Zdarzenie `change`, bo wysyła powiadomienie dopiero po puszczeniu suwaka</option>\r\n    <option>Zdarzenie `select`, bo informuje silnik o aktywnym zaznaczeniu elementu</option>\r\n    <option>Zdarzenie `blur`, bo przelicza styl dopiero po opuszczeniu kontrolki</option>\r\n  </options>\r\n</data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 3/Dynamiczne filtry graficzne CSS i suwaki.md",
-    "lessonTitle": "Dynamiczne filtry graficzne CSS i suwaki",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html",
-    "html": "<data-connection-matcher title=\"Dopasuj funkcję CSS filter do jej wizualnego efektu\">\r\n  <div class=\"cmw-item\" data-left=\"`blur(6px)`\" data-right=\"Zmiękcza krawędzie i rozmywa detale obrazu\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`grayscale(100%)`\" data-right=\"Usuwa barwy tworząc czarno-biały kadr\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`invert(100%)`\" data-right=\"Odwraca składowe RGB tworząc efekt negatywu\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`brightness(150%)`\" data-right=\"Wzmacnia intensywność światła rozjaśniając scenę\"></div>\r\n</data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 3/Paski postępu i zdarzenia formularzy.md",
-    "lessonTitle": "Paski postępu i zdarzenia formularzy",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html",
-    "html": "<data-quiz>\r\n    <question>\r\nKiedy przeglądarka wywołuje zdarzenie blur na elemencie formularza?\r\n    </question>\r\n    <options>\r\n      <option correct>W momencie, gdy pole traci fokus (użytkownik klika poza pole lub przechodzi dalej)</option>\r\n      <option>W momencie, gdy użytkownik wciska klawisz Enter wewnątrz edytowanego pola tekstowego</option>\r\n      <option>W momencie, gdy kursor myszy znajdzie się nad obszarem edycyjnym danej kontrolki</option>\r\n      <option>W momencie, gdy treść pola zostanie całkowicie usunięta przez użytkownika formularza</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPomyśl o angielskim słowie blur (rozmycie/utrata ostrości). Oznacza ono przeciwieństwo skupienia uwagi (focus).\r\n    </div>\r\n    <div data-hint=\"success\">\r\nZnakomicie! Zdarzenie blur następuje w momencie utraty skupienia. To standardowy moment na weryfikację poprawności danych i odświeżenie wskaźników postępu.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 3/Paski postępu i zdarzenia formularzy.md",
-    "lessonTitle": "Paski postępu i zdarzenia formularzy",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html",
-    "html": "<data-connection-matcher title=\"Zdarzenia formularza i ich przeznaczenie\">\r\n    <div class=\"cmw-item\" data-left=\"focus\" data-right=\"Uruchamia się w chwili aktywacji pola (kliknięcie lub przejście Tab)\"></div>\r\n    <div class=\"cmw-item\" data-left=\"blur\" data-right=\"Uruchamia się w chwili opuszczenia kontrolki i utraty skupienia\"></div>\r\n    <div class=\"cmw-item\" data-left=\"input\" data-right=\"Uruchamia się na żywo przy każdej modyfikacji pojedynczego znaku\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Math.min(100, x)\" data-right=\"Zabezpiecza wartość liczbową przed przekroczeniem górnego limitu 100\"></div>\r\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 4/Karuzela zdjęć i cykliczne indeksowanie.md",
-    "lessonTitle": "Karuzela zdjęć i cykliczne indeksowanie",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html",
-    "html": "<data-quiz>\r\n    <question>\r\nCo zwróci wyrażenie zdjecia[zdjecia.length] dla 7-elementowej tablicy w JavaScript?\r\n    </question>\r\n    <options>\r\n      <option correct>Zwróci wartość undefined, ponieważ ostatni poprawny indeks to length - 1</option>\r\n      <option>Zwróci ostatni element tablicy, ponieważ długość wskazuje na koniec kolekcji</option>\r\n      <option>Zgłosi błąd IndexError i natychmiast zatrzyma wykonywanie całego skryptu</option>\r\n      <option>Zwróci pierwszy element z tablicy, automatycznie zawijając indeks do zera</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPamiętaj o przesunięciu: tablica o 7 elementach ma indeksy od 0 do 6. Indeks o numerze 7 leży już poza granicami tablicy.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nŚwietnie! Tablica o długości 7 posiada elementy pod indeksami 0, 1, 2, 3, 4, 5, 6. Indeks o numerze 7 nie istnieje i odpytanie go zwraca wartość undefined.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 4/Karuzela zdjęć i cykliczne indeksowanie.md",
-    "lessonTitle": "Karuzela zdjęć i cykliczne indeksowanie",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html",
-    "html": "<data-connection-matcher title=\"Operacje indeksowania na tablicach\">\r\n    <div class=\"cmw-item\" data-left=\"tablica[0]\" data-right=\"Odczytuje pierwszy element znajdujący się na początku kolekcji\"></div>\r\n    <div class=\"cmw-item\" data-left=\"tablica[tablica.length - 1]\" data-right=\"Bezpiecznie odczytuje ostatni istniejący element w tablicy\"></div>\r\n    <div class=\"cmw-item\" data-left=\"indeks >= tablica.length\" data-right=\"Warunek wykrywający przekroczenie prawego krańca tablicy\"></div>\r\n    <div class=\"cmw-item\" data-left=\"indeks < 0\" data-right=\"Warunek wykrywający spadek poniżej pierwszego elementu tablicy\"></div>\r\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 5/Dynamiczne listy i manipulacja drzewem DOM.md",
-    "lessonTitle": "Dynamiczne listy i manipulacja drzewem DOM",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html",
-    "html": "<data-quiz>\r\n    <question>\r\nDlaczego dołączanie elementów przez createElement i appendChild jest lepsze niż dopisywanie innerHTML += ?\r\n    </question>\r\n    <options>\r\n      <option correct>appendChild nie niszczy istniejących węzłów ani ich podpiętych nasłuchiwaczy zdarzeń</option>\r\n      <option>appendChild automatycznie zapisuje dane w pamięci podręcznej przeglądarki użytkownika</option>\r\n      <option>Dopisywanie innerHTML += działa wyłącznie na serwerze i jest ignorowane przez przeglądarkę</option>\r\n      <option>Dopisywanie innerHTML += wymaga podania adresu URL bazy danych przed modyfikacją drzewa</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nZastanów się, co dzieje się z węzłami potomnymi, gdy nadpisujesz cały kod HTML rodzica operatorem +=.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nZnakomicie! innerHTML += niszczy i parsuje od nowa całą zawartość kontenera. appendChild operuje bezpośrednio na obiektach w pamięci RAM, dołączając tylko nowy element.\r\n    </div>\r\n  </data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 5/Dynamiczne listy i manipulacja drzewem DOM.md",
-    "lessonTitle": "Dynamiczne listy i manipulacja drzewem DOM",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html",
-    "html": "<data-connection-matcher title=\"Metody manipulacji drzewem DOM\">\r\n    <div class=\"cmw-item\" data-left=\"document.createElement('li')\" data-right=\"Tworzy w pamięci przeglądarki nowy, jeszcze niepodpięty element\"></div>\r\n    <div class=\"cmw-item\" data-left=\"rodzic.appendChild(dziecko)\" data-right=\"Wpina istniejący element na sam koniec wskazanego węzła rodzica\"></div>\r\n    <div class=\"cmw-item\" data-left=\"kontener.innerHTML = ''\" data-right=\"Błyskawicznie usuwa wszystkie dzieci z wnętrza danego elementu\"></div>\r\n    <div class=\"cmw-item\" data-left=\"element.getAttribute('data-danie')\" data-right=\"Odczytuje wartość niestandardowego atrybutu zapisanego w HTML\"></div>\r\n  </data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 5/Pamięć podręczna localStorage i trwałość danych.md",
-    "lessonTitle": "Pamięć podręczna localStorage i trwałość danych",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html",
-    "html": "<data-quiz>\r\n  <question>\r\nCo zwraca wywołanie metody `localStorage.getItem(\"wynik\")`, jeśli klucz `\"wynik\"` nigdy wcześniej nie został zapisany w przeglądarce?\r\n  </question>\r\n  <options>\r\n    <option correct>Wartość `null`, oznaczającą brak wpisu pod wskazanym kluczem w magazynie</option>\r\n    <option>Pusty łańcuch znaków `\"\"`, ponieważ magazyn zawsze zwraca typ String</option>\r\n    <option>Wartość liczbową `0`, aby umożliwić bezpieczne operacje matematyczne</option>\r\n    <option>Wartość `undefined`, tak jak przy próbie odczytu nieistniejącej własności obiektu</option>\r\n  </options>\r\n</data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 5/Pamięć podręczna localStorage i trwałość danych.md",
-    "lessonTitle": "Pamięć podręczna localStorage i trwałość danych",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html",
-    "html": "<data-connection-matcher title=\"Dopasuj operację na localStorage do jej przeznaczenia\">\r\n  <div class=\"cmw-item\" data-left=\"`localStorage.setItem('k', 'v')`\" data-right=\"Zapisuje lub aktualizuje wartość tekstową pod kluczem\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`localStorage.getItem('k')`\" data-right=\"Odczytuje ciąg znaków lub zwraca null w razie braku wpisu\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`localStorage.removeItem('k')`\" data-right=\"Usuwa wyłącznie wskazany klucz z magazynu domeny\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`localStorage.clear()`\" data-right=\"Usuwa bezpowrotnie wszystkie klucze zapisane w danej domenie\"></div>\r\n</data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 6/Plansza do gry i maszyna stanów tury.md",
-    "lessonTitle": "Plansza do gry i maszyna stanów tury",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html",
-    "html": "<data-quiz>\r\n  <question>\r\nW jaki sposób najskuteczniej zapobiec nadpisaniu komórki, w której gracz postawił już swój znak?\r\n  </question>\r\n  <options>\r\n    <option correct>Sprawdzić przed zmianą grafiki, czy źródło obrazu wskazuje na puste pole `nic.png`</option>\r\n    <option>Usunąć całą tabelę z drzewa DOM i zbudować ją na nowo po każdym kliknięciu</option>\r\n    <option>Wywołać funkcję `switchTurn()` przed wstawieniem nowego symbolu graficznego</option>\r\n    <option>Ustawić styl `pointer-events: none` na całym nadrzędnym elemencie tabeli</option>\r\n  </options>\r\n</data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 6/Plansza do gry i maszyna stanów tury.md",
-    "lessonTitle": "Plansza do gry i maszyna stanów tury",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html",
-    "html": "<data-connection-matcher title=\"Dopasuj zdarzenie w grze do operacji na stanie lub modelu DOM\">\r\n  <div class=\"cmw-item\" data-left=\"Kliknięcie w pole z `nic.png` przy turze `o`\" data-right=\"Podmiana na `o.png` i przekazanie tury graczowi `x`\"></div>\r\n  <div class=\"cmw-item\" data-left=\"Kliknięcie w pole z `o.png` lub `x.png`\" data-right=\"Zignorowanie akcji i brak jakichkolwiek zmian na planszy\"></div>\r\n  <div class=\"cmw-item\" data-left=\"Przełączenie tury na gracza `x`\" data-right=\"Ukrycie lewego panelu gracza `o` i aktywacja panelu `x`\"></div>\r\n  <div class=\"cmw-item\" data-left=\"Kliknięcie przycisku `Zresetuj grę`\" data-right=\"Przywrócenie `nic.png` we wszystkich komórkach i tury gracza `o`\"></div>\r\n</data-connection-matcher>"
-  },
-  {
-    "type": "data-quiz",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 7/Techniki Drag and Drop i przeciąganie elementów.md",
-    "lessonTitle": "Techniki Drag and Drop i przeciąganie elementów",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html",
-    "html": "<data-quiz>\r\n  <question>\r\nCo się stanie, jeśli w zdarzeniu `dragover` strefy docelowej pominiesz wywołanie `event.preventDefault()`?\r\n  </question>\r\n  <options>\r\n    <option correct>Zdarzenie `drop` w ogóle się nie wykona, a kursor wskaże brak zgody na upuszczenie</option>\r\n    <option>Element zostanie automatycznie zduplikowany w obu kontenerach jednocześnie</option>\r\n    <option>Przeglądarka wyświetli systemowe okno dialogowe z pytaniem o potwierdzenie transferu</option>\r\n    <option>Strona odświeży się do stanu początkowego, gubiąc bieżący stan drzewa DOM</option>\r\n  </options>\r\n</data-quiz>"
-  },
-  {
-    "type": "data-connection-matcher",
-    "course": "wprowadzenie-do-javascript",
-    "file": "wprowadzenie-do-javascript/Pages/Moduł 7/Techniki Drag and Drop i przeciąganie elementów.md",
-    "lessonTitle": "Techniki Drag and Drop i przeciąganie elementów",
-    "lessonUrl": "/courses/wprowadzenie-do-javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html",
-    "html": "<data-connection-matcher title=\"Dopasuj zdarzenie Drag and Drop do jego roli w procesie przenoszenia\">\r\n  <div class=\"cmw-item\" data-left=\"`dragstart`\" data-right=\"Zapisuje identyfikator chwyconego elementu w obiekcie dataTransfer\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`dragover`\" data-right=\"Wymaga preventDefault w celu odblokowania strefy docelowej\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`drop`\" data-right=\"Odczytuje dane i przenosi węzeł za pomocą metody appendChild\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`dragleave`\" data-right=\"Usuwa wizualne podświetlenie strefy gdy kursor ją opuszcza\"></div>\r\n</data-connection-matcher>"
-  },
-  {
     "type": "data-connection-matcher",
     "course": "web-frontend",
     "file": "web-frontend/Pages/Moduł 0/Architektura Sieci i Fundamenty.md",
@@ -2678,5 +2430,309 @@
     "lessonTitle": "Psychologia UX",
     "lessonUrl": "/courses/web-frontend/Pages/working/Modu%C5%82%203/Psychologia%20UX.html",
     "html": "<data-quiz>\r\n    <question>\r\n      Jakie działanie projektowe jest bezpośrednim zastosowaniem Prawa Hicka w sklepie internetowym?\r\n    </question>\r\n    <options>\r\n      <item>Dodanie 50 różnych filtrów produktów w jednym rozwiniętym oknie bez podziału na kategorie.</item>\r\n      <item correct>Podzielenie wielostopniowego procesu zamawiania (Checkout) na krótkie, zrozumiałe kroki z ograniczoną liczbą pól do wypełnienia w danym momencie.</item>\r\n      <item>Użycie jaskrawego tła pod wszystkimi nagłówkami tekstu.</item>\r\n    </options>\r\n    <div data-hint=\"error\">\r\n      Zastanów się: Prawo Hicka mówi, że im więcej wyborów dajesz naraz, tym dłużej użytkownik zastanawia się lub porzuca proces.\r\n    </div>\r\n    <div data-hint=\"success\">\r\n      Wyśmienita odpowiedź! Ograniczenie liczby decyzyjnych pól na jednym ekranie redukuje obciążenie poznawcze i podnosi konwersję.\r\n    </div>\r\n  </data-quiz>"
+  },
+  {
+    "type": "data-sortable-list",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Anatomia Malware - typy, ładunek i wektory zakażenia.md",
+    "lessonTitle": "Anatomia Malware - typy, ładunek i wektory zakażenia",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/Anatomia%20Malware%20-%20typy%2C%20%C5%82adunek%20i%20wektory%20zaka%C5%BCenia.html",
+    "html": "<data-sortable-list title=\"Ułóż etapy wieloetapowej infekcji w kolejności chronologicznej\">\n    <item data-correct=\"3\">Stager łączy się z serwerem atakującego i pobiera właściwy ładunek</item>\n    <item data-correct=\"1\">Wektor zakażenia dostarcza fałszywy plik przez e-mail lub USB</item>\n    <item data-correct=\"4\">Payload szyfruje dysk lub wykrada hasła z przeglądarki</item>\n    <item data-correct=\"2\">Dropper uruchamia się po kliknięciu użytkownika i startuje lekki skrypt</item>\n  </data-sortable-list>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Anatomia Malware - typy, ładunek i wektory zakażenia.md",
+    "lessonTitle": "Anatomia Malware - typy, ładunek i wektory zakażenia",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/Anatomia%20Malware%20-%20typy%2C%20%C5%82adunek%20i%20wektory%20zaka%C5%BCenia.html",
+    "html": "<data-connection-matcher title=\"Dopasuj zachowanie z logów do klasy Malware\">\n    <item left=\"Skanuje sieć lokalną i kopiuje się na 40 komputerów bez klikania\" right=\"Robak (samodzielna propagacja)\"></item>\n    <item left=\"Darmowy konwerter wideo otwierający w tle dostęp atakującemu\" right=\"Trojan (podszywanie się pod program)\"></item>\n    <item left=\"Masowa zmiana plików na *.locked i plik README.txt na pulpicie\" right=\"Ransomware (ładunek szyfrujący)\"></item>\n    <item left=\"Cichy odczyt zapisanych haseł przeglądarki i wysyłka w sieć\" right=\"Spyware / Infostealer (kradzież danych)\"></item>\n    <item left=\"Skrypt z makra pobierający właściwy plik binarny z obcego IP\" right=\"Stager (etap pośredni)\"></item>\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Etyka, granice prawa i zasada sandboxa.md",
+    "lessonTitle": "Etyka, granice prawa i zasada sandboxa",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/Etyka%2C%20granice%20prawa%20i%20zasada%20sandboxa.html",
+    "html": "<data-connection-matcher title=\"Dopasuj działanie do jego oceny prawno-etycznej\">\n    <item left=\"Skaner podatności na stronie sklepu bez umowy, w dobrych intencjach\" right=\"Naruszenie prawa: brak pisemnej zgody (Scope / RoE)\"></item>\n    <item left=\"Test na staging.klient.pl w oknie 22:00-02:00 zgodnie z umową\" right=\"Działanie legalne: mieści się w In-Scope i oknie czasowym\"></item>\n    <item left=\"Przypadkowe odkrycie błędu, przerwanie działań i zgłoszenie do CERT Polska\" right=\"Prawidłowa procedura Responsible Disclosure\"></item>\n    <item left=\"Test bramki płatności zewnętrznej firmy podpiętej do sklepu klienta\" right=\"Przekroczenie Out-of-Scope: ryzyko odpowiedzialności karnej\"></item>\n    <item left=\"Test przeciążeniowy na własnym odizolowanym serwerze domowym\" right=\"Działanie legalne: pełna własność bez wpływu na osoby trzecie\"></item>\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-sortable-list",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Etyka, granice prawa i zasada sandboxa.md",
+    "lessonTitle": "Etyka, granice prawa i zasada sandboxa",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/Etyka%2C%20granice%20prawa%20i%20zasada%20sandboxa.html",
+    "html": "<data-sortable-list title=\"Ułóż bezpieczną procedurę przygotowania VM przed analizą próbki\">\n    <item data-correct=\"4\">Wyłącz Shared Folders, Shared Clipboard oraz Drag and Drop</item>\n    <item data-correct=\"1\">Zainstaluj czysty system gościa (Guest) i zaktualizuj hiperwizor</item>\n    <item data-correct=\"6\">Wnieś próbkę na obrazie ISO tylko do odczytu, zbadaj ją i przywróć Snapshot</item>\n    <item data-correct=\"3\">Przełącz sieć z Bridged/NAT na Internal-Isolated lub odłącz kartę</item>\n    <item data-correct=\"5\">Zapisz czysty Snapshot przed uruchomieniem próbki</item>\n    <item data-correct=\"2\">Upewnij się, że na maszynie gościa nie ma żadnych Twoich prywatnych danych</item>\n  </data-sortable-list>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Inżynieria społeczna, phishing i Cyber Kill Chain.md",
+    "lessonTitle": "Inżynieria społeczna, phishing i Cyber Kill Chain",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/In%C5%BCynieria%20spo%C5%82eczna%2C%20phishing%20i%20Cyber%20Kill%20Chain.html",
+    "html": "<data-connection-matcher title=\"Dopasuj przynętę do kanału ataku i dźwigni psychologicznej\">\n    <item left=\"SMS: paczka wraca za 2h, dopłać 1,50 zł pod linkiem\" right=\"Smishing wykorzystujący pilność\"></item>\n    <item left=\"Telefon rzekomego analityka banku o kradzieży pieniędzy\" right=\"Vishing wykorzystujący strach\"></item>\n    <item left=\"E-mail z nazwiskiem Twojego szefa i prośbą o pilny przelew\" right=\"Spear phishing wykorzystujący autorytet\"></item>\n    <item left=\"PDF z samym kodem QR do potwierdzenia logowania dwuskładnikowego (2FA)\" right=\"Quishing omijający filtry linków\"></item>\n    <item left=\"Masowy e-mail Lista_podwyzek_2026.zip do całej firmy\" right=\"Phishing wykorzystujący ciekawość i chciwość\"></item>\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-sortable-list",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Inżynieria społeczna, phishing i Cyber Kill Chain.md",
+    "lessonTitle": "Inżynieria społeczna, phishing i Cyber Kill Chain",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/In%C5%BCynieria%20spo%C5%82eczna%2C%20phishing%20i%20Cyber%20Kill%20Chain.html",
+    "html": "<data-sortable-list title=\"Ułóż 7 zdarzeń w kolejności faz Cyber Kill Chain\">\n    <item data-correct=\"4\">Eksploatacja: pracownik uruchamia złośliwe makro w załączniku</item>\n    <item data-correct=\"1\">Rozpoznanie: atakujący zbiera listę pracowników księgowości</item>\n    <item data-correct=\"6\">C2: zainfekowany laptop cyklicznie łączy się z serwerem po rozkazy</item>\n    <item data-correct=\"2\">Uzbrojenie: napastnik tworzy Faktura.docm z ukrytym trojanem</item>\n    <item data-correct=\"7\">Działania na celu: kradzież bazy klientów i szyfrowanie dysków</item>\n    <item data-correct=\"3\">Dostarczenie: celowany e-mail trafia do skrzynki księgowej</item>\n    <item data-correct=\"5\">Instalacja: malware dopisuje klucz autostartu na dysku</item>\n  </data-sortable-list>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Myślenie atakującego, triada CIA i powierzchnia ataku.md",
+    "lessonTitle": "Myślenie atakującego, triada CIA i powierzchnia ataku",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/My%C5%9Blenie%20atakuj%C4%85cego%2C%20triada%20CIA%20i%20powierzchnia%20ataku.html",
+    "html": "<data-connection-matcher title=\"Dopasuj incydent do naruszonego filaru Triady CIA\">\n    <item left=\"Wyciek skanów dowodów osobistych klientów na publiczne forum\" right=\"Naruszenie Poufności (nieuprawniony odczyt)\"></item>\n    <item left=\"Podmiana numeru konta na fakturze przed wysłaniem\" right=\"Naruszenie Integralności (cicha zmiana treści)\"></item>\n    <item left=\"Zaszyfrowanie dysków kasy sklepowej przez Ransomware\" right=\"Naruszenie Dostępności (blokada pracy)\"></item>\n    <item left=\"Ciche dopisanie oceny celującej w e-dzienniku\" right=\"Naruszenie Integralności (zafałszowanie zapisu)\"></item>\n    <item left=\"Zdjęcie ekranu z listą płac zrobione przez osobę postronną\" right=\"Naruszenie Poufności (wyciek informacji)\"></item>\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-sortable-list",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Myślenie atakującego, triada CIA i powierzchnia ataku.md",
+    "lessonTitle": "Myślenie atakującego, triada CIA i powierzchnia ataku",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/My%C5%9Blenie%20atakuj%C4%85cego%2C%20triada%20CIA%20i%20powierzchnia%20ataku.html",
+    "html": "<data-sortable-list title=\"Ułóż etapy profesjonalnego audytu stacji roboczej\">\n    <item data-correct=\"3\">Spisanie podatności (otwarte USB, konto admina, stare wtyczki)</item>\n    <item data-correct=\"1\">Określenie chronionych zasobów i priorytetowego filaru CIA</item>\n    <item data-correct=\"4\">Redukcja powierzchni ataku bez niszczenia Dostępności pracy</item>\n    <item data-correct=\"2\">Wyznaczenie Granicy Zaufania (którędy wchodzą obce dane)</item>\n  </data-sortable-list>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Persystencja i ukrywanie śladów Malware.md",
+    "lessonTitle": "Persystencja i ukrywanie śladów Malware",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/Persystencja%20i%20ukrywanie%20%C5%9Blad%C3%B3w%20Malware.html",
+    "html": "<data-connection-matcher title=\"Dopasuj kotwicę persystencji do jej zachowania\">\n    <item left=\"Folder Autostart (Startup)\" right=\"Zwykły katalog ze skrótami startującymi po zalogowaniu\"></item>\n    <item left=\"Klucz Rejestru Run (HKCU)\" right=\"Wpis w bazie konfiguracji bez potrzeby uprawnień administratora\"></item>\n    <item left=\"Harmonogram Zadań (Task Scheduler)\" right=\"Mechanizm czasowy wskrzeszający zabity proces co 60 sekund\"></item>\n    <item left=\"Usługa systemowa (Windows Service)\" right=\"Proces tła startujący jeszcze przed ekranem logowania\"></item>\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-sortable-list",
+    "course": "cyberbezpieczenstwo",
+    "file": "cyberbezpieczenstwo/Pages/Moduł 0/Persystencja i ukrywanie śladów Malware.md",
+    "lessonTitle": "Persystencja i ukrywanie śladów Malware",
+    "lessonUrl": "/courses/cyberbezpieczenstwo/Pages/Modu%C5%82%200/Persystencja%20i%20ukrywanie%20%C5%9Blad%C3%B3w%20Malware.html",
+    "html": "<data-sortable-list title=\"Ułóż bezpieczną kolejność usuwania infekcji z persystencją\">\n    <item data-correct=\"3\">Zakończenie złośliwego procesu w pamięci RAM</item>\n    <item data-correct=\"1\">Weryfikacja procesu Regułą Trzech Kolumn (ochrona przed BSOD)</item>\n    <item data-correct=\"4\">Usunięcie pliku z dysku i testowy restart hosta</item>\n    <item data-correct=\"2\">Wyłączenie kotwicy persystencji w Harmonogramie lub Autostarcie</item>\n  </data-sortable-list>"
+  },
+  {
+    "type": "data-sortable-list",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 0/Drzewo DOM i document.querySelector.md",
+    "lessonTitle": "Drzewo DOM i document.querySelector",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html",
+    "html": "<data-sortable-list title=\"Ułóż etapy od pobrania HTML do aktualizacji elementu w DOM\">\n    <item data-correct=\"4\">Skrypt modyfikuje właściwość obiektu w pamięci, a przeglądarka natychmiast odrysowuje widok</item>\n    <item data-correct=\"1\">Przeglądarka pobiera tekstowy plik HTML z serwera</item>\n    <item data-correct=\"3\">Skrypt wywołuje document.querySelector(\"#status\") i otrzymuje referencję do węzła (albo null)</item>\n    <item data-correct=\"2\">Parser HTML buduje żywe drzewo obiektów DOM w pamięci RAM</item>\n  </data-sortable-list>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 0/Drzewo DOM i document.querySelector.md",
+    "lessonTitle": "Drzewo DOM i document.querySelector",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html",
+    "html": "<data-connection-matcher title=\"Połącz operację DOM z jej rzeczywistym skutkiem\">\n  <item left=\"`karta.querySelector('.cena')`\" right=\"Szuka pierwszego węzła z klasą cena wyłącznie wewnątrz elementu karta\"></item>\n  <item left=\"`document.querySelector('brak-hasha')`\" right=\"Zwraca null, jeśli nie istnieje znacznik o takiej nazwie\"></item>\n  <item left=\"`el.textContent = '&lt;b&gt;Test&lt;/b&gt;'`\" right=\"Wypisuje dosłowny tekst ze znacznikami, bez parsowania HTML\"></item>\n  <item left=\"`el.classList.toggle('aktywne')`\" right=\"Dodaje klasę aktywne, jeśli jej nie ma, lub usuwa ją, jeśli istnieje\"></item>\n  <item left=\"`przycisk.disabled = false`\" right=\"Odblokowuje przycisk, usuwając stan nieaktywności w DOM\"></item>\n</data-connection-matcher>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 0/Instrukcje warunkowe - if, else i switch.md",
+    "lessonTitle": "Instrukcje warunkowe - if, else i switch",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html",
+    "html": "<data-connection-matcher title=\"Sprawdź się: jaki wynik da każde wyrażenie w JavaScript?\">\n  <div class=\"cmw-item\" data-left=\"&quot;5&quot; === 5\" data-right=\"false (różne typy: string i number)\"></div>\n  <div class=\"cmw-item\" data-left=\"&quot;  abc  &quot;.trim()\" data-right=\"&quot;abc&quot; (usunięte spacje z obu końców)\"></div>\n  <div class=\"cmw-item\" data-left=\"&quot;+48601202303&quot;.startsWith(&quot;+48&quot;)\" data-right=\"true (napis zaczyna się od prefiksu +48)\"></div>\n  <div class=\"cmw-item\" data-left=\"&quot;+48&quot; + &quot;601202303&quot;\" data-right=\"&quot;+48601202303&quot; (konkatenacja napisów)\"></div>\n  <div class=\"cmw-item\" data-left=\"!(5 &gt; 10)\" data-right=\"true (negacja wartości false)\"></div>\n</data-connection-matcher>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 0/Synteza - querySelectorAll, forEach i addEventListener.md",
+    "lessonTitle": "Synteza - querySelectorAll, forEach i addEventListener",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html",
+    "html": "<data-connection-matcher title=\"Dopasuj fragment kodu do jego roli i momentu wykonania\">\n  <item left=\"`document.querySelectorAll('.tab')`\" right=\"Pobiera kolekcję NodeList ze wszystkimi zakładkami na stronie\"></item>\n  <item left=\"Zewnętrzna funkcja w `forEach`\" right=\"Uruchamia się raz przy starcie skryptu, aby podpiąć zdarzenia do każdego elementu\"></item>\n  <item left=\"Wewnętrzna funkcja w `addEventListener`\" right=\"Czeka w pamięci i uruchamia się dopiero po kliknięciu konkretnego elementu\"></item>\n  <item left=\"`el.dataset.opis`\" right=\"Odczytuje wartość tekstową z atrybutu HTML data-opis klikniętego elementu\"></item>\n  <item left=\"`tabs.forEach((t) => t.classList.remove('active'))`\" right=\"Czyści stan zaznaczenia ze wszystkich zakładek przed podświetleniem nowej\"></item>\n  <item left=\"`Number(el.dataset.cena)`\" right=\"Konwertuje tekst z atrybutu data-cena na liczbę gotową do sumowania\"></item>\n</data-connection-matcher>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 0/Zdarzenia i addEventListener w drzewie DOM.md",
+    "lessonTitle": "Zdarzenia i addEventListener w drzewie DOM",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html",
+    "html": "<data-connection-matcher title=\"Połącz zdarzenie lub metodę z jej rolą w aplikacji\">\n  <item left=\"Zdarzenie `input`\" right=\"Uruchamia się przy każdej wpisanej lub usuniętej literze w polu\"></item>\n  <item left=\"Zdarzenie `mouseenter`\" right=\"Uruchamia się, gdy kursor myszy wjeżdża na obszar elementu\"></item>\n  <item left=\"Zdarzenie `submit`\" right=\"Rejestruje się na znaczniku form, aby obsłużyć wysłanie formularza\"></item>\n  <item left=\"`e.preventDefault()`\" right=\"Blokuje domyślne przeładowanie strony przy wysłaniu formularza\"></item>\n  <item left=\"`e.target.value`\" right=\"Zwraca bieżący tekst z pola wejściowego, które wywołało zdarzenie\"></item>\n</data-connection-matcher>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 1/Kalkulator kosztów i rzutowanie typów.md",
+    "lessonTitle": "Kalkulator kosztów i rzutowanie typów",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html",
+    "html": "<data-connection-matcher title=\"Dopasuj wyrażenie konwersji do dokładnej wartości, jaką zwróci silnik JS\">\n    <item left=\"` '40' + '10' `\" right=\"Zwraca napis '4010', bo operator + przy stringu wykonuje konkatenację\"></item>\n    <item left=\"`Number('199.90 zł')`\" right=\"Zwraca NaN, ponieważ Number wymaga czystego zapisu liczby w całym napisie\"></item>\n    <item left=\"`parseFloat('199.90 zł')`\" right=\"Zwraca 199.9, czytając cyfry i kropkę od lewej aż do pierwszego znaku spoza liczby\"></item>\n    <item left=\"`parseInt('199.90', 10)`\" right=\"Zwraca liczbę całkowitą 199, odrzucając kropkę i część ułamkową\"></item>\n    <item left=\"`Number('')` kontra `parseFloat('')`\" right=\"Number zwraca 0 dla pustego napisu, natomiast parseFloat zwraca NaN\"></item>\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 1/Zużycie materiałów i zaokrąglanie liczb.md",
+    "lessonTitle": "Zużycie materiałów i zaokrąglanie liczb",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html",
+    "html": "<data-connection-matcher title=\"Dobierz metodę obiektu Math do rzeczywistego problemu inżynierskiego\">\n    <item left=\"`Math.ceil(powierzchnia / wydajnoscPuszki)`\" right=\"Wylicza liczbę puszek powłoki tak, aby nie zabrakło materiału na końcówkę ściany\"></item>\n    <item left=\"`Math.ceil(103 / 20)`\" right=\"Wylicza, że dla 103 produktów przy 20 na stronę trzeba wygenerować 6 stron paginacji\"></item>\n    <item left=\"`Math.floor(budzet / cenaSztuki)`\" right=\"Wylicza, ile pełnych sztuk towaru można kupić bez przekroczenia posiadanego budżetu\"></item>\n    <item left=\"`Math.round(koszt * 100) / 100`\" right=\"Zaokrągla wynik zmiennoprzecinkowy do najbliższego grosza (2 miejsca po kropce)\"></item>\n    <item left=\"`Math.floor(sekundy / 60)`\" right=\"Wyciąga liczbę pełnych minut z czasu trwania nagrania wyrażonego w sekundach\"></item>\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-sortable-list",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 1/Zużycie materiałów i zaokrąglanie liczb.md",
+    "lessonTitle": "Zużycie materiałów i zaokrąglanie liczb",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html",
+    "html": "<data-sortable-list title=\"Ułóż etapy algorytmu wyliczania liczby opakowań materiału z formularza\">\n    <item data-correct=\"1\">Odczytaj teksty z pól .value i skonwertuj je jawnie na liczby przez parseFloat</item>\n    <item data-correct=\"2\">Zastosuj Guard Clause: jeśli dowolny wymiar jest NaN lub &lt;= 0, wypisz 0 i zakończ funkcję przez return</item>\n    <item data-correct=\"3\">Oblicz dokładną powierzchnię bazową i powiększ ją o ułamek naddatku technologicznego bez zaokrąglania po drodze</item>\n    <item data-correct=\"4\">Podziel całkowite zapotrzebowanie przez wydajność jednego opakowania i wywołaj Math.ceil() na wyniku końcowym</item>\n  </data-sortable-list>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 2/Grupy opcji radio i cenniki wariantowe.md",
+    "lessonTitle": "Grupy opcji radio i cenniki wariantowe",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html",
+    "html": "<data-quiz>\r\n    <question>\r\nCo zwróci document.querySelector('input[name=\"fryzura\"]:checked'), jeśli użytkownik nie zaznaczył żadnego przycisku?\r\n    </question>\r\n    <options>\r\n      <option correct>Zwróci wartość null, ponieważ żaden element nie spełnia warunku selektora</option>\r\n      <option>Zwróci pusty ciąg tekstowy \"\", oznaczający brak wpisanej treści w polu</option>\r\n      <option>Zgłosi błąd TypeError z informacją o braku aktywnej kontrolki w formularzu</option>\r\n      <option>Zwróci pierwszy element z grupy jako domyślnie zaznaczony przycisk radiowy</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPamiętaj o tym, jak zachowuje się metoda querySelector: gdy w dokumencie nie ma elementu spełniającego podane kryteria, metoda zawsze zwraca pustą referencję null.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nDokładnie! querySelector zwraca null, gdy nic nie pasuje do selektora. Dlatego próba odczytania .value bez sprawdzenia warunkiem if spowodowałaby błąd wykonania skryptu.\r\n    </div>\r\n  </data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 2/Grupy opcji radio i cenniki wariantowe.md",
+    "lessonTitle": "Grupy opcji radio i cenniki wariantowe",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html",
+    "html": "<data-connection-matcher title=\"Elementy składowe instrukcji switch\">\r\n    <div class=\"cmw-item\" data-left=\"case 'wariant':\" data-right=\"Definiuje punkt wejścia dla konkretnej dopasowanej wartości\"></div>\r\n    <div class=\"cmw-item\" data-left=\"break;\" data-right=\"Przerywa wykonywanie bloku switch i zapobiega fall-through\"></div>\r\n    <div class=\"cmw-item\" data-left=\"default:\" data-right=\"Wykonuje się awaryjnie, gdy żaden case nie został dopasowany\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Pominięcie break\" data-right=\"Powoduje bezwarunkowe wykonanie kodu w kolejnych gałęziach case\"></div>\r\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 2/Wielokrotny wybór i akumulatory sumujące.md",
+    "lessonTitle": "Wielokrotny wybór i akumulatory sumujące",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html",
+    "html": "<data-quiz>\r\n    <question>\r\nGdzie należy zadeklarować i wyzerować zmienną akumulatora sumującego opcje po kliknięciu przycisku?\r\n    </question>\r\n    <options>\r\n      <option correct>Wewnątrz funkcji obsługującej kliknięcie, aby każda kalkulacja startowała od zera</option>\r\n      <option>Poza funkcją w zasięgu globalnym, aby zachować wartość sumy między przeładowaniami</option>\r\n      <option>W osobnym pliku konfiguracyjnym, aby zapobiec modyfikacji wartości przez przeglądarkę</option>\r\n      <option>Bezpośrednio w atrybucie znacznika HTML, aby uniknąć tworzenia zmiennych w pamięci</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nZastanów się: co stanie się z wartością zmiennej, gdy użytkownik kliknie przycisk kilkukrotnie bez odświeżania strony?\r\n    </div>\r\n    <div data-hint=\"success\">\r\nWspaniale! Zmienna lokalna wewnątrz funkcji jest tworzona na nowo przy każdym kliknięciu. Gwarantuje to, że wielokrotne wciskanie przycisku nie będzie dublować naliczonego rachunku.\r\n    </div>\r\n  </data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 2/Wielokrotny wybór i akumulatory sumujące.md",
+    "lessonTitle": "Wielokrotny wybór i akumulatory sumujące",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html",
+    "html": "<data-connection-matcher title=\"Właściwości pól wyboru checkbox\">\r\n    <div class=\"cmw-item\" data-left=\"checkbox.checked\" data-right=\"Zwraca wartość boolean true lub false w zależności od zaznaczenia\"></div>\r\n    <div class=\"cmw-item\" data-left=\"checkbox.value\" data-right=\"Zwraca wartość atrybutu (domyślnie 'on'), niezależnie od zaznaczenia\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Akumulator wewnątrz funkcji\" data-right=\"Gwarantuje bezpieczne zerowanie sumy przed każdym przeliczeniem\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Akumulator w zasięgu globalnym\" data-right=\"Powoduje błędne kumulowanie kwot przy wielokrotnych kliknięciach\"></div>\r\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 3/Analiza tekstu i dynamiczne style CSS.md",
+    "lessonTitle": "Analiza tekstu i dynamiczne style CSS",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html",
+    "html": "<data-quiz>\r\n    <question>\r\nJak poprawnie zmienić kolor tła elementu w JavaScript za pomocą właściwości style?\r\n    </question>\r\n    <options>\r\n      <option correct>element.style.backgroundColor = \"red\" (zapis w notacji camelCase)</option>\r\n      <option>element.style.background-color = \"red\" (zapis z tradycyjnym myślnikiem CSS)</option>\r\n      <option>element.style.background_color = \"red\" (zapis w notacji ze znakiem podkreślenia)</option>\r\n      <option>element.style[\"background color\"] = \"red\" (zapis ze spacją oddzielającą słowa)</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPamiętaj, że w JavaScript myślnik jest operatorem matematycznym odejmowania, dlatego właściwości CSS pisane z myślnikiem zastępujemy notacją camelCase z wielką literą.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nDoskonale! Notacja camelCase (np. backgroundColor, fontSize) to jedyny poprawny sposób bezpośredniego odwoływania się do wielowyrazowych stylów CSS przez obiekt style.\r\n    </div>\r\n  </data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 3/Analiza tekstu i dynamiczne style CSS.md",
+    "lessonTitle": "Analiza tekstu i dynamiczne style CSS",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html",
+    "html": "<data-connection-matcher title=\"Właściwości i metody ciągów znaków\">\r\n    <div class=\"cmw-item\" data-left=\"tekst.length\" data-right=\"Zwraca całkowitą liczbę znaków w danym ciągu tekstowym\"></div>\r\n    <div class=\"cmw-item\" data-left=\"/\\d/.test(tekst)\" data-right=\"Sprawdza, czy w tekście znajduje się przynajmniej jedna cyfra\"></div>\r\n    <div class=\"cmw-item\" data-left=\"tekst.toUpperCase()\" data-right=\"Zwraca nową kopię napisu zapisaną wyłącznie wielkimi literami\"></div>\r\n    <div class=\"cmw-item\" data-left=\"tekst[0]\" data-right=\"Umożliwia bezpośredni odczyt pierwszego znaku w danym ciągu\"></div>\r\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 3/Dynamiczne filtry graficzne CSS i suwaki.md",
+    "lessonTitle": "Dynamiczne filtry graficzne CSS i suwaki",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html",
+    "html": "<data-quiz>\r\n  <question>\r\nKtóre zdarzenie JavaScript należy przypisać do suwaka `range`, aby filtr aktualizował się w czasie rzeczywistym podczas przeciągania?\r\n  </question>\r\n  <options>\r\n    <option correct>Zdarzenie `input`, bo jest wyzwalane natychmiast przy każdym przesunięciu</option>\r\n    <option>Zdarzenie `change`, bo wysyła powiadomienie dopiero po puszczeniu suwaka</option>\r\n    <option>Zdarzenie `select`, bo informuje silnik o aktywnym zaznaczeniu elementu</option>\r\n    <option>Zdarzenie `blur`, bo przelicza styl dopiero po opuszczeniu kontrolki</option>\r\n  </options>\r\n</data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 3/Dynamiczne filtry graficzne CSS i suwaki.md",
+    "lessonTitle": "Dynamiczne filtry graficzne CSS i suwaki",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html",
+    "html": "<data-connection-matcher title=\"Dopasuj funkcję CSS filter do jej wizualnego efektu\">\r\n  <div class=\"cmw-item\" data-left=\"`blur(6px)`\" data-right=\"Zmiękcza krawędzie i rozmywa detale obrazu\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`grayscale(100%)`\" data-right=\"Usuwa barwy tworząc czarno-biały kadr\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`invert(100%)`\" data-right=\"Odwraca składowe RGB tworząc efekt negatywu\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`brightness(150%)`\" data-right=\"Wzmacnia intensywność światła rozjaśniając scenę\"></div>\r\n</data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 3/Paski postępu i zdarzenia formularzy.md",
+    "lessonTitle": "Paski postępu i zdarzenia formularzy",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html",
+    "html": "<data-quiz>\r\n    <question>\r\nKiedy przeglądarka wywołuje zdarzenie blur na elemencie formularza?\r\n    </question>\r\n    <options>\r\n      <option correct>W momencie, gdy pole traci fokus (użytkownik klika poza pole lub przechodzi dalej)</option>\r\n      <option>W momencie, gdy użytkownik wciska klawisz Enter wewnątrz edytowanego pola tekstowego</option>\r\n      <option>W momencie, gdy kursor myszy znajdzie się nad obszarem edycyjnym danej kontrolki</option>\r\n      <option>W momencie, gdy treść pola zostanie całkowicie usunięta przez użytkownika formularza</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPomyśl o angielskim słowie blur (rozmycie/utrata ostrości). Oznacza ono przeciwieństwo skupienia uwagi (focus).\r\n    </div>\r\n    <div data-hint=\"success\">\r\nZnakomicie! Zdarzenie blur następuje w momencie utraty skupienia. To standardowy moment na weryfikację poprawności danych i odświeżenie wskaźników postępu.\r\n    </div>\r\n  </data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 3/Paski postępu i zdarzenia formularzy.md",
+    "lessonTitle": "Paski postępu i zdarzenia formularzy",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html",
+    "html": "<data-connection-matcher title=\"Zdarzenia formularza i ich przeznaczenie\">\r\n    <div class=\"cmw-item\" data-left=\"focus\" data-right=\"Uruchamia się w chwili aktywacji pola (kliknięcie lub przejście Tab)\"></div>\r\n    <div class=\"cmw-item\" data-left=\"blur\" data-right=\"Uruchamia się w chwili opuszczenia kontrolki i utraty skupienia\"></div>\r\n    <div class=\"cmw-item\" data-left=\"input\" data-right=\"Uruchamia się na żywo przy każdej modyfikacji pojedynczego znaku\"></div>\r\n    <div class=\"cmw-item\" data-left=\"Math.min(100, x)\" data-right=\"Zabezpiecza wartość liczbową przed przekroczeniem górnego limitu 100\"></div>\r\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 4/Karuzela zdjęć i cykliczne indeksowanie.md",
+    "lessonTitle": "Karuzela zdjęć i cykliczne indeksowanie",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html",
+    "html": "<data-quiz>\r\n    <question>\r\nCo zwróci wyrażenie zdjecia[zdjecia.length] dla 7-elementowej tablicy w JavaScript?\r\n    </question>\r\n    <options>\r\n      <option correct>Zwróci wartość undefined, ponieważ ostatni poprawny indeks to length - 1</option>\r\n      <option>Zwróci ostatni element tablicy, ponieważ długość wskazuje na koniec kolekcji</option>\r\n      <option>Zgłosi błąd IndexError i natychmiast zatrzyma wykonywanie całego skryptu</option>\r\n      <option>Zwróci pierwszy element z tablicy, automatycznie zawijając indeks do zera</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nPamiętaj o przesunięciu: tablica o 7 elementach ma indeksy od 0 do 6. Indeks o numerze 7 leży już poza granicami tablicy.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nŚwietnie! Tablica o długości 7 posiada elementy pod indeksami 0, 1, 2, 3, 4, 5, 6. Indeks o numerze 7 nie istnieje i odpytanie go zwraca wartość undefined.\r\n    </div>\r\n  </data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 4/Karuzela zdjęć i cykliczne indeksowanie.md",
+    "lessonTitle": "Karuzela zdjęć i cykliczne indeksowanie",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html",
+    "html": "<data-connection-matcher title=\"Operacje indeksowania na tablicach\">\r\n    <div class=\"cmw-item\" data-left=\"tablica[0]\" data-right=\"Odczytuje pierwszy element znajdujący się na początku kolekcji\"></div>\r\n    <div class=\"cmw-item\" data-left=\"tablica[tablica.length - 1]\" data-right=\"Bezpiecznie odczytuje ostatni istniejący element w tablicy\"></div>\r\n    <div class=\"cmw-item\" data-left=\"indeks >= tablica.length\" data-right=\"Warunek wykrywający przekroczenie prawego krańca tablicy\"></div>\r\n    <div class=\"cmw-item\" data-left=\"indeks < 0\" data-right=\"Warunek wykrywający spadek poniżej pierwszego elementu tablicy\"></div>\r\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 5/Dynamiczne listy i manipulacja drzewem DOM.md",
+    "lessonTitle": "Dynamiczne listy i manipulacja drzewem DOM",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html",
+    "html": "<data-quiz>\r\n    <question>\r\nDlaczego dołączanie elementów przez createElement i appendChild jest lepsze niż dopisywanie innerHTML += ?\r\n    </question>\r\n    <options>\r\n      <option correct>appendChild nie niszczy istniejących węzłów ani ich podpiętych nasłuchiwaczy zdarzeń</option>\r\n      <option>appendChild automatycznie zapisuje dane w pamięci podręcznej przeglądarki użytkownika</option>\r\n      <option>Dopisywanie innerHTML += działa wyłącznie na serwerze i jest ignorowane przez przeglądarkę</option>\r\n      <option>Dopisywanie innerHTML += wymaga podania adresu URL bazy danych przed modyfikacją drzewa</option>\r\n    </options>\r\n    <div data-hint=\"error\">\r\nZastanów się, co dzieje się z węzłami potomnymi, gdy nadpisujesz cały kod HTML rodzica operatorem +=.\r\n    </div>\r\n    <div data-hint=\"success\">\r\nZnakomicie! innerHTML += niszczy i parsuje od nowa całą zawartość kontenera. appendChild operuje bezpośrednio na obiektach w pamięci RAM, dołączając tylko nowy element.\r\n    </div>\r\n  </data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 5/Dynamiczne listy i manipulacja drzewem DOM.md",
+    "lessonTitle": "Dynamiczne listy i manipulacja drzewem DOM",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html",
+    "html": "<data-connection-matcher title=\"Metody manipulacji drzewem DOM\">\r\n    <div class=\"cmw-item\" data-left=\"document.createElement('li')\" data-right=\"Tworzy w pamięci przeglądarki nowy, jeszcze niepodpięty element\"></div>\r\n    <div class=\"cmw-item\" data-left=\"rodzic.appendChild(dziecko)\" data-right=\"Wpina istniejący element na sam koniec wskazanego węzła rodzica\"></div>\r\n    <div class=\"cmw-item\" data-left=\"kontener.innerHTML = ''\" data-right=\"Błyskawicznie usuwa wszystkie dzieci z wnętrza danego elementu\"></div>\r\n    <div class=\"cmw-item\" data-left=\"element.getAttribute('data-danie')\" data-right=\"Odczytuje wartość niestandardowego atrybutu zapisanego w HTML\"></div>\r\n  </data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 5/Pamięć podręczna localStorage i trwałość danych.md",
+    "lessonTitle": "Pamięć podręczna localStorage i trwałość danych",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html",
+    "html": "<data-quiz>\r\n  <question>\r\nCo zwraca wywołanie metody `localStorage.getItem(\"wynik\")`, jeśli klucz `\"wynik\"` nigdy wcześniej nie został zapisany w przeglądarce?\r\n  </question>\r\n  <options>\r\n    <option correct>Wartość `null`, oznaczającą brak wpisu pod wskazanym kluczem w magazynie</option>\r\n    <option>Pusty łańcuch znaków `\"\"`, ponieważ magazyn zawsze zwraca typ String</option>\r\n    <option>Wartość liczbową `0`, aby umożliwić bezpieczne operacje matematyczne</option>\r\n    <option>Wartość `undefined`, tak jak przy próbie odczytu nieistniejącej własności obiektu</option>\r\n  </options>\r\n</data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 5/Pamięć podręczna localStorage i trwałość danych.md",
+    "lessonTitle": "Pamięć podręczna localStorage i trwałość danych",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html",
+    "html": "<data-connection-matcher title=\"Dopasuj operację na localStorage do jej przeznaczenia\">\r\n  <div class=\"cmw-item\" data-left=\"`localStorage.setItem('k', 'v')`\" data-right=\"Zapisuje lub aktualizuje wartość tekstową pod kluczem\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`localStorage.getItem('k')`\" data-right=\"Odczytuje ciąg znaków lub zwraca null w razie braku wpisu\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`localStorage.removeItem('k')`\" data-right=\"Usuwa wyłącznie wskazany klucz z magazynu domeny\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`localStorage.clear()`\" data-right=\"Usuwa bezpowrotnie wszystkie klucze zapisane w danej domenie\"></div>\r\n</data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 6/Plansza do gry i maszyna stanów tury.md",
+    "lessonTitle": "Plansza do gry i maszyna stanów tury",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html",
+    "html": "<data-quiz>\r\n  <question>\r\nW jaki sposób najskuteczniej zapobiec nadpisaniu komórki, w której gracz postawił już swój znak?\r\n  </question>\r\n  <options>\r\n    <option correct>Sprawdzić przed zmianą grafiki, czy źródło obrazu wskazuje na puste pole `nic.png`</option>\r\n    <option>Usunąć całą tabelę z drzewa DOM i zbudować ją na nowo po każdym kliknięciu</option>\r\n    <option>Wywołać funkcję `switchTurn()` przed wstawieniem nowego symbolu graficznego</option>\r\n    <option>Ustawić styl `pointer-events: none` na całym nadrzędnym elemencie tabeli</option>\r\n  </options>\r\n</data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 6/Plansza do gry i maszyna stanów tury.md",
+    "lessonTitle": "Plansza do gry i maszyna stanów tury",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html",
+    "html": "<data-connection-matcher title=\"Dopasuj zdarzenie w grze do operacji na stanie lub modelu DOM\">\r\n  <div class=\"cmw-item\" data-left=\"Kliknięcie w pole z `nic.png` przy turze `o`\" data-right=\"Podmiana na `o.png` i przekazanie tury graczowi `x`\"></div>\r\n  <div class=\"cmw-item\" data-left=\"Kliknięcie w pole z `o.png` lub `x.png`\" data-right=\"Zignorowanie akcji i brak jakichkolwiek zmian na planszy\"></div>\r\n  <div class=\"cmw-item\" data-left=\"Przełączenie tury na gracza `x`\" data-right=\"Ukrycie lewego panelu gracza `o` i aktywacja panelu `x`\"></div>\r\n  <div class=\"cmw-item\" data-left=\"Kliknięcie przycisku `Zresetuj grę`\" data-right=\"Przywrócenie `nic.png` we wszystkich komórkach i tury gracza `o`\"></div>\r\n</data-connection-matcher>"
+  },
+  {
+    "type": "data-quiz",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 7/Techniki Drag and Drop i przeciąganie elementów.md",
+    "lessonTitle": "Techniki Drag and Drop i przeciąganie elementów",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html",
+    "html": "<data-quiz>\r\n  <question>\r\nCo się stanie, jeśli w zdarzeniu `dragover` strefy docelowej pominiesz wywołanie `event.preventDefault()`?\r\n  </question>\r\n  <options>\r\n    <option correct>Zdarzenie `drop` w ogóle się nie wykona, a kursor wskaże brak zgody na upuszczenie</option>\r\n    <option>Element zostanie automatycznie zduplikowany w obu kontenerach jednocześnie</option>\r\n    <option>Przeglądarka wyświetli systemowe okno dialogowe z pytaniem o potwierdzenie transferu</option>\r\n    <option>Strona odświeży się do stanu początkowego, gubiąc bieżący stan drzewa DOM</option>\r\n  </options>\r\n</data-quiz>"
+  },
+  {
+    "type": "data-connection-matcher",
+    "course": "javascript",
+    "file": "javascript/Pages/Moduł 7/Techniki Drag and Drop i przeciąganie elementów.md",
+    "lessonTitle": "Techniki Drag and Drop i przeciąganie elementów",
+    "lessonUrl": "/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html",
+    "html": "<data-connection-matcher title=\"Dopasuj zdarzenie Drag and Drop do jego roli w procesie przenoszenia\">\r\n  <div class=\"cmw-item\" data-left=\"`dragstart`\" data-right=\"Zapisuje identyfikator chwyconego elementu w obiekcie dataTransfer\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`dragover`\" data-right=\"Wymaga preventDefault w celu odblokowania strefy docelowej\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`drop`\" data-right=\"Odczytuje dane i przenosi węzeł za pomocą metody appendChild\"></div>\r\n  <div class=\"cmw-item\" data-left=\"`dragleave`\" data-right=\"Usuwa wizualne podświetlenie strefy gdy kursor ją opuszcza\"></div>\r\n</data-connection-matcher>"
   }
 ]

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <script>
+      (function () {
+        try {
+          var c = document.cookie.split('; ').find(row => row.startsWith('theme='));
+          var t = c ? c.split('=')[1] : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') {
+            document.write('<style>html, body { background-color: #0b0f19; color: #e1e1e1; }</style>');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zużycie materiałów i zaokrąglanie liczb - Koala-V</title>
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="/css/course-style.css" />
+    <script type="module" src="/js/course-app.js"></script>
+</head>
+<body class="browser-firefox">
+    <a class="skip-link" href="#course-lesson-content">Przejdź do treści lekcji</a>
+    <div id="course-slug" style="display:none;">javascript</div>
+    <header>
+        <p class="site-logo medievalsharp-regular">
+            <a href="/" aria-label="Koala-V — strona główna">
+                <img src="/main-logo.svg" alt="" height="80" width="80" class="lazy-image lazy-image--loaded">
+                <span class="logo-text">Koala-V</span>
+            </a>
+        </p>
+        <div class="header-actions" id="header-actions">
+           <!-- Zdublowany theme-switcher z html zostal usuniety. js zajmie sie dodaniem jednego! -->
+        </div>
+
+        <div class="course-mobile-header">
+            <div class="header-left">
+                <button class="btn btn-icon btn-drawer btn-modules" aria-label="Moduły" title="Moduły" aria-expanded="false" aria-controls="course-lesson-content-nav-inner">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon btn-drawer btn-toc" aria-label="Spis Treści" title="Spis Treści" aria-expanded="false" aria-controls="course-lesson-content-nav">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="drawer-backdrop"></div>
+
+    <main class="course-page fade-in" id="course-page-shell">
+        <aside class="course-sidebar" id="course-lesson-content-nav-inner" aria-label="Nawigacja po modułach i lekcjach">
+            <nav class="module-menu drawer-left"><ul><li class="module">Moduł 0: Fundamenty DOM, funkcje strzałkowe, zdarzenia, warunki i pętle</li><li class="lesson-item lesson" data-path="Moduł 0/Drzewo DOM i document.querySelector"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Drzewo%20DOM%20i%20document.querySelector.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Drzewo DOM i document.querySelector</a></li><li class="lesson-item lesson" data-path="Moduł 0/Funkcje jako wartości i funkcje strzałkowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Funkcje%20jako%20warto%C5%9Bci%20i%20funkcje%20strza%C5%82kowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Funkcje jako wartości i funkcje strzałkowe</a></li><li class="lesson-item lesson" data-path="Moduł 0/Zdarzenia i addEventListener w drzewie DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Zdarzenia%20i%20addEventListener%20w%20drzewie%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zdarzenia i addEventListener w drzewie DOM</a></li><li class="lesson-item lesson" data-path="Moduł 0/Instrukcje warunkowe - if, else i switch"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Instrukcje%20warunkowe%20-%20if%2C%20else%20i%20switch.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Instrukcje warunkowe - if, else i switch</a></li><li class="lesson-item lesson" data-path="Moduł 0/Kolekcje elementów - querySelectorAll i pętla forEach"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Kolekcje%20element%C3%B3w%20-%20querySelectorAll%20i%20p%C4%99tla%20forEach.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kolekcje elementów - querySelectorAll i pętla forEach</a></li><li class="lesson-item lesson" data-path="Moduł 0/Synteza - querySelectorAll, forEach i addEventListener"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%200/Synteza%20-%20querySelectorAll%2C%20forEach%20i%20addEventListener.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Synteza - querySelectorAll, forEach i addEventListener</a></li><li class="module">Moduł 1: Matematyka, typy i komponenty zegarowe</li><li class="lesson-item lesson" data-path="Moduł 1/Kalkulator kosztów i rzutowanie typów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Kalkulator%20koszt%C3%B3w%20i%20rzutowanie%20typ%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kalkulator kosztów i rzutowanie typów</a></li><li class="lesson-item lesson" data-path="Moduł 1/Zużycie materiałów i zaokrąglanie liczb"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Zu%C5%BCycie%20materia%C5%82%C3%B3w%20i%20zaokr%C4%85glanie%20liczb.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Zużycie materiałów i zaokrąglanie liczb</a></li><li class="lesson-item lesson" data-path="Moduł 1/Reszta z dzielenia i zegar cyfrowy HH-MM-SS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/Reszta%20z%20dzielenia%20i%20zegar%20cyfrowy%20HH-MM-SS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Reszta z dzielenia i zegar cyfrowy HH-MM-SS</a></li><li class="lesson-item lesson" data-path="Moduł 1/Kąty, radiany i zegar tarczowy ze wskazówkami"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%201/K%C4%85ty%2C%20radiany%20i%20zegar%20tarczowy%20ze%20wskaz%C3%B3wkami.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Kąty, radiany i zegar tarczowy ze wskazówkami</a></li><li class="module">Moduł 2: Logika warunkowa, checkboxy i przyciski opcji</li><li class="lesson-item lesson" data-path="Moduł 2/Grupy opcji radio i cenniki wariantowe"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Grupy%20opcji%20radio%20i%20cenniki%20wariantowe.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Grupy opcji radio i cenniki wariantowe</a></li><li class="lesson-item lesson" data-path="Moduł 2/Wielokrotny wybór i akumulatory sumujące"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%202/Wielokrotny%20wyb%C3%B3r%20i%20akumulatory%20sumuj%C4%85ce.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Wielokrotny wybór i akumulatory sumujące</a></li><li class="module">Moduł 3: Dynamiczne style i walidacja danych</li><li class="lesson-item lesson" data-path="Moduł 3/Analiza tekstu i dynamiczne style CSS"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Analiza%20tekstu%20i%20dynamiczne%20style%20CSS.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Analiza tekstu i dynamiczne style CSS</a></li><li class="lesson-item lesson" data-path="Moduł 3/Paski postępu i zdarzenia formularzy"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Paski%20post%C4%99pu%20i%20zdarzenia%20formularzy.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Paski postępu i zdarzenia formularzy</a></li><li class="lesson-item lesson" data-path="Moduł 3/Dynamiczne filtry graficzne CSS i suwaki"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%203/Dynamiczne%20filtry%20graficzne%20CSS%20i%20suwaki.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne filtry graficzne CSS i suwaki</a></li><li class="module">Moduł 4: Tablice i komponenty multimedialne</li><li class="lesson-item lesson" data-path="Moduł 4/Karuzela zdjęć i cykliczne indeksowanie"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%204/Karuzela%20zdj%C4%99%C4%87%20i%20cykliczne%20indeksowanie.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Karuzela zdjęć i cykliczne indeksowanie</a></li><li class="module">Moduł 5: Interaktywne drzewo DOM i stan aplikacji</li><li class="lesson-item lesson" data-path="Moduł 5/Dynamiczne listy i manipulacja drzewem DOM"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Dynamiczne%20listy%20i%20manipulacja%20drzewem%20DOM.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Dynamiczne listy i manipulacja drzewem DOM</a></li><li class="lesson-item lesson" data-path="Moduł 5/Pamięć podręczna localStorage i trwałość danych"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%205/Pami%C4%99%C4%87%20podr%C4%99czna%20localStorage%20i%20trwa%C5%82o%C5%9B%C4%87%20danych.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Pamięć podręczna localStorage i trwałość danych</a></li><li class="module">Moduł 6: Maszyny stanów i gry turowe</li><li class="lesson-item lesson" data-path="Moduł 6/Plansza do gry i maszyna stanów tury"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%206/Plansza%20do%20gry%20i%20maszyna%20stan%C3%B3w%20tury.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Plansza do gry i maszyna stanów tury</a></li><li class="module">Moduł 7: Zaawansowane interakcje i przeciąganie elementów</li><li class="lesson-item lesson" data-path="Moduł 7/Techniki Drag and Drop i przeciąganie elementów"><a class="lesson-link" href="/courses/javascript/Pages/Modu%C5%82%207/Techniki%20Drag%20and%20Drop%20i%20przeci%C4%85ganie%20element%C3%B3w.html" data-pjax style="text-decoration: none; color: inherit; display: block; width: 100%;">Techniki Drag and Drop i przeciąganie elementów</a></li></ul></nav>
+        </aside>
+        
+        <article id="course-lesson-content">
+            <h1>Zużycie materiałów i zaokrąglanie liczb</h1>
+<p>W czystej matematyce dzielenie $25$ przez $4$ daje dokładnie $6{,}25$. Jednak w świecie rzeczywistym — w logistyce, e‑commerce, gamedevie czy inżynierii systemowej — większość zasobów występuje w <span class="color-green">niepodzielnych jednostkach dyskretnych</span>.</p>
+<p>Nie możesz wysłać z magazynu $6{,}25$ kontenera, przydzielić w grze $1{,}4$ slotu ekwipunku, wyświetlić w katalogu $3{,}2$ strony paginacji ani sprzedać klientowi rozciętej puszki z powłoką ochronną. Gdybyś zastosował zwykłe zaokrąglenie szkolne dla wyniku $1{,}2$ puszki, program zamówiłby <code>1</code> sztukę, a $20\%$ powierzchni zostałoby bez pokrycia.</p>
+<p>W tej lekcji opanujesz trzy strategie przekształcania ułamków na liczby całkowite w obiekcie <code>Math</code>, zbudujesz algorytm wyliczania zapotrzebowania z naddatkiem technologicznym, a na koniec zaprogramujesz w drzewie DOM kompletną <span class="color-green">Stację Zaopatrzenia Pancerza i Telemetrii Orbitalnej</span> z assetami wideo, audio i 3D na licencji CC0.</p>
+<hr>
+<section class="lesson-section" data-lesson-section="true"><h2>🧮 Cztery strategie obcinania i zaokrąglania w obiekcie Math</h2>
+<p>Wbudowany obiekt <span class="color-green">Math</span> udostępnia cztery metody zamieniające ułamek zmiennoprzecinkowy na liczbę całkowitą. Każda z nich odpowiada na inne pytanie inżynierskie:</p>
+<h3>1. Math.ceil(x) — sufit (zawsze w górę, w stronę $+\infty$)</h3>
+<p>Metoda <span class="color-green">Math.ceil</span> (od <span class="color-blue">ceiling</span> — sufit) zwraca najmniejszą liczbę całkowitą większą lub równą <code>x</code>. Jeśli po kropce dziesiętnej pojawi się choćby minimalny ułamek dodatni (<code>0.0001</code>), wynik natychmiast przeskakuje do kolejnej pełnej jednostki:</p>
+<pre><code class="language-javascript">Math.ceil(4.01); // 5 (nawet mały nadmiar wymaga kolejnego opakowania)
+Math.ceil(4.99); // 5
+Math.ceil(4.00); // 4 (dokładna wielokrotność pozostaje bez zmian)
+</code></pre>
+<p>Stosuj <span class="color-green">Math.ceil</span> zawsze wtedy, gdy wyliczasz <span class="color-green">minimalną liczbę niepodzielnych zasobów</span> potrzebnych do pokrycia zapotrzebowania: liczbę puszek farby, paczek paneli, kontenerów transportowych, busów dla pasażerów albo liczbę stron w paginacji tabeli (<code>Math.ceil(liczbaRekordow / rekordowNaStrone)</code>).</p>
+<h3>2. Math.floor(x) — podłoga (zawsze w dół, w stronę $-\infty$)</h3>
+<p>Metoda <span class="color-blue">Math.floor</span> zwraca największą liczbę całkowitą mniejszą lub równą <code>x</code>. Dla liczb dodatnich odcina ułamek bez względu na to, jak blisko jest kolejnej jedności:</p>
+<pre><code class="language-javascript">Math.floor(4.99); // 4 (brakuje 0.01 do piątej pełnej sztuki)
+Math.floor(4.01); // 4
+</code></pre>
+<p>Stosuj <span class="color-blue">Math.floor</span>, gdy pytasz: <span class="color-green">„Na ile pełnych sztuk starczy mi posiadany budżet lub czas?”</span> (np. ile pełnych biletów po <code>15 zł</code> kupisz za <code>70 zł</code>: <code>Math.floor(70 / 15)</code> daje <code>4</code> bilety, albo ile pełnych minut mieści się w <code>175</code> sekundach: <code>Math.floor(175 / 60)</code> daje <code>2</code> minuty).</p>
+<h3>3. Math.round(x) — zaokrąglenie arytmetyczne do najbliższej całkowitej</h3>
+<p>Metoda <span class="color-green">Math.round</span> stosuje próg połówkowy <code>0.5</code>: część ułamkowa <code>&lt; 0.5</code> jest ściągana w dół, a $\ge 0.5$ zaokrąglana w górę (w stronę $+\infty$):</p>
+<pre><code class="language-javascript">Math.round(4.49); // 4
+Math.round(4.50); // 5
+</code></pre>
+<p>Stosuj <code>Math.round</code> do przybliżeń statystycznych, wskaźników procentowych na paskach postępu oraz zaokrąglania kwot finansowych do groszy (<code>Math.round(kwota * 100) / 100</code>).</p>
+<h3>4. Math.trunc(x) — czyste obcięcie części ułamkowej (w stronę zera)</h3>
+<p>Metoda <span class="color-blue">Math.trunc</span> (od <span class="color-blue">truncate</span>) po prostu odrzuca wszystko po kropce dziesiętnej. Dla liczb dodatnich działa identycznie jak <code>Math.floor</code>, ale dla liczb ujemnych różni się kierunkiem: <code>Math.trunc(-4.2)</code> daje <code>-4</code>, podczas gdy <code>Math.floor(-4.2)</code> ściąga w dół na osi liczbowej do <code>-5</code>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Wyrażenie</th>
+<th align="left"><code>Math.ceil(x)</code></th>
+<th align="left"><code>Math.floor(x)</code></th>
+<th align="left"><code>Math.round(x)</code></th>
+<th align="left"><code>Math.trunc(x)</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>x = 6.05</code></td>
+<td align="left"><span class="color-green"><code>7</code></span></td>
+<td align="left"><code>6</code></td>
+<td align="left"><code>6</code></td>
+<td align="left"><code>6</code></td>
+</tr>
+<tr>
+<td align="left"><code>x = 6.50</code></td>
+<td align="left"><span class="color-green"><code>7</code></span></td>
+<td align="left"><code>6</code></td>
+<td align="left"><span class="color-green"><code>7</code></span></td>
+<td align="left"><code>6</code></td>
+</tr>
+<tr>
+<td align="left"><code>x = 6.95</code></td>
+<td align="left"><span class="color-green"><code>7</code></span></td>
+<td align="left"><code>6</code></td>
+<td align="left"><span class="color-green"><code>7</code></span></td>
+<td align="left"><code>6</code></td>
+</tr>
+<tr>
+<td align="left"><code>x = -2.3</code></td>
+<td align="left"><code>-2</code></td>
+<td align="left"><span class="color-green"><code>-3</code></span></td>
+<td align="left"><code>-2</code></td>
+<td align="left"><code>-2</code></td>
+</tr>
+</tbody></table>
+<data-gate>
+  <data-connection-matcher title="Dobierz metodę obiektu Math do rzeczywistego problemu inżynierskiego">
+    <item left="`Math.ceil(powierzchnia / wydajnoscPuszki)`" right="Wylicza liczbę puszek powłoki tak, aby nie zabrakło materiału na końcówkę ściany"></item>
+    <item left="`Math.ceil(103 / 20)`" right="Wylicza, że dla 103 produktów przy 20 na stronę trzeba wygenerować 6 stron paginacji"></item>
+    <item left="`Math.floor(budzet / cenaSztuki)`" right="Wylicza, ile pełnych sztuk towaru można kupić bez przekroczenia posiadanego budżetu"></item>
+    <item left="`Math.round(koszt * 100) / 100`" right="Zaokrągla wynik zmiennoprzecinkowy do najbliższego grosza (2 miejsca po kropce)"></item>
+    <item left="`Math.floor(sekundy / 60)`" right="Wyciąga liczbę pełnych minut z czasu trwania nagrania wyrażonego w sekundach"></item>
+  </data-connection-matcher>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>📐 Naddatek technologiczny i kolejność zaokrąglania</h2>
+<p>W projektach inżynieryjnych i budowlanych rzadko zamawia się materiał „co do milimetra”. Przy układaniu płyt poszycia, paneli podłogowych czy cięciu kabli zawsze powstają odpady i ścinki. Dlatego do powierzchni geometrycznej dolicza się <span class="color-green">naddatek procentowy</span> (np. $10\%$ lub $15\%$).</p>
+<p>Prześledź poprawne równanie w trzech krokach dla powierzchni o wymiarach $\text{długość} \times \text{szerokość}$:</p>
+<ol>
+<li><span class="color-green">Powierzchnia bazowa:</span><br>$$\text{pole} = \text{dlugosc} \cdot \text{szerokosc}$$</li>
+<li><span class="color-green">Powierzchnia z naddatkiem procentowym:</span><br>$$\text{poleZNaddatkiem} = \text{pole} \cdot \left(1 + \frac{\text{naddatekProcent}}{100}\right)$$</li>
+<li><span class="color-green">Liczba niepodzielnych paczek (zaokrąglenie dopiero na samym końcu!):</span><br>$$\text{paczki} = \text{Math.ceil}\left(\frac{\text{poleZNaddatkiem}}{\text{wydajnoscPaczki}}\right)$$</li>
+</ol>
+<div class="markdown-alert markdown-alert--caution">
+<p class="markdown-alert-title">
+<span class="alert-icon">❗</span> Ostrożnie
+</p>
+<div class="markdown-alert-content">
+<p><span class="color-green">Złota zasada zaokrągleń:</span> Nigdy nie zaokrąglaj wyników pośrednich w połowie wzoru! Gdybyś najpierw zaokrąglił w górę samą powierzchnię pokoju, a potem osobno naddatek, skumulowałbyś błąd i zamówił za dużo towaru. Funkcję <code>Math.ceil</code> wywołuj <span class="color-green">wyłącznie raz</span>, na ostatecznym ilorazie zapotrzebowania i wydajności opakowania.</p>
+
+</div>
+</div><data-gate>
+  <data-sortable-list title="Ułóż etapy algorytmu wyliczania liczby opakowań materiału z formularza">
+    <item data-correct="1">Odczytaj teksty z pól .value i skonwertuj je jawnie na liczby przez parseFloat</item>
+    <item data-correct="2">Zastosuj Guard Clause: jeśli dowolny wymiar jest NaN lub &lt;= 0, wypisz 0 i zakończ funkcję przez return</item>
+    <item data-correct="3">Oblicz dokładną powierzchnię bazową i powiększ ją o ułamek naddatku technologicznego bez zaokrąglania po drodze</item>
+    <item data-correct="4">Podziel całkowite zapotrzebowanie przez wydajność jednego opakowania i wywołaj Math.ceil() na wyniku końcowym</item>
+  </data-sortable-list>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🛠️ Warsztat prowadzony: Kalkulator paczek paneli z naddatkiem na docinki</h2>
+<p>Zaimplementuj funkcję <code>obliczPaczkiPaneli(dlugoscStr, szerokoscStr, m2PaczkaStr, naddatekProcentStr)</code>, która przyjmuje cztery napisy z formularza i zwraca minimalną całkowitą liczbę paczek do zamówienia.</p>
+<p>Wymagania:</p>
+<ul>
+<li>Skonwertuj wszystkie cztery parametry przez <code>parseFloat</code>.</li>
+<li><span class="color-green">Guard Clause:</span> jeśli którykolwiek parametr jest <code>NaN</code>, albo <code>dlugosc &lt;= 0</code>, <code>szerokosc &lt;= 0</code>, <code>m2Paczka &lt;= 0</code> lub <code>naddatekProcent &lt; 0</code> — zwróć <code>0</code>.</li>
+<li>Wylicz powierzchnię z naddatkiem: <code>pole * (1 + naddatekProcent / 100)</code>.</li>
+<li>Podziel ją przez <code>m2Paczka</code> i zwróć wynik zaokrąglony w górę przez <code>Math.ceil</code>.</li>
+</ul>
+<data-gate>
+  <data-code-runner language="javascript" title="Algorytm wyliczania paczek z naddatkiem" data-code="ZnVuY3Rpb24gb2JsaWN6UGFjemtpUGFuZWxpKGRsdWdvc2NTdHIsIHN6ZXJva29zY1N0ciwgbTJQYWN6a2FTdHIsIG5hZGRhdGVrUHJvY2VudFN0cikgewogIC8vIDEuIFpyenV0dWogd3N6eXN0a2llIDQgcGFyYW1ldHJ5IHByemV6IHBhcnNlRmxvYXQKICAvLyAyLiBEb2RhaiBHdWFyZCBDbGF1c2UgZGxhIE5hTiBvcmF6IHd5bWlhcsOzdyA8PSAwIChuYWRkYXRlayBtb8W8ZSBiecSHID49IDApCiAgLy8gMy4gV3lsaWN6IHBvd2llcnpjaG5pxJkgeiBuYWRkYXRraWVtIGkgendyw7PEhyBNYXRoLmNlaWwocG9sZVpOYWRkYXRraWVtIC8gbTJQYWN6a2EpCiAgCiAgcmV0dXJuIDA7Cn0=" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJ0ZXN0LXN0YW5kYXJkLWJlei1uYWRkYXRrdSIsCiAgICAgICAgICAidGV4dCI6ICJQb2vDs2ogNMOXNSBtICgyMCBtwrIpIHByenkgcGFjemNlIDIgbcKyIGkgbmFkZGF0a3UgMCUgendyYWNhIGRva8WCYWRuaWUgMTAgcGFjemVrIiwKICAgICAgICAgICJ0eXBlIjogInRlc3QtY2FzZSIsCiAgICAgICAgICAiZnVuY3Rpb25OYW1lIjogIm9ibGljelBhY3praVBhbmVsaSIsCiAgICAgICAgICAiaW5wdXQiOiBbIjQiLCAiNSIsICIyIiwgIjAiXSwKICAgICAgICAgICJleHBlY3RlZCI6IDEwCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAidGVzdC16LW5hZGRhdGtpZW0temFva3JhZ2xlbmllIiwKICAgICAgICAgICJ0ZXh0IjogIlBva8OzaiA0w5c1IG0gKDIwIG3CsikgeiBuYWRkYXRraWVtIDEwJSAoMjIgbcKyKSBwcnp5IHBhY3pjZSAyLjUgbcKyICg4LjgpIHp3cmFjYSA5IHBhY3playIsCiAgICAgICAgICAidHlwZSI6ICJ0ZXN0LWNhc2UiLAogICAgICAgICAgImZ1bmN0aW9uTmFtZSI6ICJvYmxpY3pQYWN6a2lQYW5lbGkiLAogICAgICAgICAgImlucHV0IjogWyI0IiwgIjUiLCAiMi41IiwgIjEwIl0sCiAgICAgICAgICAiZXhwZWN0ZWQiOiA5CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAidGVzdC1tYWx5LXVsYW1lay13LWdvcmUiLAogICAgICAgICAgInRleHQiOiAiV3ltaWFyIDMuMsOXNCBtICgxMi44IG3CsikgcHJ6eSBwYWN6Y2UgMiBtwrIgKDYuNCkgemFva3LEhWdsYSB3IGfDs3LEmSBkbyA3IHBhY3playIsCiAgICAgICAgICAidHlwZSI6ICJ0ZXN0LWNhc2UiLAogICAgICAgICAgImZ1bmN0aW9uTmFtZSI6ICJvYmxpY3pQYWN6a2lQYW5lbGkiLAogICAgICAgICAgImlucHV0IjogWyIzLjIiLCAiNCIsICIyIiwgIjAiXSwKICAgICAgICAgICJleHBlY3RlZCI6IDcKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJ0ZXN0LWJsZWRuZS1kYW5lIiwKICAgICAgICAgICJ0ZXh0IjogIlB1c3R5IG5hcGlzIGTFgnVnb8WbY2kgKCcnKSB6b3N0YWplIHphdHJ6eW1hbnkgcHJ6ZXogR3VhcmQgQ2xhdXNlIGkgendyYWNhIDAiLAogICAgICAgICAgInR5cGUiOiAidGVzdC1jYXNlIiwKICAgICAgICAgICJmdW5jdGlvbk5hbWUiOiAib2JsaWN6UGFjemtpUGFuZWxpIiwKICAgICAgICAgICJpbnB1dCI6IFsiIiwgIjUiLCAiMiIsICIxMCJdLAogICAgICAgICAgImV4cGVjdGVkIjogMAogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogInRlc3QtdWplbW5lLXd5bWlhcnkiLAogICAgICAgICAgInRleHQiOiAiVWplbW5hIHN6ZXJva2/Fm8SHICgnLTUnKSB6d3JhY2EgMCIsCiAgICAgICAgICAidHlwZSI6ICJ0ZXN0LWNhc2UiLAogICAgICAgICAgImZ1bmN0aW9uTmFtZSI6ICJvYmxpY3pQYWN6a2lQYW5lbGkiLAogICAgICAgICAgImlucHV0IjogWyI0IiwgIi01IiwgIjIiLCAiMTAiXSwKICAgICAgICAgICJleHBlY3RlZCI6IDAKICAgICAgICB9CiAgICAgIF0="></data-code-runner>
+</data-gate>
+
+<hr>
+</section><section class="lesson-section" data-lesson-section="true"><h2>🎨 Samodzielny komponent: Kalkulator zapotrzebowania na farbę i budżet</h2>
+<p>Przełóżmy logikę zaokrąglania w górę (<code>Math.ceil</code>) oraz w dół (<code>Math.floor</code>) na konkretny, użytkowy komponent sklepu budowlanego, który można osadzić na stronie produktu i pobrać przyciskiem <span class="color-green"><code>📦 Pobierz .zip</code></span>.</p>
+<p>Parametry techniczne farby:</p>
+<ul>
+<li>Jedna puszka (1 l) pokrywa dokładnie <span class="color-green"><code>4</code> $\text{m}^2$</span> ściany (<code>const WYDAJNOSC_M2 = 4;</code>).</li>
+<li>Cena jednej puszki wynosi <span class="color-green"><code>48</code> zł</span> (<code>const CENA_PUSZKI = 48;</code>).</li>
+</ul>
+<h3>Wymagania dla Twojego skryptu:</h3>
+<ol>
+<li>Pobierz przez <code>document.querySelector</code> referencje do pól <code>#powierzchnia</code> i <code>#budzet</code>, przycisku <code>#btn-policz</code>, wyniku zapotrzebowania <code>#wynik-puszki</code>, wyniku kosztu <code>#wynik-koszt</code> oraz podsumowania budżetu <code>#wynik-budzet</code>.</li>
+<li>Zarejestruj na przycisku <code>#btn-policz</code> zdarzenie <code>"click"</code>.</li>
+<li>Odczytaj wartości z <code>#powierzchnia</code> oraz <code>#budzet</code> i skonwertuj je przez <code>parseFloat</code>.</li>
+<li><span class="color-green">Guard Clause:</span> jeśli powierzchnia jest <code>Number.isNaN</code> lub <code>&lt;= 0</code>, wpisz w <code>#wynik-puszki.textContent</code> dokładnie <code>"Liczba potrzebnych puszek: 0"</code>, w <code>#wynik-koszt.textContent</code> wpisz <code>"Koszt całkowity: 0 zł"</code>, w <code>#wynik-budzet.textContent</code> wpisz <code>"W budżecie kupisz: 0 szt."</code> i zakończ funkcję przez <code>return</code>.</li>
+<li>Oblicz liczbę potrzebnych puszek dzieląc powierzchnię przez <code>4</code> i zaokrąglając wynik w górę za pomocą <span class="color-green"><code>Math.ceil(powierzchnia / WYDAJNOSC_M2)</code></span>.</li>
+<li>Wpisz w <code>#wynik-puszki.textContent</code> tekst <code>"Liczba potrzebnych puszek: " + liczbaPuszek</code> oraz w <code>#wynik-koszt.textContent</code> tekst <code>"Koszt całkowity: " + (liczbaPuszek * CENA_PUSZKI) + " zł"</code>.</li>
+<li>Jeśli podano dodatni budżet (<code>!Number.isNaN(budzet) &amp;&amp; budzet &gt; 0</code>), wylicz przez <span class="color-green"><code>Math.floor(budzet / CENA_PUSZKI)</code></span> ile pełnych puszek klient może kupić i wpisz wynik w <code>#wynik-budzet.textContent</code> (np. <code>"W budżecie kupisz: " + maxSztuk + " szt."</code>).</li>
+</ol>
+<data-gate>
+  <data-code-runner language="javascript" sandbox="dom" title="Kalkulator Zapotrzebowania na Farbę" data-code="Y29uc3QgaW5wdXRQb3dpZXJ6Y2huaWEgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjcG93aWVyemNobmlhIik7CmNvbnN0IGlucHV0QnVkemV0ID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI2J1ZHpldCIpOwpjb25zdCBidG5Qb2xpY3ogPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjYnRuLXBvbGljeiIpOwpjb25zdCB3eW5pa1B1c3praUVsID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI3d5bmlrLXB1c3praSIpOwpjb25zdCB3eW5pa0tvc3p0RWwgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCIjd3luaWsta29zenQiKTsKY29uc3Qgd3luaWtCdWR6ZXRFbCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoIiN3eW5pay1idWR6ZXQiKTsKCmNvbnN0IFdZREFKTk9TQ19NMiA9IDQ7CmNvbnN0IENFTkFfUFVTWktJID0gNDg7CgovLyBQb2RlcG5paiB6ZGFyemVuaWUgImNsaWNrIiBkbyBidG5Qb2xpY3osIHpyenV0dWogd2FydG/Fm2NpIHByemV6IHBhcnNlRmxvYXQsCi8vIHphc3Rvc3VqIE1hdGguY2VpbCBkbGEgbGljemJ5IHB1c3playBpIE1hdGguZmxvb3IgZGxhIGxpbWl0dSBidWTFvGV0dTo=" data-requirements="WwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJkb20tcHVzemtpLTE4LTUiLAogICAgICAgICAgInRleHQiOiAiRGxhIDE4LjUgbcKyICgxOC41IC8gNCA9IDQuNjI1KSBrbGlrbmnEmWNpZSAjYnRuLXBvbGljeiB6YW9rcsSFZ2xhIHcgZ8OzcsSZIGRvICdMaWN6YmEgcG90cnplYm55Y2ggcHVzemVrOiA1JyIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJzZXRWYWx1ZSIsICJzZWxlY3RvciI6ICIjcG93aWVyemNobmlhIiwgInZhbHVlIjogIjE4LjUiIH0sCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjYnRuLXBvbGljeiIgfQogICAgICAgICAgXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjd3luaWstcHVzemtpIiwgIm1vZGUiOiAidGV4dEVxdWFscyIsICJleHBlY3RlZCI6ICJMaWN6YmEgcG90cnplYm55Y2ggcHVzemVrOiA1IiB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAiZG9tLWtvc3p0LTI0MCIsCiAgICAgICAgICAidGV4dCI6ICJEbGEgNSBwdXN6ZWsgcG8gNDggesWCIHd5cGlzdWplIHcgI3d5bmlrLWtvc3p0ICdLb3N6dCBjYcWCa293aXR5OiAyNDAgesWCJyIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJzZXRWYWx1ZSIsICJzZWxlY3RvciI6ICIjcG93aWVyemNobmlhIiwgInZhbHVlIjogIjE4LjUiIH0sCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjYnRuLXBvbGljeiIgfQogICAgICAgICAgXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjd3luaWsta29zenQiLCAibW9kZSI6ICJ0ZXh0RXF1YWxzIiwgImV4cGVjdGVkIjogIktvc3p0IGNhxYJrb3dpdHk6IDI0MCB6xYIiIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJkb20tYnVkemV0LWZsb29yIiwKICAgICAgICAgICJ0ZXh0IjogIkRsYSBidWTFvGV0dSAyNTAgesWCICgyNTAgLyA0OCA9IDUuMjA4KSB6YW9rcsSFZ2xhIHcgZMOzxYIgKE1hdGguZmxvb3IpIGRvICdXIGJ1ZMW8ZWNpZSBrdXBpc3o6IDUgc3p0LiciLAogICAgICAgICAgInR5cGUiOiAiZG9tLXRlc3QiLAogICAgICAgICAgInN0ZXBzIjogWwogICAgICAgICAgICB7ICJhY3Rpb24iOiAic2V0VmFsdWUiLCAic2VsZWN0b3IiOiAiI3Bvd2llcnpjaG5pYSIsICJ2YWx1ZSI6ICIxOC41IiB9LAogICAgICAgICAgICB7ICJhY3Rpb24iOiAic2V0VmFsdWUiLCAic2VsZWN0b3IiOiAiI2J1ZHpldCIsICJ2YWx1ZSI6ICIyNTAiIH0sCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJjbGljayIsICJzZWxlY3RvciI6ICIjYnRuLXBvbGljeiIgfQogICAgICAgICAgXSwKICAgICAgICAgICJhc3NlcnQiOiB7ICJzZWxlY3RvciI6ICIjd3luaWstYnVkemV0IiwgIm1vZGUiOiAidGV4dEVxdWFscyIsICJleHBlY3RlZCI6ICJXIGJ1ZMW8ZWNpZSBrdXBpc3o6IDUgc3p0LiIgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImlkIjogImRvbS1ndWFyZC16ZXJvIiwKICAgICAgICAgICJ0ZXh0IjogIkd1YXJkIENsYXVzZTogZGxhIHVqZW1uZWogcG93aWVyemNobmkgKC00KSB3cGlzdWplICdMaWN6YmEgcG90cnplYm55Y2ggcHVzemVrOiAwJyIsCiAgICAgICAgICAidHlwZSI6ICJkb20tdGVzdCIsCiAgICAgICAgICAic3RlcHMiOiBbCiAgICAgICAgICAgIHsgImFjdGlvbiI6ICJzZXRWYWx1ZSIsICJzZWxlY3RvciI6ICIjcG93aWVyemNobmlhIiwgInZhbHVlIjogIi00IiB9LAogICAgICAgICAgICB7ICJhY3Rpb24iOiAiY2xpY2siLCAic2VsZWN0b3IiOiAiI2J0bi1wb2xpY3oiIH0KICAgICAgICAgIF0sCiAgICAgICAgICAiYXNzZXJ0IjogeyAic2VsZWN0b3IiOiAiI3d5bmlrLXB1c3praSIsICJtb2RlIjogInRleHRFcXVhbHMiLCAiZXhwZWN0ZWQiOiAiTGljemJhIHBvdHJ6ZWJueWNoIHB1c3plazogMCIgfQogICAgICAgIH0KICAgICAgXQ==" data-html="PHNlY3Rpb24gaWQ9ImthbGt1bGF0b3ItZmFyYnkiIGNsYXNzPSJwYWludC1jYWxjIj4KICA8ZGl2IGNsYXNzPSJwYWludC1oZWFkIj4KICAgIDxoMz5LYWxrdWxhdG9yIGZhcmJ5IMWbY2llbm5lajwvaDM+CiAgICA8c3BhbiBjbGFzcz0icGFpbnQtbWV0YSI+NCBtwrIgLyBzenQuIMK3IDQ4IHrFgjwvc3Bhbj4KICA8L2Rpdj4KICA8ZGl2IGNsYXNzPSJwYWludC1ncmlkIj4KICAgIDxkaXYgY2xhc3M9ImZvcm0tcm93Ij4KICAgICAgPGxhYmVsIGZvcj0icG93aWVyemNobmlhIj5Qb3dpZXJ6Y2huaWEgKG3Csik8L2xhYmVsPgogICAgICA8aW5wdXQgdHlwZT0ibnVtYmVyIiBpZD0icG93aWVyemNobmlhIiB2YWx1ZT0iMTguNSIgc3RlcD0iMC41IiBtaW49IjAiIC8+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImZvcm0tcm93Ij4KICAgICAgPGxhYmVsIGZvcj0iYnVkemV0Ij5CdWTFvGV0IGtsaWVudGEgKHrFgik8L2xhYmVsPgogICAgICA8aW5wdXQgdHlwZT0ibnVtYmVyIiBpZD0iYnVkemV0IiB2YWx1ZT0iMjUwIiBzdGVwPSIxMCIgbWluPSIwIiAvPgogICAgPC9kaXY+CiAgPC9kaXY+CiAgPGJ1dHRvbiBpZD0iYnRuLXBvbGljeiIgdHlwZT0iYnV0dG9uIj5PYmxpY3ogemFwb3RyemVib3dhbmllPC9idXR0b24+CiAgPGRpdiBjbGFzcz0icmVzdWx0cy1ib3giPgogICAgPHAgaWQ9Ind5bmlrLXB1c3praSI+TGljemJhIHBvdHJ6ZWJueWNoIHB1c3plazogMDwvcD4KICAgIDxwIGlkPSJ3eW5pay1rb3N6dCI+S29zenQgY2HFgmtvd2l0eTogMCB6xYI8L3A+CiAgICA8cCBpZD0id3luaWstYnVkemV0Ij5XIGJ1ZMW8ZWNpZSBrdXBpc3o6IDAgc3p0LjwvcD4KICA8L2Rpdj4KPC9zZWN0aW9uPg==" data-css="LnBhaW50LWNhbGMgewogIC0tYy1iZzogIzE1MTUxNTsKICAtLWMtc3VyZmFjZTogIzIzMjMyMzsKICAtLWMtaW5wdXQ6ICMxMDEwMTA7CiAgLS1jLWJvcmRlcjogIzQwNDA0MDsKICAtLWMtdGV4dDogI2UyZTJlMjsKICAtLWMtbXV0ZWQ6ICNiOGI4Yjg7CiAgLS1jLWJ0bjogIzAwNDI4NTsKICAtLWMtYnRuLWhvdmVyOiAjMTEzZjcwOwogIC0tYy1hY2NlbnQ6ICMzY2I2ZmY7CgogIGZvbnQtZmFtaWx5OiAnQXRraW5zb24gSHlwZXJsZWdpYmxlJywgc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmOwogIGJhY2tncm91bmQ6IHZhcigtLWMtYmcpOwogIGNvbG9yOiB2YXIoLS1jLXRleHQpOwogIHBhZGRpbmc6IDE4cHg7CiAgYm9yZGVyLXJhZGl1czogMTBweDsKICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1jLWJvcmRlcik7CiAgbWF4LXdpZHRoOiA0MjBweDsKfQoKQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogbGlnaHQpIHsKICAucGFpbnQtY2FsYyB7CiAgICAtLWMtYmc6ICNmZmZmZmY7CiAgICAtLWMtc3VyZmFjZTogI2YyZjJmMjsKICAgIC0tYy1pbnB1dDogI2ZmZmZmZjsKICAgIC0tYy1ib3JkZXI6ICNkMGQwZDA7CiAgICAtLWMtdGV4dDogIzE0MTQxNDsKICAgIC0tYy1tdXRlZDogIzQyNDI0MjsKICAgIC0tYy1idG46ICMwMDUyOTQ7CiAgICAtLWMtYnRuLWhvdmVyOiAjMGY1MzgzOwogICAgLS1jLWFjY2VudDogIzBmNTM4MzsKICB9Cn0KCmh0bWxbZGF0YS10aGVtZT0iZGFyayJdIC5wYWludC1jYWxjIHsKICAtLWMtYmc6ICMxNTE1MTU7CiAgLS1jLXN1cmZhY2U6ICMyMzIzMjM7CiAgLS1jLWlucHV0OiAjMTAxMDEwOwogIC0tYy1ib3JkZXI6ICM0MDQwNDA7CiAgLS1jLXRleHQ6ICNlMmUyZTI7CiAgLS1jLW11dGVkOiAjYjhiOGI4OwogIC0tYy1idG46ICMwMDQyODU7CiAgLS1jLWJ0bi1ob3ZlcjogIzExM2Y3MDsKICAtLWMtYWNjZW50OiAjM2NiNmZmOwp9CgpodG1sW2RhdGEtdGhlbWU9ImxpZ2h0Il0gLnBhaW50LWNhbGMgewogIC0tYy1iZzogI2ZmZmZmZjsKICAtLWMtc3VyZmFjZTogI2YyZjJmMjsKICAtLWMtaW5wdXQ6ICNmZmZmZmY7CiAgLS1jLWJvcmRlcjogI2QwZDBkMDsKICAtLWMtdGV4dDogIzE0MTQxNDsKICAtLWMtbXV0ZWQ6ICM0MjQyNDI7CiAgLS1jLWJ0bjogIzAwNTI5NDsKICAtLWMtYnRuLWhvdmVyOiAjMGY1MzgzOwogIC0tYy1hY2NlbnQ6ICMwZjUzODM7Cn0KCi5wYWludC1oZWFkIHsKICBkaXNwbGF5OiBmbGV4OwogIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsKICBhbGlnbi1pdGVtczogYmFzZWxpbmU7CiAgZ2FwOiAxMHB4OwogIG1hcmdpbi1ib3R0b206IDE0cHg7CiAgcGFkZGluZy1ib3R0b206IDEycHg7CiAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkIHZhcigtLWMtYm9yZGVyKTsKfQoKLnBhaW50LWhlYWQgaDMgewogIG1hcmdpbjogMDsKICBmb250LXNpemU6IDE1cHg7CiAgZm9udC13ZWlnaHQ6IDcwMDsKICBjb2xvcjogdmFyKC0tYy10ZXh0KTsKfQoKLnBhaW50LW1ldGEgewogIGZvbnQtc2l6ZTogMTJweDsKICBjb2xvcjogdmFyKC0tYy1tdXRlZCk7Cn0KCi5wYWludC1ncmlkIHsKICBkaXNwbGF5OiBncmlkOwogIGdyaWQtdGVtcGxhdGUtY29sdW1uczogMWZyIDFmcjsKICBnYXA6IDEycHg7CiAgbWFyZ2luLWJvdHRvbTogMTRweDsKfQoKLmZvcm0tcm93IGxhYmVsIHsKICBkaXNwbGF5OiBibG9jazsKICBmb250LXNpemU6IDEycHg7CiAgZm9udC13ZWlnaHQ6IDYwMDsKICBjb2xvcjogdmFyKC0tYy1tdXRlZCk7CiAgbWFyZ2luLWJvdHRvbTogNXB4Owp9CgouZm9ybS1yb3cgaW5wdXQgewogIHdpZHRoOiAxMDAlOwogIGhlaWdodDogYXV0bzsKICBib3gtc2l6aW5nOiBib3JkZXItYm94OwogIHBhZGRpbmc6IDdweCAxMHB4OwogIGJvcmRlci1yYWRpdXM6IDZweDsKICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1jLWJvcmRlcik7CiAgYmFja2dyb3VuZDogdmFyKC0tYy1pbnB1dCk7CiAgY29sb3I6IHZhcigtLWMtdGV4dCk7CiAgZm9udC1zaXplOiAxNHB4OwogIGZvbnQtd2VpZ2h0OiA2MDA7Cn0KCi5mb3JtLXJvdyBpbnB1dDpmb2N1cyB7CiAgb3V0bGluZTogMnB4IHNvbGlkIHZhcigtLWMtYWNjZW50KTsKICBvdXRsaW5lLW9mZnNldDogMXB4Owp9CgojYnRuLXBvbGljeiB7CiAgd2lkdGg6IDEwMCU7CiAgcGFkZGluZzogMTBweCAxNHB4OwogIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWMtYnRuKTsKICBib3JkZXItcmFkaXVzOiA3cHg7CiAgYmFja2dyb3VuZDogdmFyKC0tYy1idG4pOwogIGNvbG9yOiAjZmZmZmZmOwogIGZvbnQtc2l6ZTogMTNweDsKICBmb250LXdlaWdodDogNzAwOwogIGxldHRlci1zcGFjaW5nOiAwLjAyZW07CiAgY3Vyc29yOiBwb2ludGVyOwogIHRyYW5zaXRpb246IGJhY2tncm91bmQtY29sb3IgMC4xNXMgZWFzZTsKfQoKI2J0bi1wb2xpY3o6aG92ZXIgewogIGJhY2tncm91bmQ6IHZhcigtLWMtYnRuLWhvdmVyKTsKfQoKLnJlc3VsdHMtYm94IHsKICBtYXJnaW4tdG9wOiAxNHB4OwogIHBhZGRpbmc6IDExcHggMTNweDsKICBiYWNrZ3JvdW5kOiB2YXIoLS1jLXN1cmZhY2UpOwogIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWMtYm9yZGVyKTsKICBib3JkZXItbGVmdDogM3B4IHNvbGlkIHZhcigtLWMtYWNjZW50KTsKICBib3JkZXItcmFkaXVzOiA2cHg7CiAgZGlzcGxheTogZmxleDsKICBmbGV4LWRpcmVjdGlvbjogY29sdW1uOwogIGdhcDogNHB4Owp9Cgojd3luaWstcHVzemtpIHsKICBtYXJnaW46IDA7CiAgZm9udC1mYW1pbHk6ICdHb29nbGUgU2FucyBDb2RlJywgdWktbW9ub3NwYWNlLCBDb25zb2xhcywgbW9ub3NwYWNlOwogIGZvbnQtd2VpZ2h0OiA3MDA7CiAgY29sb3I6IHZhcigtLWMtdGV4dCk7CiAgZm9udC1zaXplOiAxM3B4Owp9Cgojd3luaWsta29zenQsCiN3eW5pay1idWR6ZXQgewogIG1hcmdpbjogMDsKICBmb250LWZhbWlseTogJ0dvb2dsZSBTYW5zIENvZGUnLCB1aS1tb25vc3BhY2UsIENvbnNvbGFzLCBtb25vc3BhY2U7CiAgZm9udC1zaXplOiAxMnB4OwogIGNvbG9yOiB2YXIoLS1jLW11dGVkKTsKfQ=="></data-code-runner>
+</data-gate>
+
+<hr>
+<details class="deep-dive">
+  <summary>Głębsze spojrzenie: asymetria Math.round(-0.5), zaokrąglenie bankierskie (Round Half to Even) i pułapka bitowego obcinania ~~x</summary>
+
+  <h4>Dlaczego Math.round(-0.5) w JavaScripcie daje -0, a nie -1?</h4>
+  <p>W większości języków programowania (oraz na lekcjach matematyki) zaokrąglanie połówek realizuje strategię <em>Round Half Away From Zero</em> ($0{,}5 \to 1$ oraz $-0{,}5 \to -1$). Jednak specyfikacja ECMAScript definiuje <code>Math.round(x)</code> jako zaokrąglanie połówek <strong>w stronę dodatniej nieskończoności (Round Half Towards $+\infty$)</strong>, co odpowiada wzorowi $\lfloor x + 0{,}5 \rfloor$:</p>
+  <ul>
+    <li>Dla $x = 0{,}5$: $\lfloor 0{,}5 + 0{,}5 \rfloor = \lfloor 1{,}0 \rfloor = 1$.</li>
+    <li>Dla $x = -0{,}5$: $\lfloor -0{,}5 + 0{,}5 \rfloor = \lfloor 0 \rfloor = -0$ (ze znakiem ujemnym zachowanym zgodnie z IEEE-754!).</li>
+    <li>Dla $x = -0{,}51$: $\lfloor -0{,}51 + 0{,}5 \rfloor = \lfloor -0{,}01 \rfloor = -1$.</li>
+  </ul>
+
+  <h4>Błąd systematyczny (Bias) w finansach i zaokrąglenie bankierskie (IEEE-754 Round Half to Even)</h4>
+  <p>Gdy w systemie finansowym zaokrąglasz miliony transakcji kończących się dokładnie na połówce grosza ($.005$) zawsze w górę (przez <code>Math.round</code>), wprowadzasz systematyczny dryf statystyczny w górę (<em>upward bias</em>). Aby temu zapobiec, standard IEEE-754 oraz instytucje finansowe stosują tzw. <strong>zaokrąglenie bankierskie (Round Half to Even / Gaussian Rounding)</strong>: połówkę $.5$ zaokrągla się do <strong>najbliższej parzystej</strong> cyfry (np. $2{,}5 \to 2$, ale $3{,}5 \to 4$). Dzięki temu w dużym zbiorze danych połowa przypadków granicznych idzie w górę, a połowa w dół, i błąd statystyczny znosi się do zera. W JavaScripcie zaokrąglenie bankierskie realizuje natywnie obiekt <code>Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2, roundingMode: "halfEven" })</code>.</p>
+
+  <h4>Dlaczego podwójna negacja bitowa ~~x lub x | 0 psuje się dla dużych liczb?</h4>
+  <p>W starszych skryptach często można spotkać „sztuczkę optymalizacyjną” używającą operatorów bitowych <code>~~x</code> lub <code>x | 0</code> zamiast <code>Math.trunc(x)</code> do szybkiego odcięcia części ułamkowej. W silniku V8 wszystkie operatory bitowe konwertują jednak operand z 64-bitowego <code>double</code> do <strong>32-bitowej liczby całkowitej ze znakiem (Int32: maksymalnie $2\,147\,483\,647$)</strong>. Jeśli spróbujesz obciąć ułamek z kwoty lub znacznika czasu przekraczającego $2{,}14$ miliarda (np. <code>(3000000000.75 | 0)</code>), nastąpi przepełnienie 32-bitowe i otrzymasz ujemną liczbę <code>-1294967296</code>! W nowoczesnym JS kompilator JIT (TurboFan) tłumaczy <code>Math.trunc(x)</code> oraz <code>Math.floor(x)</code> bezpośrednio na pojedynczą instrukcję procesora <code>ROUNDSD</code> (SSE4.1) w pełnym zakresie 64-bitowym.</p>
+</details>
+
+<hr>
+<h3><span class="header-koala"><span>🦾</span><span>🐨</span><span>🦾</span></span> Co masz wynieść z tej lekcji:</h3>
+<ul>
+<li><span class="color-green"><code>Math.ceil(x)</code> dla towarów niepodzielnych</span>: zawsze zaokrągla w górę (w stronę $+\infty$), gwarantując, że liczba zamówionych puszek, paczek, kontenerów lub stron paginacji pokryje całe zapotrzebowanie.</li>
+<li><span class="color-green"><code>Math.floor(x)</code> dla limitu budżetu i pełnych jednostek</span>: zaokrągla w dół, odpowiadając na pytanie, ile pełnych sztuk lub pełnych minut mieści się w dostępnej puli.</li>
+<li><span class="color-green"><code>Math.round(x)</code> dla przybliżeń i groszy</span>: zaokrągla od <code>.5</code> w górę, a poniżej <code>.5</code> w dół.</li>
+<li><span class="color-green">Zaokrąglaj tylko raz, na samym końcu</span>: najpierw wylicz dokładną powierzchnię wraz z ułamkiem naddatku technologicznego, a dopiero na ostatecznym wyniku dzielenia wywołaj <code>Math.ceil()</code>.</li>
+</ul>
+<div class="markdown-alert markdown-alert--tip">
+<p class="markdown-alert-title">
+<span class="alert-icon">✨</span> Wskazówka
+</p>
+<div class="markdown-alert-content">
+<p>Sprawdź, jak wyliczanie zapotrzebowania na materiały (płytki, farby, panele) pojawia się w oficjalnych zadaniach w <a href="/arkusze/?qual=INF.03&amp;tag=JS">Katalogu arkuszy praktycznych INF.03</a>.</p>
+
+</div>
+</div></section>
+        </article>
+
+        <!-- Puste miejsce na nawigację po nagłówkach -->
+        <section id="course-lesson-content-nav" class="drawer-right" aria-label="Spis treści lekcji"></section>
+    </main>
+
+    <footer>
+      <p>
+        <button class="important-font scroll-to-top-btn" aria-label="Wróć na górę" title="Wróć na górę">
+          <span style="font-size: 28px;position: absolute;top: 0;left: 16px;">⬆</span>
+        </button>
+        <span class="important-font">©</span> 2026 Koala-V
+      </p>
+      <p>kamil.zbrzezniak@teb.edu.pl</p>
+    </footer>
+
+</body>
+</html>
